@@ -142,6 +142,9 @@ input[type=color]{width:40px;height:32px;border:1px solid var(--line2);backgroun
 #cmdInput{flex:1;background:#1f1f1f;border:1px solid #4c4c4c;font-size:14px;padding:7px 10px;min-height:38px;border-radius:4px;color:#fff;min-width:0}
 #cmdInput::placeholder{color:#777;font-size:12.5px}
 #cmdEnter{height:38px;padding:0 16px;background:var(--accent);color:#fff;border-radius:4px;font-weight:600;font-size:13px;flex:none}
+#copyScriptBtn{height:38px;min-height:38px;padding:0 13px;background:#155a7d;border:1px solid #35b6ec;color:#fff;border-radius:4px;font-weight:600;font-size:13px;flex:none;display:flex;align-items:center;gap:6px}
+#copyScriptBtn:hover{background:#1a6f9c}
+#copyScriptBtn svg{width:16px;height:16px;flex:none}
 /* ---------- status bar ---------- */
 #statusbar{flex:none;display:flex;align-items:center;gap:2px;background:#2b2b2b;border-top:1px solid var(--line);padding:3px 8px;overflow-x:auto;scrollbar-width:none}
 #statusbar::-webkit-scrollbar{display:none}
@@ -421,7 +424,10 @@ body.ribbon-collapsed #ribbon{display:none}
 .dyn-field{display:flex;align-items:center;gap:3px;font-size:10.5px;color:#c3ccd4;font-family:Tahoma,"Noto Sans Arabic",sans-serif}
 .dyn-field[hidden]{display:none}
 .dyn-field input{width:62px;height:28px;min-height:28px;background:#1f2328;border:1px solid #59636d;border-radius:3px;color:#fff;font-size:12.5px;padding:2px 5px;font-variant-numeric:tabular-nums}
-.dyn-field input:focus{border-color:#35b6ec;outline:none;background:#24333c}
+.dyn-field input:focus{border-color:#35b6ec;outline:2px solid rgba(53,182,236,.55);outline-offset:0;background:#24333c}
+.dyn-field:focus-within>span{color:#8fd0f2;font-weight:700}
+.dyn-field.locked input{border-color:#e8b64c;background:#3a2f18}
+.dyn-field.locked::after{content:'🔒';font-size:9px;line-height:1}
 #dynApply{width:34px;height:28px;min-height:28px;background:#0a9bd8;color:#fff;border-radius:4px;font-size:15px;font-weight:700;flex:none}
 #coords{background:none;border:0;cursor:pointer;font:inherit}
 #coords:hover{color:#fff;text-decoration:underline}
@@ -492,6 +498,7 @@ body.ribbon-collapsed #ribbon{display:none}
   #cmdPrompt{flex:0 1 auto;max-width:36%;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
   #cmdInput{height:36px;min-height:36px;font-size:13.5px;padding:5px 8px}
   #cmdEnter{height:36px;min-height:36px;padding:0 13px}
+  #copyScriptBtn{height:36px;min-height:36px;padding:0 10px;font-size:12.5px}
   #statusbar{padding:1px max(6px,env(safe-area-inset-right,0px)) 1px max(6px,env(safe-area-inset-left,0px))}
   .stab{padding:3px 9px;min-height:26px;font-size:11.5px}
   .st-toggle{padding:3px 6px;min-height:26px;font-size:10.5px}
@@ -546,7 +553,7 @@ body.ribbon-collapsed #ribbon{display:none}
   #allToolsBtn{order:5}
   #explainBtn{order:6}
   .status-credit{display:none}
-  #cmdPrompt{max-width:34%}
+  #cmdPrompt{max-width:27%}
   #startSide{width:100%;padding:12px 16px 6px}
   .recent-meta{padding:9px 10px;gap:8px}
 }
@@ -643,7 +650,7 @@ body.ribbon-collapsed #ribbon{display:none}
 
   <div id="main">
     <div id="canvasWrap">
-      <canvas id="cv"></canvas>
+      <canvas id="cv" tabindex="-1" aria-label="Drawing canvas — ساحة الرسم"></canvas>
       <div id="modeBadge"><b>MODEL</b> · 2D</div>
       <div id="explainBanner">وضع الشرح مفعّل — اضغط أي أداة لعرض شرحها بالعربي</div>
       <svg id="ucsIcon" viewBox="0 0 64 64" aria-hidden="true">
@@ -667,7 +674,7 @@ body.ribbon-collapsed #ribbon{display:none}
       </div>
       <div id="navBar"></div>
       <div id="dynInput" hidden aria-label="Dynamic Input — الإدخال الديناميكي">
-        <span class="dyn-title">DYN · إحداثيات</span>
+        <span class="dyn-title">DYN · Tab ⇄ إحداثيات</span>
         <label class="dyn-field" data-f="x"><span>X</span><input id="dynX" type="text" inputmode="decimal" autocomplete="off" aria-label="X coordinate"></label>
         <label class="dyn-field" data-f="y"><span>Y</span><input id="dynY" type="text" inputmode="decimal" autocomplete="off" aria-label="Y coordinate"></label>
         <label class="dyn-field" data-f="z" hidden><span>Z</span><input id="dynZ" type="text" inputmode="decimal" autocomplete="off" aria-label="Z coordinate"></label>
@@ -703,8 +710,9 @@ body.ribbon-collapsed #ribbon{display:none}
       <span id="cmdPrompt">Command:</span>
       <input id="cmdInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
         placeholder="L, C, REC… · 100,50 · @100,50 · @100&lt;45 — أمر أو إحداثيات" list="cmdList"
-        data-tip="Command Line" data-ar="سطر الأوامر: قلب العمل في AutoCAD. اكتب اختصار الأداة مثل L للخط وC للدائرة وREC للمستطيل ثم Enter، أو اكتب إحداثيات مثل 50,30 أو مسافة مثل 40. الرسالة بجانبه تخبرك بالخطوة التالية دائمًا." data-steps="اكتب الأمر أو الرقم ثم اضغط Enter. Esc للإلغاء.">
+        data-tip="Command Line" data-ar="سطر الأوامر: قلب العمل في AutoCAD. اكتب اختصار الأداة مثل L للخط وC للدائرة وREC للمستطيل ثم Enter، أو اكتب إحداثيات مثل 50,30 أو مسافة مثل 40. الرسالة بجانبه تخبرك بالخطوة التالية دائمًا. يمكنك لصق كود متعدد الأسطر دفعة واحدة فيُنفَّذ سطرًا سطرًا، وزر Copy بجانبه ينسخ كود رسمك." data-steps="اكتب الأمر أو الرقم ثم Enter. أثناء الرسم اضغط Tab للتنقل بين حقول الإحداثيات X وY والطول والزاوية. Esc للإلغاء.">
       <button id="cmdEnter" data-tip="Enter" data-ar="تنفيذ الأمر المكتوب أو تأكيد الخطوة الحالية. في AutoCAD يعمل مفتاح Enter وزر الفأرة الأيمن بنفس الطريقة." data-steps="اكتب الأمر ثم اضغط Enter.">Enter ↵</button>
+      <button id="copyScriptBtn" data-tip="Copy — نسخ كود الرسم" data-ar="نسخ كود الرسم: ينسخ كل الأوامر والإحداثيات التي أدخلتها في هذه الجلسة سطرًا سطرًا، لتلصقها في منفذ أوامر AutoCAD أو تعيد لصقها هنا فيُعاد رسم نفس الشكل." data-steps="ارسم أولًا، ثم اضغط Copy، ثم الصق الكود في AutoCAD أو في سطر أوامر Auto Love." aria-label="نسخ كود الرسم Copy drawing code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>
     </div>
   </div>
 
@@ -1062,7 +1070,7 @@ const $=s=>document.querySelector(s);
 let uid=1;
 const state={
   mode:'2d', layout:false, explain:false, tool:'select', lastTool:'select',
-  drawings:[{name:'Drawing1',entities:[],objects:[]}],
+  drawings:[{name:'Drawing1',entities:[],objects:[],script:[]}],
   cur:0,
   layers:[
     {name:'0',color:'#e8e8e8',visible:true,locked:false},
@@ -1075,7 +1083,7 @@ const state={
   filletRadius:10, chamferDist:10, polygonSides:6,
   selection:new Set(), sel3d:null, lastProfile:null,
   toggles:{grid:true,snap:false,ortho:false,polar:false,osnap:true,dyn:true,osnap3d:false,ducs:false,otrack:true},
-  coordMode:0,lastPoint:null,lastPoint3d:null,angleLock:null,snapOverride:null,pendingPoint:null,ttPoint:null,cursorGround:null,dynMode:3,dynFormat:'polar',dynSubsequent:'relative',polarIncrement:45,unitPrecision:2,ucsOrigin:{x:0,y:0},ucsAngle:0,ucsHistory:[],viewHistory:[],prevSelection:[],cmdHistory:[],cmdHistIdx:-1,
+  coordMode:0,lastPoint:null,lastPoint3d:null,angleLock:null,snapOverride:null,pendingPoint:null,ttPoint:null,cursorGround:null,dynMode:3,dynFormat:'polar',dynSubsequent:'relative',polarIncrement:45,unitPrecision:2,ucsOrigin:{x:0,y:0},ucsAngle:0,ucsHistory:[],viewHistory:[],prevSelection:[],cmdHistory:[],cmdHistIdx:-1,pendingCmd:null,
   view:{scale:2.2,ox:160,oy:420},
   cam:{az:0.75,el:0.52,dist:330,target:[0,18,0]},
   visual:'shaded', grid3:true,
@@ -1096,6 +1104,37 @@ function clone(o){return JSON.parse(JSON.stringify(o));}
 
 /* ================= command line / prompts ================= */
 const histEl=$('#cmdHistory'), promptEl=$('#cmdPrompt'), inputEl=$('#cmdInput');
+/* ===== drawing-session command script (for the Copy button / round-trip paste) ===== */
+let scriptSuppress=0,lastCmdError=null,pendingDynScript=null;
+const SCRIPT_CMD={line:'LINE',polyline:'PLINE',circle:'CIRCLE',arc:'ARC',rect:'RECTANG',polygon:'POLYGON',
+  ellipse:'ELLIPSE',spline:'SPLINE',point:'POINT',hatch:'HATCH',text:'TEXT',dim:'DIMLINEAR',rdim:'DIMRADIUS',
+  move:'MOVE',copy:'COPY',rotate:'ROTATE',scale:'SCALE',mirror:'MIRROR',offset:'OFFSET',trim:'TRIM',
+  extend:'EXTEND',fillet:'FILLET',chamfer:'CHAMFER',erase:'ERASE',pan:'PAN',stretch:'STRETCH',
+  arrayRect:'ARRAYRECT',arrayPolar:'ARRAYPOLAR',arrayPath:'ARRAYPATH',mline:'MLINE',xline:'XLINE',ray:'RAY'};
+function scriptLines(){const d=drawing();if(!d.script)d.script=[];return d.script;}
+function recordScript(line){
+  if(scriptSuppress>0)return;
+  line=String(line==null?'':line).trim();if(!line)return;
+  const a=scriptLines();a.push(line);if(a.length>3000)a.shift();
+}
+function recordScriptBlank(){ /* empty Enter terminator (ends PLINE/LINE/…) */
+  if(scriptSuppress>0)return;
+  const a=scriptLines();if(a.length&&a[a.length-1]!=='')a.push('');
+}
+function scriptCmdFor(id){
+  if(SCRIPT_CMD[id])return SCRIPT_CMD[id];
+  const t=T[id];if(!t)return '';
+  if(t.cmd&&t.cmd!=='—'&&!/^F\d+$/.test(t.cmd))return t.cmd;
+  return t.label.toUpperCase().replace(/[^A-Z0-9]+/g,'');
+}
+function focusDrawingContext(){
+  /* after a ribbon click, focus returns to the drawing/command context so Tab
+     cycles Dynamic Input fields instead of walking the ribbon buttons */
+  try{
+    if(matchMedia('(pointer:coarse)').matches){const cv=$('#cv');if(cv)cv.focus({preventScroll:true});}
+    else inputEl.focus({preventScroll:true});
+  }catch(e){}
+}
 function log(msg,ar){
   const d=document.createElement('div');d.textContent=msg;histEl.appendChild(d);
   if(ar){
@@ -1106,7 +1145,7 @@ function log(msg,ar){
 function setPrompt(en,ar){
   if(state.mode==='2d'&&state.tool!=='select'&&state.tool!=='pan'&&/specify|point|corner|center|pick/i.test(en)){
     en+=' or [100,50 / @100,50 / @100&lt;45]';
-    ar=(ar||'')+' — أو اكتب إحداثيات: 100,50 مطلقة، @100,50 نسبية، @100&lt;45 قطبية (طول&lt;زاوية)';
+    ar=(ar||'')+' — إحداثيات: 100,50 / @100,50 / @100&lt;45 · Tab ⇄ الحقول وقفل القيمة';
   }
   if(state.mode==='3d'&&SOLID_TOOLS.includes(state.tool)){
     en+=' or [100,50,20 / @100,50,20]';
@@ -1168,8 +1207,8 @@ function promptForTool(){
 function snapshot(){return JSON.stringify({e:drawing().entities,o:drawing().objects});}
 function pushUndo(){state.undoStack.push(snapshot());if(state.undoStack.length>70)state.undoStack.shift();state.redoStack.length=0;updateQuick();}
 function restore(s){const d=JSON.parse(s);drawing().entities=d.e;drawing().objects=d.o;state.selection.clear();state.sel3d=null;refreshSide();draw();}
-function undo(){if(!state.undoStack.length){log('Nothing to undo.','لا شيء للتراجع عنه');return;}state.redoStack.push(snapshot());restore(state.undoStack.pop());log('Undo.');updateQuick();}
-function redo(){if(!state.redoStack.length){log('Nothing to redo.','لا شيء للإعادة');return;}state.undoStack.push(snapshot());restore(state.redoStack.pop());log('Redo.');updateQuick();}
+function undo(){if(!state.undoStack.length){log('Nothing to undo.','لا شيء للتراجع عنه');return;}recordScript('U');state.redoStack.push(snapshot());restore(state.undoStack.pop());log('Undo.');updateQuick();}
+function redo(){if(!state.redoStack.length){log('Nothing to redo.','لا شيء للإعادة');return;}recordScript('REDO');state.undoStack.push(snapshot());restore(state.redoStack.pop());log('Redo.');updateQuick();}
 
 /* ================= tooltip (Arabic explanation) ================= */
 const tipEl=$('#tooltip');let tipTimer=null,tipPinned=false;
@@ -1210,7 +1249,7 @@ document.addEventListener('pointerdown',e=>{
 document.addEventListener('click',e=>{
   if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false;return;}
   const el=e.target.closest&&e.target.closest('[data-tip]');
-  if(state.explain&&el&&el.id!=='explainBtn'&&el.id!=='fullscreenBtn'&&el.id!=='ribbonToggleBtn'&&el.id!=='dynApply'&&el.id!=='dynSettingsBtn'){
+  if(state.explain&&el&&el.id!=='explainBtn'&&el.id!=='fullscreenBtn'&&el.id!=='ribbonToggleBtn'&&el.id!=='dynApply'&&el.id!=='dynSettingsBtn'&&el.id!=='copyScriptBtn'){
     e.preventDefault();e.stopPropagation();showTip(el);tipPinned=true;return;
   }
   if(tipPinned&&!el)hideTip();
@@ -1657,7 +1696,7 @@ function buildDrawingTabs(){
 }
 function newDrawing(){
   enterWorkspace();
-  state.drawings.push({name:'Drawing'+(state.drawings.length+1),entities:[],objects:[]});
+  state.drawings.push({name:'Drawing'+(state.drawings.length+1),entities:[],objects:[],script:[]});
   switchDrawing(state.drawings.length-1);
   log('New drawing created.','تم إنشاء رسم جديد فارغ');
 }
@@ -2529,17 +2568,30 @@ function zoomStep(f){
 function activateTool(id){
   enterWorkspace();
   if(state.layout&&id!=='pan'){log('Switch to Model tab to draw.','عد إلى تبويب Model للرسم');return;}
-  if(id==='erase'&&state.selection.size){eraseSelected();return;}
-  state.tool=id;state.ts={pts:[]};state.pendingPoint=null;state.snapOverride=null;state.angleLock=null;state.ttPoint=null;
+  if(id==='erase'&&state.selection.size){
+    recordScript('ERASE');
+    const first=entities().find(e=>state.selection.has(e.id));
+    if(first){const c=centroidOf(first);recordScript(fmtN(c.x)+','+fmtN(c.y));}
+    eraseSelected();focusDrawingContext();return;
+  }
+  state.tool=id;state.ts={pts:[]};state.pendingPoint=null;state.snapOverride=null;state.angleLock=null;state.ttPoint=null;state.pendingCmd=null;
+  if(typeof clearDynLocks==='function')clearDynLocks();
   if((MODIFY_TOOLS.includes(id)||['stretch','arrayRect','arrayPolar','arrayPath','align'].includes(id))&&state.selection.size&&!['trim','extend','offset','fillet','chamfer'].includes(id)){
     state.ts.targets=[...state.selection];
   }
-  if(id!=='select')state.lastTool=id;
-  markActiveTool();promptForTool();draw();
+  if(id!=='select'){state.lastTool=id;recordScript(scriptCmdFor(id));}
+  if(state.ts.targets&&state.ts.targets.length){
+    /* preselected object: record a pick point so the copied script can re-select it */
+    const first=entities().find(e=>e.id===state.ts.targets[0]);
+    if(first){const c=centroidOf(first);recordScript(fmtN(c.x)+','+fmtN(c.y));}
+  }
+  markActiveTool();promptForTool();draw();focusDrawingContext();
   const t=T[id];if(t)log(t.label+(t.cmd&&t.cmd!=='—'?'  ('+t.cmd+')':''));
 }
 function cancelTool(){
-  state.tool='select';state.ts={};snapMarker=null;state.pendingPoint=null;state.snapOverride=null;state.angleLock=null;state.ttPoint=null;
+  if(state.tool!=='select')recordScript('ESC');
+  state.tool='select';state.ts={};snapMarker=null;state.pendingPoint=null;state.snapOverride=null;state.angleLock=null;state.ttPoint=null;state.pendingCmd=null;
+  if(typeof clearDynLocks==='function')clearDynLocks();
   markActiveTool();promptForTool();draw();
 }
 function newEntity(props){
@@ -3664,6 +3716,7 @@ cv.addEventListener('pointermove',e=>{
     const last=state.ts.pts&&state.ts.pts.length?state.ts.pts[state.ts.pts.length-1]:(state.ts.base||null);
     const snapped=applySnap(raw,['line','polyline','spline'].includes(state.tool)?last:null);
     cursorWorld=snapped.p;snapMarker=snapped.marker;
+    if(typeof dynPreviewPoint==='function'){const dp=dynPreviewPoint();if(dp)cursorWorld=dp;}
     updateCoords();
   }else{
     state.cursorGround=groundPoint(p.x,p.y);
@@ -4380,8 +4433,13 @@ function snapOverridePoint(kind,p){
   cands.forEach(c=>{const d=dist(p,c.p);if(d<bd){bd=d;best=c;}});
   return best;
 }
-function submitPoint(p,source){
+function submitPoint(p,source,internal){
   if(state.mode!=='2d')return;
+  if(!internal&&(source==='click'||source==='dyn')){
+    recordScript(source==='dyn'&&pendingDynScript?pendingDynScript:fmtN(p.x)+','+fmtN(p.y));
+  }
+  pendingDynScript=null;
+  if(typeof clearDynLocks==='function')clearDynLocks();
   const pend=state.pendingPoint;
   if(pend&&(pend.kind==='ucsOrigin'||pend.kind==='zoomWindow'||pend.kind==='selWindow')){
     if(pend.kind==='ucsOrigin'){
@@ -4418,7 +4476,7 @@ function submitPoint(p,source){
       pend.pts.push(p);
       if(pend.pts.length<2){log('M2P: specify second point of midpoint.','M2P: اضغط أو اكتب النقطة الثانية لحساب المنتصف بينهما');return;}
       const[a,b]=pend.pts;state.pendingPoint=null;
-      submitPoint({x:(a.x+b.x)/2,y:(a.y+b.y)/2},source);return;
+      submitPoint({x:(a.x+b.x)/2,y:(a.y+b.y)/2},source,true);return;
     }
     if(pend.kind==='from'&&!pend.base){
       pend.base=p;
@@ -4437,14 +4495,14 @@ function submitPoint(p,source){
       draw();return;
     }
     if(pend.kind==='filter'){
-      if(pend.axis==='xy'){state.pendingPoint=null;submitPoint(p,source);return;}
+      if(pend.axis==='xy'){state.pendingPoint=null;submitPoint(p,source,true);return;}
       if(!pend.first){
         pend.first=p;
         log('Point filter: specify point for remaining coordinate.','مرشح النقطة: اضغط أو اكتب نقطة الإحداثي المتبقي');
         return;
       }
       const q=pend.axis==='x'?{x:pend.first.x,y:p.y}:{x:p.x,y:pend.first.y};
-      state.pendingPoint=null;submitPoint(q,source);return;
+      state.pendingPoint=null;submitPoint(q,source,true);return;
     }
     if(pend.kind==='from'||pend.kind==='tt-offset'){
       if(pend.kind==='tt-offset'&&source==='click'&&state.ttPoint){
@@ -4606,6 +4664,7 @@ function parsePointInput(val){
     return true;
   }
   if(/[@#*<]/.test(val)||/^-?[\d.]+,/.test(val)||/^\.[a-z]/i.test(val)){
+    lastCmdError='invalid-coordinate';
     log('Invalid coordinate "'+val+'". Examples: 10,20 · @5,0 · @10<45 · #10,20 absolute · <45 then distance.',
         'صيغة إحداثيات غير صحيحة، والأمر ما زال فعالًا. أمثلة صحيحة: 10,20 مطلقة، @5,0 نسبية، @10<45 قطبية، #10,20 مطلقة قسرًا مع Dynamic Input، أو <45 لقفل الزاوية ثم اكتب الطول');
     toast('صيغة الإحداثيات: 10,20 أو @5,0 أو @10<45');
@@ -4650,7 +4709,8 @@ function updateDynPanel(){
   const sig=state.mode+'|'+state.tool+'|'+(ref?fmtN(ref.x)+','+fmtN(ref.y):'none')+'|'+(state.ts.pts?state.ts.pts.length:0);
   if(sig!==dynSig){
     dynSig=sig;
-    panel.querySelectorAll('input').forEach(i=>delete i.dataset.dirty);
+    panel.querySelectorAll('input').forEach(i=>{delete i.dataset.dirty;delete i.dataset.locked;
+      i.closest('.dyn-field').classList.remove('locked');});
   }
   panel.querySelector('[data-f="z"]').hidden=state.mode!=='3d';
   const showDim=!!ref&&state.mode!=='3d'&&state.dynFormat==='polar'&&state.dynMode!==1;
@@ -4686,38 +4746,207 @@ function updateDynPanel(){
     panel.style.left='';panel.style.top='';
   }
 }
+/* ===== Dynamic Input field cycling (Tab), locking and preview ===== */
+const DYN_IDS={x:'#dynX',y:'#dynY',z:'#dynZ',len:'#dynLen',ang:'#dynAng'};
+let lastDynGroup='xy';
+function dynFieldName(i){return i.closest('.dyn-field').dataset.f;}
+function dynVisibleFields(){
+  return [...document.querySelectorAll('#dynInput input')].filter(i=>!i.closest('.dyn-field').hidden);
+}
+function dynFieldOrder(){
+  /* Tab order per prompt: first point X→Y(→Z); next point Length→Angle→X→Y
+     (polar), ΔX→ΔY (cartesian); circle radius Length first; rect corner X→Y first */
+  const vis=new Set(dynVisibleFields().map(dynFieldName));
+  let order;
+  if(state.mode==='3d')order=['x','y','z'];
+  else if(!hasRefPoint())order=['x','y'];
+  else if(state.dynFormat==='cartesian')order=['x','y'];
+  else if(['circle','polygon','donut','circleDia'].includes(state.tool)&&state.ts.pts&&state.ts.pts.length)order=['len','ang','x','y'];
+  else if(state.tool==='rect'&&state.ts.pts&&state.ts.pts.length)order=['x','y','len','ang'];
+  else order=['len','ang','x','y'];
+  return order.filter(f=>vis.has(f)).map(f=>$(DYN_IDS[f]));
+}
+function lockDynField(i){
+  if(i&&i.value.trim()!==''){
+    i.dataset.dirty='1';i.dataset.locked='1';
+    i.closest('.dyn-field').classList.add('locked');
+  }
+}
+function clearDynLocks(){
+  document.querySelectorAll('#dynInput input').forEach(i=>{
+    delete i.dataset.locked;delete i.dataset.dirty;
+    const f=i.closest('.dyn-field');if(f)f.classList.remove('locked');
+  });
+}
+function dynHasTyped(){
+  return [...document.querySelectorAll('#dynInput input')].some(i=>i.dataset.dirty||i.dataset.locked);
+}
+function focusDynField(i){
+  if(!i)return;
+  i.focus({preventScroll:true});
+  try{i.select();}catch(e){}
+}
+function cycleDynField(dir,fromEl){
+  updateDynPanel();
+  const fields=dynFieldOrder();
+  if(!fields.length)return false;
+  const cur=(fromEl&&fields.includes(fromEl))?fromEl
+    :(fields.includes(document.activeElement)?document.activeElement:null);
+  if(cur&&(dir>0||cur.dataset.dirty))lockDynField(cur);
+  const idx=cur?fields.indexOf(cur):(dir>0?-1:0);
+  focusDynField(fields[(idx+dir+fields.length)%fields.length]);
+  applyDynPreview();
+  return true;
+}
+function dynNum(id){
+  const v=parseFloat(($(id).value||'').replace(/^[@#]/,''));
+  return isNaN(v)?null:v;
+}
+function dynDirty(f){const i=$(DYN_IDS[f]);return !!(i&&(i.dataset.dirty||i.dataset.locked));}
+function dynPreviewPoint(){
+  if(state.mode!=='2d'||!isPointPrompt())return null;
+  const ref=hasRefPoint()?lastRefPoint():null;
+  if(ref&&(dynDirty('len')||dynDirty('ang'))&&state.dynFormat==='polar'&&lastDynGroup==='polar'){
+    const L=dynDirty('len')?dynNum('#dynLen'):dist(ref,cursorWorld);
+    const a=dynDirty('ang')&&dynNum('#dynAng')!==null?rad(dynNum('#dynAng'))
+      :Math.atan2(cursorWorld.y-ref.y,cursorWorld.x-ref.x);
+    if(L===null)return null;
+    return{x:ref.x+L*Math.cos(a),y:ref.y+L*Math.sin(a)};
+  }
+  if(dynDirty('x')||dynDirty('y')){
+    const u=worldToUcs(cursorWorld);
+    const cart=ref&&state.dynFormat==='cartesian';
+    const x=dynDirty('x')?dynNum('#dynX'):(cart?cursorWorld.x-ref.x:u.x);
+    const y=dynDirty('y')?dynNum('#dynY'):(cart?cursorWorld.y-ref.y:u.y);
+    if(x===null||y===null)return null;
+    if(cart){const v=ucsVector({x,y});return{x:ref.x+v.x,y:ref.y+v.y};}
+    return ucsToWorld({x,y});
+  }
+  return null;
+}
+function applyDynPreview(){
+  const p=dynPreviewPoint();
+  if(p){cursorWorld=p;updateCoords();draw();}
+}
+function dynEscape(){
+  /* first Esc clears typed/locked values, second Esc cancels the command */
+  if(dynHasTyped()){
+    clearDynLocks();updateDynPanel();draw();
+    log('Dynamic Input values cleared — Esc again cancels the command.',
+        'مُسحت قيم الإحداثيات المكتوبة والمقفلة — اضغط Esc مرة أخرى لإلغاء الأمر');
+    return true;
+  }
+  return false;
+}
 function applyDynInput(){
-  const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?null:v;};
-  const lenEl=$('#dynLen'),angEl=$('#dynAng');
+  applyDynInputInner();
+  /* return focus to command/drawing context so the next Tab deterministically
+     lands on the first field of the new point request: X, or Length next */
+  focusDrawingContext();
+}
+function applyDynInputInner(){
+  const xRaw=$('#dynX').value.trim(),lenRaw=$('#dynLen').value.trim();
+  /* a full expression typed in one field: @30,0 · #10,20 · 50<45 */
+  if(xRaw.includes(',')){clearDynLocks();runCommand(xRaw);return;}
+  if(lenRaw.includes('<')&&hasRefPoint()){
+    clearDynLocks();runCommand(lenRaw.startsWith('@')||lenRaw.startsWith('#')?lenRaw:'@'+lenRaw);return;
+  }
   if(state.mode==='3d'){
-    const x=num('#dynX'),y=num('#dynY'),z=num('#dynZ');
+    const x=dynNum('#dynX'),y=dynNum('#dynY'),z=dynNum('#dynZ');
     if(x===null||y===null){toast('اكتب قيم X وY صحيحة في حقول الإحداثيات.');return;}
-    if(SOLID_TOOLS.includes(state.tool))createSolidAt(state.tool,x,y,z||0);
+    if(SOLID_TOOLS.includes(state.tool)){
+      recordScript(fmtN(x)+','+fmtN(y)+','+fmtN(z||0));
+      createSolidAt(state.tool,x,y,z||0);
+    }
     return;
   }
   const ref=hasRefPoint()?lastRefPoint():null;
-  if(ref&&(lenEl.dataset.dirty||angEl.dataset.dirty)){
-    const L=num('#dynLen'),a=num('#dynAng');
+  const polarTyped=ref&&(dynDirty('len')||dynDirty('ang'));
+  const xyTyped=dynDirty('x')||dynDirty('y');
+  if(polarTyped&&(!xyTyped||lastDynGroup==='polar')){
+    const L=dynNum('#dynLen'),a=dynNum('#dynAng');
     if(L===null){toast('اكتب طولًا صحيحًا في حقل الطول.');return;}
-    const ang=a===null?Math.atan2(cursorWorld.y-ref.y,cursorWorld.x-ref.x):rad(a);
+    const angDeg=a===null?((deg(Math.atan2(cursorWorld.y-ref.y,cursorWorld.x-ref.x))%360)+360)%360:a;
+    const ang=rad(angDeg);
+    const isRadius=['circle','polygon','donut','circleDia'].includes(state.tool)&&state.ts.pts&&state.ts.pts.length;
+    pendingDynScript=isRadius?fmtN(Math.abs(L)):'@'+fmtN(L)+'<'+fmtN(((angDeg%360)+360)%360);
     submitPoint({x:ref.x+L*Math.cos(ang),y:ref.y+L*Math.sin(ang)},'dyn');
     return;
   }
-  const x=num('#dynX'),y=num('#dynY');
+  const x=dynNum('#dynX'),y=dynNum('#dynY');
   if(x===null||y===null){toast('اكتب قيم X وY صحيحة، مثل 100 و50.');return;}
-  if(ref&&state.dynFormat==='cartesian'){const v=ucsVector({x,y});submitPoint({x:ref.x+v.x,y:ref.y+v.y},'dyn');return;}
+  const prefix=xRaw.startsWith('@')?'@':(xRaw.startsWith('#')?'#':'');
+  if(prefix==='@'&&ref){
+    const v=ucsVector({x,y});
+    pendingDynScript='@'+fmtN(x)+','+fmtN(y);
+    submitPoint({x:ref.x+v.x,y:ref.y+v.y},'dyn');return;
+  }
+  if(ref&&state.dynFormat==='cartesian'&&prefix!=='#'){
+    const v=ucsVector({x,y});
+    pendingDynScript='@'+fmtN(x)+','+fmtN(y);
+    submitPoint({x:ref.x+v.x,y:ref.y+v.y},'dyn');return;
+  }
+  pendingDynScript=(prefix==='#'?'#':'')+fmtN(x)+','+fmtN(y);
   submitPoint(ucsToWorld({x,y}),'dyn');
 }
 document.querySelectorAll('#dynInput input').forEach(i=>{
-  i.addEventListener('input',()=>i.dataset.dirty='1');
+  i.addEventListener('input',()=>{
+    i.dataset.dirty='1';
+    lastDynGroup=['len','ang'].includes(dynFieldName(i))?'polar':'xy';
+    applyDynPreview();
+  });
   i.addEventListener('focus',()=>i.select());
   i.addEventListener('keydown',e=>{
     e.stopPropagation();
     if(e.key==='Enter'){e.preventDefault();applyDynInput();}
-    else if(e.key==='Escape'){e.preventDefault();i.blur();cancelTool();}
+    else if(e.key==='Tab'){e.preventDefault();cycleDynField(e.shiftKey?-1:1,i);}
+    else if(e.key===','){e.preventDefault();cycleDynField(1,i);}
+    else if(e.key==='<'&&i.id==='dynLen'){e.preventDefault();cycleDynField(1,i);}
+    else if(e.key==='Escape'){e.preventDefault();if(!dynEscape()){i.blur();cancelTool();focusDrawingContext();}}
     else if(e.key==='F12'){e.preventDefault();toggleStatus('dyn');}
   });
+  i.addEventListener('paste',e=>{
+    const text=((e.clipboardData||window.clipboardData)||{}).getData
+      ?(e.clipboardData||window.clipboardData).getData('text'):'';
+    if(/[\r\n]/.test(text)){e.preventDefault();runScriptText(text);}
+  });
 });
+/* Tab anywhere during a point prompt cycles Dynamic Input fields — never the ribbon */
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Tab')return;
+  if(!state.toggles.dyn||!isPointPrompt())return;
+  if(document.querySelector('#helpOverlay.open,#dsettingsOverlay.open,#allTools.open'))return;
+  const ae=document.activeElement;
+  if(ae&&(ae.tagName==='SELECT'||ae.tagName==='TEXTAREA'))return;
+  if(ae&&ae.tagName==='INPUT'&&ae!==inputEl&&!(ae.closest&&ae.closest('#dynInput')))return;
+  e.preventDefault();e.stopPropagation();
+  if(ae===inputEl&&inputEl.value.trim()){
+    /* carry a half-typed coordinate from the command line into the fields */
+    const v=inputEl.value.trim();
+    let m=v.match(/^([@#]?-?[\d.]+)\s*,\s*(-?[\d.]+)$/);
+    if(m){
+      const fx=$('#dynX'),fy=$('#dynY');
+      fx.value=m[1];fy.value=m[2];inputEl.value='';
+      lastDynGroup='xy';lockDynField(fx);focusDynField(fy);applyDynPreview();return;
+    }
+    m=v.match(/^(@?-?[\d.]+)\s*<\s*(-?[\d.]+)$/);
+    if(m&&hasRefPoint()){
+      const fl=$('#dynLen'),fa=$('#dynAng');
+      fl.value=m[1].replace(/^@/,'');fa.value=m[2];inputEl.value='';
+      lastDynGroup='polar';lockDynField(fl);focusDynField(fa);applyDynPreview();return;
+    }
+    if(/^-?[\d.]+$/.test(v)){
+      const fields=dynFieldOrder();
+      if(fields.length){
+        fields[0].value=v;inputEl.value='';
+        lastDynGroup=['len','ang'].includes(dynFieldName(fields[0]))?'polar':'xy';
+        cycleDynField(e.shiftKey?-1:1,fields[0]);return;
+      }
+    }
+  }
+  cycleDynField(e.shiftKey?-1:1,
+    ae&&ae.closest&&ae.closest('#dynInput')?ae:null);
+},true);
 $('#dynApply').addEventListener('click',applyDynInput);
 function renderDynOptions(){
   const box=$('#dynOptions');if(!box)return;
@@ -4751,14 +4980,16 @@ document.querySelectorAll('#dynKeypad button').forEach(b=>{
     const target=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#dynInput input')
       ?document.activeElement:inputEl;
     if(k==='enter'){if(target===inputEl)enterAction();else applyDynInput();return;}
-    if(k==='esc'){cancelTool();return;}
+    if(k==='esc'){if(!dynEscape())cancelTool();return;}
     if(k==='tab'){
-      const fields=[...document.querySelectorAll('#dynInput input')].filter(i=>!i.closest('.dyn-field').hidden);
-      const i=fields.indexOf(document.activeElement);
-      (fields[(i+1)%fields.length]||inputEl).focus();return;
+      cycleDynField(1,target!==inputEl?target:null);return;
     }
+    if(k===','&&target!==inputEl){cycleDynField(1,target);return;}
+    if(k==='<'&&target.id==='dynLen'){cycleDynField(1,target);return;}
     target.focus();
     if(k==='back')target.value=target.value.slice(0,-1);
+    else if(target!==inputEl&&target.selectionStart===0&&target.selectionEnd===target.value.length&&target.value!=='')
+      target.value=k;
     else target.value+=k;
     target.dispatchEvent(new Event('input',{bubbles:true}));
   });
@@ -4775,6 +5006,7 @@ function openDSettings(){
   $('#dsettingsOverlay').classList.add('open');
 }
 function applyDSettings(){
+  clearDynLocks();
   state.dynMode=+$('#dsDynMode').value;
   state.toggles.dyn=state.dynMode>0;
   const db=$('#st-dyn');if(db){db.classList.toggle('on',state.toggles.dyn);db.setAttribute('aria-pressed',state.toggles.dyn);}
@@ -4828,12 +5060,16 @@ const ALIASES_3D={
   SC:'scale3d',SCALE:'scale3d',P:'pan',PAN:'pan',E:'erase3d',ERASE:'erase3d'
 };
 function enterAction(){
-  const val=inputEl.value.trim();
+  const rawVal=inputEl.value;
+  if(/[\r\n]/.test(rawVal)){inputEl.value='';runScriptText(rawVal);return;}
+  const val=rawVal.trim();
   if(val){inputEl.value='';runCommand(val);return;}
   if(state.pendingPoint&&state.pendingPoint.kind==='track'){
+    recordScriptBlank();
     const p=state.pendingPoint.cur;state.pendingPoint=null;submitPoint(p,'coord');return;
   }
   if(state.ts.displacement&&['move','copy','stretch'].includes(state.tool)){
+    recordScriptBlank();
     const{dx,dy}=state.ts.displacement,t=state.tool;
     if(t==='stretch'){
       const base=state.ts.base;
@@ -4846,16 +5082,23 @@ function enterAction(){
     finishModify();return;
   }
   /* empty Enter: finish / repeat */
-  if(state.tool==='polyline'||state.tool==='spline'){finishPolyline(false);return;}
-  if(state.tool==='mline'){finishMline();return;}
-  if(state.tool==='line'&&state.ts.pts&&state.ts.pts.length){state.ts={pts:[]};promptForTool();draw();return;}
-  if(state.mode==='3d'&&SOLID_TOOLS.includes(state.tool)){createSolid(state.tool,[0,0,0]);return;}
+  if(state.tool==='polyline'||state.tool==='spline'){recordScriptBlank();finishPolyline(false);return;}
+  if(state.tool==='mline'){recordScriptBlank();finishMline();return;}
+  if(state.tool==='line'&&state.ts.pts&&state.ts.pts.length){recordScriptBlank();state.ts={pts:[]};promptForTool();draw();return;}
+  if(state.mode==='3d'&&SOLID_TOOLS.includes(state.tool)){recordScriptBlank();createSolid(state.tool,[0,0,0]);return;}
   if(state.lastTool&&state.tool==='select'){activateTool(state.lastTool);return;}
   promptForTool();
 }
 function runCommand(raw){
-  let val=raw.trim();
+  let val=String(raw==null?'':raw).trim();
   if(!val)return;
+  recordScript(val);
+  lastCmdError=null;
+  scriptSuppress++;
+  try{runCommandInner(val);}
+  finally{scriptSuppress--;}
+}
+function runCommandInner(val){
   state.cmdHistory.push(val);if(state.cmdHistory.length>40)state.cmdHistory.shift();
   state.cmdHistIdx=-1;
   if(val.startsWith("'")){
@@ -4916,6 +5159,17 @@ function runCommand(raw){
   }
   const up=val.toUpperCase();
   log('Command: '+val);
+  if(state.pendingCmd==='zoom'){
+    if(up==='E'||up==='EXTENTS'||up==='A'||up==='ALL'){
+      state.pendingCmd=null;state.viewHistory.push({...state.view});
+      state.mode==='2d'?zoomExtents():zoomExtents3d();
+      log('Zoom Extents.','ZOOM Extents: ظهر الرسم كاملًا داخل الشاشة');promptForTool();return;
+    }
+    if(up==='W'||up==='WINDOW'){state.pendingCmd=null;zoomCommand('W');return;}
+    if(up==='P'||up==='PREVIOUS'){state.pendingCmd=null;zoomCommand('P');return;}
+    if(/^-?\d+(?:\.\d+)?x?$/i.test(val)){state.pendingCmd=null;zoomCommand(val.replace(/x$/i,''));return;}
+    state.pendingCmd=null; /* not a zoom option: fall through as a new command */
+  }
   /* coordinate entry: 100,50 · @100,50 · @100<45 · <45 · END/MID/CEN… · M2P/FROM/TT/.X */
   if(parsePointInput(val))return;
   /* numeric entry */
@@ -4925,7 +5179,8 @@ function runCommand(raw){
   if(up==='C'&&(state.tool==='polyline')){finishPolyline(true);return;}
   if(up==='U'||up==='UNDO'){undo();return;}
   if(up==='REDO'){redo();return;}
-  if(up==='ZE'||up==='ZOOMEXTENTS'||up==='Z'){state.mode==='2d'?zoomExtents():zoomExtents3d();return;}
+  if(up==='ZE'||up==='ZOOMEXTENTS'){state.mode==='2d'?zoomExtents():zoomExtents3d();return;}
+  if(up==='Z'||up==='ZOOM'){zoomCommand('');return;}
   if(up==='GRID'){toggleStatus('grid');return;}
   if(up==='SNAP'){toggleStatus('snap');return;}
   if(up==='ORTHO'){toggleStatus('ortho');return;}
@@ -4973,7 +5228,6 @@ function runCommand(raw){
   if(up==='MAT'||up==='MATERIALS'){enterWorkspace();openSide('props');return;}
   if(up==='DSETTINGS'||up==='DS'||up==='UNITS'||up==='-UNITS'){openDSettings();return;}
   if(up==='UCS'){ucsCommand('');return;}
-  if(up==='ZOOM'){zoomCommand('');return;}
   if(up==='MULTIPLE'){state.multiple=true;log('MULTIPLE: next command repeats.','MULTIPLE: سيتكرر الأمر التالي حتى Esc');return;}
   if(up==='DISPLACEMENT'&&isDisplacementPrompt()){
     log('Specify displacement as dx,dy or @dx,dy or length<angle, then Enter.','اكتب الإزاحة dx,dy أو @dx,dy أو طول<زاوية ثم Enter عند النقطة الثانية');
@@ -4985,7 +5239,7 @@ function runCommand(raw){
     inputEl.focus();return;
   }
   if(state.tool==='circle'&&(up==='2P'||up==='3P')){activateTool(up==='2P'?'circle2P':'circle3P');return;}
-  if(state.tool==='rect'&&up==='DIMENSIONS'&&state.ts.pts&&state.ts.pts.length){
+  if(state.tool==='rect'&&(up==='DIMENSIONS'||up==='D')&&state.ts.pts&&state.ts.pts.length){
     state.ts.phase='dimW';
     setPrompt('RECTANG: specify length (width)','اكتب طول المستطيل (العرض الأفقي) ثم Enter');
     inputEl.focus();return;
@@ -5030,8 +5284,9 @@ function runCommand(raw){
   if(state.mode==='2d'&&SOLID_TOOLS.includes(ALIASES_3D[up]||'')){
     setWorkspace('3d');activateTool(ALIASES_3D[up]);return;
   }
+  lastCmdError='unknown-command';
   log('Unknown command "'+val+'". Try L, C, REC, M, CO — or HELP.',
-      'أمر غير معروف. جرّب L للخط، C للدائرة، REC للمستطيل، أو اكتب HELP');
+      'أمر غير معروف: "'+val+'". جرّب L للخط، C للدائرة، REC للمستطيل، أو اكتب HELP');
 }
 function ucsCommand(arg){
   const a=(arg||'').toUpperCase();
@@ -5060,8 +5315,13 @@ function ucsCommand(arg){
 }
 function zoomCommand(arg){
   const a=(arg||'').toUpperCase();
-  if(a==='E'||a==='EXTENTS'||a===''){ 
-    if(a===''){log('ZOOM options: Extents / Window / Previous / Scale. Type ZOOM W, ZOOM P, ZOOM E.','خيارات ZOOM: اكتب ZOOM W لنافذة، ZOOM P للمنظر السابق، ZOOM E لإظهار الكل');return;}
+  if(a==='E'||a==='EXTENTS'||a===''){
+    if(a===''){
+      state.pendingCmd='zoom';
+      setPrompt('ZOOM: specify corner or [Extents/Window/Previous/Scale]','ZOOM: اكتب E لإظهار الرسم كاملًا، W لنافذة، P للمنظر السابق، أو رقمًا لمعامل التكبير');
+      log('ZOOM options: Extents / Window / Previous / Scale.','خيارات ZOOM: اكتب E للكل، W لنافذة، P للسابق، أو رقم التكبير');
+      return;
+    }
     state.viewHistory.push({...state.view});zoomExtents();return;
   }
   if(a==='P'||a==='PREVIOUS'){
@@ -5175,7 +5435,7 @@ function applyNumeric(n){
 inputEl.addEventListener('keydown',e=>{
   if(e.key==='Enter'){e.preventDefault();enterAction();}
   else if(e.key===' '&&!inputEl.value.trim()){e.preventDefault();enterAction();}
-  else if(e.key==='Escape'){inputEl.value='';cancelTool();}
+  else if(e.key==='Escape'){if(state.toggles.dyn&&isPointPrompt()&&dynEscape()){inputEl.value='';}else{inputEl.value='';cancelTool();}}
   else if(e.key==='ArrowUp'||e.key==='ArrowDown'){
     e.preventDefault();
     if(state.cmdHistory.length){
@@ -5188,10 +5448,90 @@ inputEl.addEventListener('keydown',e=>{
   e.stopPropagation();
 });
 $('#cmdEnter').addEventListener('click',enterAction);
+/* ===== paste a whole multi-line command script, AutoCAD style ===== */
+function runScriptText(text){
+  let lines=String(text||'').split(/\r\n|\r|\n/).map(l=>l.trim());
+  while(lines.length&&lines[0]==='')lines.shift();
+  while(lines.length&&lines[lines.length-1]==='')lines.pop();
+  /* collapse runs of blank lines to a single Enter (blank line ends PLINE/LINE) */
+  lines=lines.filter((l,i)=>l!==''||lines[i-1]!=='');
+  if(!lines.length)return false;
+  const errors=[];
+  lines.forEach((line,i)=>{
+    if(line===''){enterAction();return;}
+    lastCmdError=null;
+    try{runCommand(line);}
+    catch(err){errors.push('سطر '+(i+1)+' "'+line+'"');return;}
+    if(lastCmdError)errors.push('سطر '+(i+1)+' "'+line+'"');
+  });
+  const n=lines.filter(l=>l!=='').length;
+  if(errors.length){
+    toast('⚠️ خطأ في لصق الكود عند: '+errors.join('، ')+' — بقية الأسطر نُفّذت، صحّح السطر وأعد لصقه وحده.');
+    log('Script paste finished with errors: '+errors.join(', '),
+        'انتهى لصق الكود مع أخطاء عند: '+errors.join('، ')+' — بقية الأسطر نُفّذت');
+  }else if(n>1){
+    toast('تم تنفيذ الكود الملصق ✅ ('+n+' سطر)');
+    log('Script pasted: '+n+' lines executed.','نُفّذ الكود الملصق سطرًا سطرًا: '+n+' سطر');
+  }
+  focusDrawingContext();
+  return true;
+}
+inputEl.addEventListener('paste',e=>{
+  const cd=e.clipboardData||window.clipboardData;
+  const text=cd&&cd.getData?cd.getData('text'):'';
+  if(/[\r\n]/.test(text)){e.preventDefault();inputEl.value='';runScriptText(text);}
+});
+document.addEventListener('paste',e=>{
+  const t=e.target;
+  if(t===inputEl)return;
+  if(t&&t.closest&&t.closest('input,textarea,select'))return;
+  const cd=e.clipboardData||window.clipboardData;
+  const text=cd&&cd.getData?cd.getData('text'):'';
+  if(text&&text.trim()){e.preventDefault();runScriptText(text);}
+});
+/* ===== Copy button: copy the session command script ===== */
+async function copyScript(){
+  const lines=scriptLines().slice();
+  if(!lines.some(l=>l!=='')){
+    toast('لا يوجد كود بعد — ارسم أولًا بأداة أو اكتب أوامر وإحداثيات، ثم اضغط Copy لنسخ كود الرسم.');
+    log('Nothing to copy yet.','لا يوجد كود بعد — ارسم شيئًا أولًا ثم اضغط Copy');
+    focusDrawingContext();return false;
+  }
+  const text=lines.join('\n');
+  let ok=false;
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(text);ok=true;
+    }
+  }catch(e){ok=false;}
+  if(!ok){
+    try{
+      const ta=document.createElement('textarea');
+      ta.value=text;ta.setAttribute('readonly','');
+      ta.style.position='fixed';ta.style.left='-9999px';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.focus();ta.select();
+      ok=document.execCommand('copy');ta.remove();
+    }catch(e){ok=false;}
+  }
+  const n=lines.filter(l=>l!=='').length;
+  if(ok){
+    toast('تم نسخ الكود ✅ ('+n+' سطر) — الصقه في منفذ أوامر AutoCAD أو هنا في Auto Love');
+    log('Drawing code copied ('+n+' lines).','تم نسخ كود الرسم ('+n+' سطر) — الصقه في AutoCAD أو في سطر أوامر Auto Love فيُعاد رسمه');
+  }else{
+    toast('تعذّر النسخ التلقائي — اسمح للمتصفح بالوصول إلى الحافظة ثم اضغط Copy مرة أخرى.');
+    log('Copy failed.','تعذّر نسخ الكود تلقائيًا');
+  }
+  focusDrawingContext();
+  return ok;
+}
+$('#copyScriptBtn').addEventListener('click',copyScript);
 document.addEventListener('keydown',e=>{
   const tag=document.activeElement&&document.activeElement.tagName;
   if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA')return;
-  if(e.key==='Escape'){cancelTool();hideTip();$('#helpOverlay').classList.remove('open');return;}
+  if(e.key==='Escape'){
+    if(state.toggles.dyn&&isPointPrompt()&&dynEscape())return;
+    cancelTool();hideTip();$('#helpOverlay').classList.remove('open');return;
+  }
   if(e.key==='Delete'||e.key==='Backspace'){
     if(state.mode==='3d')erase3d();else eraseSelected();
     return;
@@ -5206,7 +5546,24 @@ document.addEventListener('keydown',e=>{
     return;}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='i'){e.preventDefault();cycleCoordMode();return;}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='a'&&state.mode==='2d'){e.preventDefault();runCommand('ALL');return;}
-  if(e.key==='Enter'){enterAction();return;}
+  if(e.key==='Enter'){
+    if(state.toggles.dyn&&isPointPrompt()&&dynHasTyped()){applyDynInput();return;}
+    enterAction();return;
+  }
+  if(state.toggles.dyn&&isPointPrompt()&&/^[0-9.@#<\-]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey){
+    /* typing a number/coordinate symbol starts editing the first Dynamic Input field */
+    const fields=dynFieldOrder();
+    if(fields.length){
+      e.preventDefault();
+      const f=fields[0];
+      f.value=e.key;f.dataset.dirty='1';
+      lastDynGroup=['len','ang'].includes(dynFieldName(f))?'polar':'xy';
+      focusDynField(f);
+      try{f.setSelectionRange(f.value.length,f.value.length);}catch(err){}
+      applyDynPreview();
+      return;
+    }
+  }
   if(/^[a-zA-Z0-9]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey){
     inputEl.focus();
   }
@@ -5240,6 +5597,9 @@ const HELP_ROWS=[
  ['END/MID/CEN','Object Snap Overrides','التقاط مؤقت: نهاية/منتصف/مركز، وأيضًا QUA/TAN/PER/NEA'],
  ['M2P / FROM / TT','Point Helpers','المنتصف بين نقطتين / إزاحة من أساس / تتبع مؤقت'],
  ['F12 / DYNMODE','Dynamic Input','الإدخال الديناميكي بجانب المؤشر، وDSETTINGS للإعدادات'],
+ ['Tab / Shift+Tab','Switch Dynamic Input Field','التنقل بين حقول X وY والطول والزاوية أثناء الرسم، وTab يقفل القيمة المكتوبة'],
+ ['Copy (زر)','Copy Drawing Code','نسخ كود الرسم: كل الأوامر والإحداثيات سطرًا سطرًا للصقها في AutoCAD'],
+ ['Paste كود كامل','Paste Script','لصق كود متعدد الأسطر في سطر الأوامر فيُنفَّذ سطرًا سطرًا مثل AutoCAD'],
  ['F3/F8/F10/F11','OSNAP/ORTHO/POLAR/OTRACK','الالتقاط، المتعامد، التتبع القطبي، تتبع الالتقاط'],
  ['AR / S','Array / Stretch','مصفوفة تكرار / مطّ جزء من الشكل'],
  ['BR / J / X','Break / Join / Explode','كسر خط / دمج خطين / تفكيك عنصر'],
@@ -5443,6 +5803,8 @@ resize();
 log('Welcome to Auto Love — AutoCAD training workspace.','مرحبًا بك في Auto Love — مرّر فوق أي أداة لشرحها بالعربي');
 log('Try: press C, click a center, type 40, Enter.','جرّب: اضغط C ثم مركز الدائرة واكتب 40 ثم Enter');
 promptForTool();
+/* small handle for automated checks of the drawing engine */
+window.AutoLove={state,runCommand,runScriptText,copyScript,activateTool,scriptLines};
 </script>
 </body>
 </html>
