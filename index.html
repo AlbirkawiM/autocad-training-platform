@@ -902,7 +902,7 @@ function icon(name,size){return '<svg viewBox="0 0 24 24" width="'+(size||24)+'"
 const T = {
  select:{label:'Select',icon:'select',cmd:'—',ar:'أداة التحديد: اضغط على أي عنصر لتحديده، فتظهر نقاط التحكم (Grips) وخصائصه في لوحة Properties. التحديد هو الخطوة الأولى قبل النقل أو النسخ أو الحذف.',steps:'اضغط العنصر لتحديده. اضغط مساحة فارغة لإلغاء التحديد.'},
  line:{label:'Line',icon:'line',cmd:'L',ar:'رسم خط مستقيم بين نقطتين. أبسط وأهم أداة رسم في AutoCAD، ومنها تُبنى أغلب الرسومات.',steps:'اضغط نقطة البداية، ثم نقطة النهاية. يمكنك كتابة طول الخط برقم ثم Enter، وEsc للإنهاء.'},
- polyline:{label:'Polyline',icon:'polyline',cmd:'PL',ar:'رسم خط متعدد متصل: سلسلة قطع مستقيمة تُعامل كعنصر واحد، ويمكن إغلاقها لتكوين شكل مغلق يصلح للتظليل والبثق ثلاثي الأبعاد.',steps:'اضغط النقاط تباعًا، واكتب C ثم Enter للإغلاق، أو Enter للإنهاء.'},
+ polyline:{label:'Polyline',icon:'polyline',cmd:'PL',ar:'رسم خط متعدد متصل من قطع مستقيمة وأقواس كعنصر واحد: اكتب A أثناء الرسم للتحول إلى وضع القوس المماس للقطعة السابقة، وS لقوس يمر بنقطة ثانية، وL للرجوع إلى الخط المستقيم، وC للإغلاق.',steps:'اضغط النقاط تباعًا. A وضع القوس، S نقطة ثانية للقوس، L خط مستقيم، C إغلاق، U تراجع عن قطعة، Enter إنهاء.'},
  circle:{label:'Circle',icon:'circle',cmd:'C',ar:'رسم دائرة بتحديد مركزها ثم نصف قطرها. من الأدوات الأساسية في أي رسم هندسي.',steps:'اضغط المركز، ثم اضغط نقطة على المحيط أو اكتب نصف القطر برقم ثم Enter.'},
  arc:{label:'Arc',icon:'arc',cmd:'A',ar:'رسم قوس: جزء من محيط دائرة يمر بثلاث نقاط. يُستخدم في فتحات الأبواب والمنحنيات.',steps:'اضغط نقطة البداية، ثم نقطة على القوس، ثم نقطة النهاية.'},
  rect:{label:'Rectangle',icon:'rect',cmd:'REC',ar:'رسم مستطيل أو مربع بضغطتين فقط على زاويتين متقابلتين. لعمل مربع اكتب طول الضلع برقم بعد الزاوية الأولى.',steps:'اضغط الزاوية الأولى، ثم الزاوية المقابلة. أو اكتب طول الضلع لعمل مربع.'},
@@ -1169,8 +1169,8 @@ function promptForTool(){
   const P={
     select:['Command:','اختر أداة أو اضغط عنصرًا لتحديده'],
     line:ts.pts&&ts.pts.length?['LINE: specify next point or type length','اضغط النقطة التالية أو اكتب الطول']:['LINE: specify first point','اضغط نقطة البداية'],
-    polyline:ts.pts&&ts.pts.length?['PLINE: next point, C to close, Enter to finish','النقطة التالية، C للإغلاق، Enter للإنهاء']:['PLINE: specify start point','اضغط نقطة البداية'],
-    circle:ts.pts&&ts.pts.length?['CIRCLE: specify radius point or type radius','اضغط نقطة على المحيط أو اكتب نصف القطر']:['CIRCLE: specify center point','اضغط مركز الدائرة'],
+    polyline:plinePrompt(),
+    circle:ts.pts&&ts.pts.length?['CIRCLE: specify radius or [Diameter]','اكتب نصف القطر، أو D ثم القطر، أو اضغط نقطة على المحيط']:['CIRCLE: specify center point','اضغط مركز الدائرة أو اكتب إحداثياته'],
     arc:['ARC: specify point '+( (ts.pts?ts.pts.length:0)+1 )+' of 3','اضغط ثلاث نقاط يمر بها القوس'],
     rect:ts.pts&&ts.pts.length?['RECTANG: specify other corner, or type side for square','الزاوية المقابلة، أو اكتب الضلع لعمل مربع']:['RECTANG: specify first corner','اضغط الزاوية الأولى'],
     polygon:!ts.pts||!ts.pts.length?['POLYGON: type number of sides or specify center','اكتب عدد الأضلاع أو اضغط المركز']:['POLYGON: specify radius point','اضغط نقطة على المحيط'],
@@ -1934,9 +1934,15 @@ function entityMeasure(e){
     case 'rect':return 'Width: <b>'+f(Math.abs(e.w))+'</b> · Height: <b>'+f(Math.abs(e.h))+'</b><br>Area: <b>'+f(Math.abs(e.w*e.h))+'</b>';
     case 'polygon':return 'Radius: <b>'+f(e.r)+'</b> · Sides: <b>'+e.sides+'</b>';
     case 'ellipse':return 'Radii: <b>'+f(e.rx)+' × '+f(e.ry)+'</b>';
-    case 'polyline':case 'spline':{
+    case 'polyline':{
+      let L=0;
+      plineSegmentsOf(e).forEach(seg=>{
+        const g=plineArcGeom(seg.a,seg.b,seg.bulge);
+        L+=g?g.r*Math.abs(g.theta):dist(seg.a,seg.b);
+      });
+      return 'Length: <b>'+f(L)+'</b> · Points: <b>'+e.pts.length+'</b>';}
+    case 'spline':{
       let L=0;const pts=e.pts;for(let i=1;i<pts.length;i++)L+=dist(pts[i-1],pts[i]);
-      if(e.closed&&pts.length>2)L+=dist(pts[pts.length-1],pts[0]);
       return 'Length: <b>'+f(L)+'</b> · Points: <b>'+pts.length+'</b>';}
     case 'dim':return 'Distance: <b>'+f(Math.hypot(e.x2-e.x1,e.y2-e.y1))+'</b>';
     case 'text':return '“'+esc(e.text)+'”';
@@ -1950,11 +1956,108 @@ function segDist(p,a,b){
   let t=L2?((p.x-a.x)*dx+(p.y-a.y)*dy)/L2:0;t=clamp(t,0,1);
   return Math.hypot(p.x-(a.x+t*dx),p.y-(a.y+t*dy));
 }
+/* PLINE arc segments: vertex.bulge = tan(sweep/4) for the segment to the
+   next vertex (AutoCAD LWPOLYLINE bulge; positive = CCW, negative = CW) */
+function plineArcGeom(p0,p1,bulge){
+  if(!bulge||Math.abs(bulge)<1e-12)return null;
+  const dx=p1.x-p0.x,dy=p1.y-p0.y,L=Math.hypot(dx,dy);
+  if(L<1e-9)return null;
+  const theta=4*Math.atan(bulge);
+  const apothem=(L/2)/Math.tan(theta/2);
+  const cx=(p0.x+p1.x)/2+(-dy/L)*apothem,cy=(p0.y+p1.y)/2+(dx/L)*apothem;
+  return{cx,cy,r:Math.hypot(p0.x-cx,p0.y-cy),a0:Math.atan2(p0.y-cy,p0.x-cx),theta};
+}
+function plineSegPoints(p0,p1,bulge){
+  const g=plineArcGeom(p0,p1,bulge);
+  if(!g)return[{x:p0.x,y:p0.y},{x:p1.x,y:p1.y}];
+  const n=Math.max(4,Math.ceil(Math.abs(g.theta)/(Math.PI/36))),pts=[];
+  for(let i=0;i<=n;i++){const a=g.a0+g.theta*i/n;pts.push({x:g.cx+g.r*Math.cos(a),y:g.cy+g.r*Math.sin(a)});}
+  pts[0]={x:p0.x,y:p0.y};pts[n]={x:p1.x,y:p1.y};
+  return pts;
+}
+function plineSegmentsOf(e){
+  const pts=e.pts||[],segs=[];
+  for(let i=1;i<pts.length;i++)segs.push({a:pts[i-1],b:pts[i],bulge:pts[i-1].bulge||0});
+  if(e.closed&&pts.length>=2)segs.push({a:pts[pts.length-1],b:pts[0],bulge:pts[pts.length-1].bulge||0});
+  return segs;
+}
+function tangentBulge(p0,t,p1){
+  /* arc from p0 to p1 tangent to direction t at p0 (PLINE Arc endpoint) */
+  const dx=p1.x-p0.x,dy=p1.y-p0.y,L2=dx*dx+dy*dy;
+  if(L2<1e-12)return 0;
+  const nx=-t.y,ny=t.x,den=2*(nx*dx+ny*dy);
+  if(Math.abs(den)<1e-9)return 0; /* endpoint on the tangent line: straight */
+  const s=L2/den; /* signed radius; centre = p0 + s * left normal */
+  const cx=p0.x+s*nx,cy=p0.y+s*ny;
+  const a0=Math.atan2(p0.y-cy,p0.x-cx),a1=Math.atan2(p1.y-cy,p1.x-cx);
+  let sweep=a1-a0;
+  if(s>0){while(sweep<=0)sweep+=2*Math.PI;}
+  else{while(sweep>=0)sweep-=2*Math.PI;}
+  return Math.tan(sweep/4);
+}
+function threePointBulge(a,b,c){
+  /* arc a -> b -> c (PLINE Arc, Second pt option) */
+  const d=2*(a.x*(b.y-c.y)+b.x*(c.y-a.y)+c.x*(a.y-b.y));
+  if(Math.abs(d)<1e-12)return 0;
+  const ux=((a.x*a.x+a.y*a.y)*(b.y-c.y)+(b.x*b.x+b.y*b.y)*(c.y-a.y)+(c.x*c.x+c.y*c.y)*(a.y-b.y))/d;
+  const uy=((a.x*a.x+a.y*a.y)*(c.x-b.x)+(b.x*b.x+b.y*b.y)*(a.x-c.x)+(c.x*c.x+c.y*c.y)*(b.x-a.x))/d;
+  const a0=Math.atan2(a.y-uy,a.x-ux),am=Math.atan2(b.y-uy,b.x-ux),a1=Math.atan2(c.y-uy,c.x-ux);
+  const norm=x=>((x%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+  const ccw=norm(a1-a0);
+  const sweep=norm(am-a0)<=ccw?ccw:ccw-2*Math.PI;
+  return Math.tan(sweep/4);
+}
+function plineLastTangent(pts){
+  if(!pts||pts.length<2)return null;
+  const a=pts[pts.length-2],b=pts[pts.length-1];
+  const g=plineArcGeom(a,b,a.bulge||0);
+  if(g){
+    const ang=g.a0+g.theta+(g.theta>0?Math.PI/2:-Math.PI/2);
+    return{x:Math.cos(ang),y:Math.sin(ang)};
+  }
+  const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);
+  return L<1e-9?null:{x:dx/L,y:dy/L};
+}
+function plineBulgeFor(ts,last,endIn){
+  /* bulge (+ possibly projected endpoint) for an arc segment last -> endIn
+     under the current PLINE arc specification; null = impossible (radius) */
+  const spec=ts.arcSpec||{kind:'tangent'};
+  const tan=plineLastTangent(ts.pts)||{x:1,y:0};
+  const end={x:endIn.x,y:endIn.y};
+  if(spec.kind==='second')return{bulge:threePointBulge(last,spec.pt,end),end};
+  if(spec.kind==='direction')return{bulge:tangentBulge(last,spec.tangent,end),end};
+  if(spec.kind==='angle')return{bulge:Math.tan(rad(spec.deg)/4),end};
+  if(spec.kind==='radius'){
+    const L=dist(last,end);
+    if(L>2*spec.r+1e-9)return null;
+    const theta=2*Math.asin(clamp(L/(2*spec.r),-1,1));
+    const cross=tan.x*(end.y-last.y)-tan.y*(end.x-last.x);
+    return{bulge:Math.tan((cross<0?-theta:theta)/4),end};
+  }
+  if(spec.kind==='center'){
+    const C=spec.pt,R=dist(last,C),d=dist(end,C);
+    if(R<1e-9||d<1e-9)return null;
+    const proj={x:C.x+R*(end.x-C.x)/d,y:C.y+R*(end.y-C.y)/d};
+    const ccw=(C.x-last.x)*(-tan.y)+(C.y-last.y)*tan.x>=0;
+    const a0=Math.atan2(last.y-C.y,last.x-C.x),a1=Math.atan2(proj.y-C.y,proj.x-C.x);
+    const norm=x=>((x%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+    let sweep=norm(a1-a0);if(!ccw)sweep-=2*Math.PI;
+    if(Math.abs(sweep)<1e-9)sweep=ccw?2*Math.PI-1e-4:-(2*Math.PI-1e-4);
+    return{bulge:Math.tan(sweep/4),end:proj};
+  }
+  return{bulge:tangentBulge(last,tan,end),end};
+}
 function entitySegments(e){
   switch(e.type){
     case 'line':return[[{x:e.x1,y:e.y1},{x:e.x2,y:e.y2}]];
     case 'rect':{const c=rectCorners(e);return[[c[0],c[1]],[c[1],c[2]],[c[2],c[3]],[c[3],c[0]]];}
-    case 'polyline':case 'spline':{const s=[];for(let i=1;i<e.pts.length;i++)s.push([e.pts[i-1],e.pts[i]]);if(e.closed&&e.pts.length>2)s.push([e.pts[e.pts.length-1],e.pts[0]]);return s;}
+    case 'polyline':{const s=[];
+      plineSegmentsOf(e).forEach(seg=>{
+        const sp=plineSegPoints(seg.a,seg.b,seg.bulge);
+        for(let i=1;i<sp.length;i++)s.push([sp[i-1],sp[i]]);
+      });
+      return s;}
+    case 'spline':{const s=[];for(let i=1;i<e.pts.length;i++)s.push([e.pts[i-1],e.pts[i]]);return s;}
     case 'polygon':{const c=polygonPts(e),s=[];for(let i=0;i<c.length;i++)s.push([c[i],c[(i+1)%c.length]]);return s;}
     case 'dim':return[[{x:e.x1,y:e.y1},{x:e.x2,y:e.y2}]];
     case 'adim':return[[{x:e.vx,y:e.vy},{x:e.x1,y:e.y1}],[{x:e.vx,y:e.vy},{x:e.x2,y:e.y2}]];
@@ -1973,7 +2076,13 @@ function isClosedShape(e){return ['rect','circle','polygon','ellipse'].includes(
 function profilePts(e){
   if(e.type==='rect')return rectCorners(e);
   if(e.type==='polygon')return polygonPts(e);
-  if(e.type==='polyline'&&e.closed)return e.pts.map(p=>({x:p.x,y:p.y}));
+  if(e.type==='polyline'&&e.closed){
+    const pts=[];
+    plineSegmentsOf(e).forEach(seg=>{
+      plineSegPoints(seg.a,seg.b,seg.bulge).slice(0,-1).forEach(q=>pts.push(q));
+    });
+    return pts;
+  }
   if(e.type==='circle'||e.type==='ellipse'){
     const rx=e.type==='circle'?e.r:e.rx,ry=e.type==='circle'?e.r:e.ry,pts=[];
     for(let i=0;i<36;i++){const a=i/36*2*Math.PI;pts.push({x:e.cx+rx*Math.cos(a),y:e.cy+ry*Math.sin(a)});}
@@ -2077,7 +2186,14 @@ function snapCandidates(){
     }else if(e.type==='rect'){
       rectCorners(e).forEach(p=>out.push({p,kind:'endpoint'}));
       entitySegments(e).forEach(([a,b])=>out.push({p:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},kind:'midpoint'}));
-    }else if(e.type==='polyline'||e.type==='spline'){
+    }else if(e.type==='polyline'){
+      e.pts.forEach(p=>out.push({p:{x:p.x,y:p.y},kind:'endpoint'}));
+      plineSegmentsOf(e).forEach(seg=>{
+        const g=plineArcGeom(seg.a,seg.b,seg.bulge);
+        if(g){const a=g.a0+g.theta/2;out.push({p:{x:g.cx+g.r*Math.cos(a),y:g.cy+g.r*Math.sin(a)},kind:'midpoint'});}
+        else out.push({p:{x:(seg.a.x+seg.b.x)/2,y:(seg.a.y+seg.b.y)/2},kind:'midpoint'});
+      });
+    }else if(e.type==='spline'){
       e.pts.forEach(p=>out.push({p:{x:p.x,y:p.y},kind:'endpoint'}));
     }else if(e.type==='point')out.push({p:{x:e.x,y:e.y},kind:'endpoint'});
   });
@@ -2125,7 +2241,8 @@ function transformEntity(e,fn,opts){
   const mp=p=>fn({x:p.x,y:p.y});
   switch(e.type){
     case 'line':{const a=mp({x:e.x1,y:e.y1}),b=mp({x:e.x2,y:e.y2});n.x1=a.x;n.y1=a.y;n.x2=b.x;n.y2=b.y;break;}
-    case 'polyline':case 'spline':n.pts=e.pts.map(mp);break;
+    case 'polyline':n.pts=e.pts.map(pt=>{const q=mp(pt);if(pt.bulge)q.bulge=opts.mirror?-pt.bulge:pt.bulge;return q;});break;
+    case 'spline':n.pts=e.pts.map(mp);break;
     case 'point':case 'text':{const a=mp(e);n.x=a.x;n.y=a.y;if(e.type==='text')n.size=(e.size||7)*s;break;}
     case 'circle':{const c=mp({x:e.cx,y:e.cy});n.cx=c.x;n.cy=c.y;n.r=e.r*s;break;}
     case 'arc':{
@@ -2237,7 +2354,11 @@ function moveGrip(e,k,p){
     const cs=rectCorners(e),i=+k.slice(6),opp=cs[(i+2)%4];
     e.x=opp.x;e.y=opp.y;e.w=p.x-opp.x;e.h=p.y-opp.y;
   }else if((e.type==='polygon'||e.type==='ellipse')&&k==='center'){e.cx=p.x;e.cy=p.y;}
-  else if((e.type==='polyline'||e.type==='spline')&&k.startsWith('pt')){e.pts[+k.slice(2)]={x:p.x,y:p.y};}
+  else if(e.type==='polyline'&&k.startsWith('pt')){
+    const i=+k.slice(2),old=e.pts[i];
+    e.pts[i]={x:p.x,y:p.y};if(old&&old.bulge)e.pts[i].bulge=old.bulge;
+  }
+  else if(e.type==='spline'&&k.startsWith('pt')){e.pts[+k.slice(2)]={x:p.x,y:p.y};}
   else if(e.type==='point'||e.type==='text'){e.x=p.x;e.y=p.y;}
 }
 /* ================= canvas ================= */
@@ -2273,7 +2394,21 @@ function entityPath(e){
     case 'arc':{const c=P({x:e.cx,y:e.cy});ctx.arc(c[0],c[1],e.r*state.view.scale,-e.a1,-e.a2,true);break;}
     case 'ellipse':{const c=P({x:e.cx,y:e.cy});ctx.ellipse(c[0],c[1],e.rx*state.view.scale,e.ry*state.view.scale,0,0,2*Math.PI);break;}
     case 'polygon':{const c=polygonPts(e).map(P);ctx.moveTo(c[0][0],c[0][1]);c.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();break;}
-    case 'polyline':{const c=e.pts.map(P);if(c.length){ctx.moveTo(c[0][0],c[0][1]);c.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));if(e.closed)ctx.closePath();}break;}
+    case 'polyline':{
+      if(e.pts.length){
+        const s0=w2s(e.pts[0]);ctx.moveTo(s0.x,s0.y);
+        plineSegmentsOf(e).forEach(seg=>{
+          const g=plineArcGeom(seg.a,seg.b,seg.bulge);
+          if(g){
+            const c=w2s({x:g.cx,y:g.cy});
+            ctx.arc(c.x,c.y,g.r*state.view.scale,-g.a0,-(g.a0+g.theta),g.theta>0);
+          }else{
+            const s=w2s(seg.b);ctx.lineTo(s.x,s.y);
+          }
+        });
+        if(e.closed)ctx.closePath();
+      }
+      break;}
     case 'spline':{
       const pts=e.pts.map(p=>w2s(p));
       if(pts.length===2){ctx.moveTo(pts[0].x,pts[0].y);ctx.lineTo(pts[1].x,pts[1].y);}
@@ -2329,7 +2464,7 @@ function drawEntity(e,opts){
   opts=opts||{};
   const color=opts.color||entColor(e);
   ctx.strokeStyle=color;ctx.fillStyle=color;
-  ctx.lineWidth=opts.width||e.lineweight||1.4;
+  ctx.lineWidth=opts.width||(e.type==='polyline'&&e.plineWidth?Math.max(1,e.plineWidth*state.view.scale):e.lineweight)||1.4;
   ctx.setLineDash(opts.dash!==undefined?opts.dash:dashFor(e.linetype));
   ctx.globalAlpha=1-((e.transparency||0)/100)*0.85;
   if((e.hatch||e.gradient)&&isClosedShape(e)&&!opts.preview)drawHatch(e,color);
@@ -2541,7 +2676,19 @@ function entityBounds(e){
     case 'ellipse':return[{x:e.cx-e.rx,y:e.cy-e.ry},{x:e.cx+e.rx,y:e.cy+e.ry}];
     case 'rect':return rectCorners(e);
     case 'polygon':return polygonPts(e);
-    case 'polyline':case 'spline':return e.pts;
+    case 'polyline':{
+      const pts=e.pts.map(q=>({x:q.x,y:q.y}));
+      const norm=x=>((x%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+      plineSegmentsOf(e).forEach(seg=>{
+        const g=plineArcGeom(seg.a,seg.b,seg.bulge);
+        if(!g)return;
+        [0,Math.PI/2,Math.PI,3*Math.PI/2].forEach(a=>{
+          const rel=g.theta>0?norm(a-g.a0):norm(g.a0-a);
+          if(rel<=Math.abs(g.theta)+1e-9)pts.push({x:g.cx+g.r*Math.cos(a),y:g.cy+g.r*Math.sin(a)});
+        });
+      });
+      return pts;}
+    case 'spline':return e.pts;
     case 'point':case 'text':return[{x:e.x,y:e.y}];
     case 'rdim':return[{x:e.cx,y:e.cy},{x:e.px,y:e.py}];
     case 'adim':return[{x:e.vx,y:e.vy},{x:e.x1,y:e.y1},{x:e.x2,y:e.y2}];
@@ -2574,7 +2721,7 @@ function activateTool(id){
     if(first){const c=centroidOf(first);recordScript(fmtN(c.x)+','+fmtN(c.y));}
     eraseSelected();focusDrawingContext();return;
   }
-  state.tool=id;state.ts={pts:[]};state.pendingPoint=null;state.snapOverride=null;state.angleLock=null;state.ttPoint=null;state.pendingCmd=null;
+  state.tool=id;state.ts={pts:[]};if(id==='polyline')state.ts.plineMode='line';state.pendingPoint=null;state.snapOverride=null;state.angleLock=null;state.ttPoint=null;state.pendingCmd=null;
   if(typeof clearDynLocks==='function')clearDynLocks();
   if((MODIFY_TOOLS.includes(id)||['stretch','arrayRect','arrayPolar','arrayPath','align'].includes(id))&&state.selection.size&&!['trim','extend','offset','fillet','chamfer'].includes(id)){
     state.ts.targets=[...state.selection];
@@ -2643,7 +2790,8 @@ function drawPoint(t,p){
         ts.pts=[b];ts.rubber=true;promptForTool();
       }else ts.rubber=true;
       break;}
-    case 'polyline':case 'spline':ts.pts.push(p);ts.rubber=true;break;
+    case 'polyline':plineAddPoint(p);break;
+    case 'spline':ts.pts.push(p);ts.rubber=true;break;
     case 'circle':{
       if(!ts.pts.length){ts.pts.push(p);}
       else{const c=ts.pts[0],r=dist(c,p);
@@ -2987,8 +3135,17 @@ function updatePreview(){
   if(state.mode!=='2d'||state.layout)return;
   const pts=ts.pts||[];
   if(t==='line'&&pts.length)ts.rubber=true;
-  else if((t==='polyline'||t==='spline')&&pts.length){
-    ts.preview=newEntity({type:t,pts:[...pts,p],closed:false,color:'#ffffff'});
+  else if(t==='polyline'&&pts.length){
+    const pv=pts.map(q=>{const o={x:q.x,y:q.y};if(q.bulge)o.bulge=q.bulge;return o;});
+    const last=pv[pv.length-1];
+    if((ts.plineMode||'line')==='arc'&&!ts.plinePhase&&dist(last,p)>1e-9){
+      const r=plineBulgeFor(ts,last,p);
+      if(r&&r.bulge)last.bulge=r.bulge;else delete last.bulge;
+    }
+    ts.preview=newEntity({type:'polyline',pts:[...pv,p],closed:false,color:'#ffffff',plineWidth:ts.plineWidth});
+  }
+  else if(t==='spline'&&pts.length){
+    ts.preview=newEntity({type:'spline',pts:[...pts,p],closed:false,color:'#ffffff'});
   }
   else if(t==='circle'&&pts.length)ts.preview=newEntity({type:'circle',cx:pts[0].x,cy:pts[0].y,r:dist(pts[0],p),color:'#fff'});
   else if(t==='rect'&&pts.length)ts.preview=newEntity({type:'rect',x:pts[0].x,y:pts[0].y,w:p.x-pts[0].x,h:p.y-pts[0].y,color:'#fff'});
@@ -3008,13 +3165,194 @@ function updatePreview(){
     if(ts.preview)ts.preview.color='#ffffff';
   }
 }
+/* ================= PLINE line/arc modes (AutoCAD semantics) =================
+   Line mode options:  Arc / Close / Length / Undo / Width
+   Arc mode options:   Angle / CEnter / CLose / Direction / Line / Radius /
+                       Second pt / Undo — a plain endpoint draws an arc
+                       tangent to the previous segment. Typing A, S or L
+   mid-PLINE must switch the segment mode, never the tool. */
+function plinePrompt(){
+  const ts=state.ts,pts=ts.pts||[];
+  if(!pts.length)return['PLINE: specify start point','اضغط نقطة البداية أو اكتب إحداثياتها مثل 0,0'];
+  const phase=ts.plinePhase;
+  if(phase==='second')return['PLINE Arc: specify second point','اضغط أو اكتب النقطة الثانية التي يمر بها القوس، ثم نقطة نهايته'];
+  if(phase==='center')return['PLINE Arc: specify center point','اضغط أو اكتب مركز القوس، ثم نقطة نهايته'];
+  if(phase==='direction')return['PLINE Arc: specify tangent direction or type angle','اضغط نقطة باتجاه مماس القوس أو اكتب زاوية الاتجاه ثم Enter، وبعدها نقطة النهاية'];
+  if(phase==='radius')return['PLINE Arc: radius value','اكتب نصف قطر القوس ثم Enter، وبعدها نقطة نهايته'];
+  if(phase==='angle')return['PLINE Arc: included angle value','اكتب زاوية القوس بالدرجات ثم Enter (الموجبة عكس عقارب الساعة)، وبعدها نقطة نهايته'];
+  if(phase==='length')return['PLINE: length of line segment','اكتب طول القطعة المستقيمة ثم Enter، وستمتد باتجاه القطعة السابقة'];
+  if(phase==='widthStart'||phase==='halfwidthStart')return['PLINE: starting width value','اكتب عرض بداية الخط ثم Enter'];
+  if(phase==='widthEnd'||phase==='halfwidthEnd')return['PLINE: ending width value','اكتب عرض نهاية الخط ثم Enter'];
+  if((ts.plineMode||'line')==='arc'){
+    const spec=ts.arcSpec||{kind:'tangent'};
+    if(spec.kind==='second')return['PLINE Arc: specify endpoint of arc','اضغط أو اكتب نقطة نهاية القوس المار بالنقطة الثانية، أو C للإغلاق بقوس، أو L للخط المستقيم'];
+    if(spec.kind==='center')return['PLINE Arc: specify endpoint of arc','اضغط أو اكتب نقطة نهاية القوس حول المركز المحدد، أو L للخط المستقيم'];
+    return['PLINE Arc: specify endpoint or [Angle/CEnter/CLose/Direction/Line/Radius/Second pt/Undo]',
+      'نقطة نهاية القوس المماس للقطعة السابقة، أو S لنقطة ثانية، L للخط المستقيم، C للإغلاق، U للتراجع'];
+  }
+  return['PLINE: specify next point or [Arc/Close/Length/Undo/Width]',
+    'النقطة التالية، أو A لوضع القوس، C للإغلاق، L لطول قطعة باتجاه السابق، Enter للإنهاء'];
+}
+function plineOption(up){
+  const ts=state.ts,mode=ts.plineMode||'line';
+  const lineOpts=['A','ARC','C','CLOSE','CL','L','LENGTH','U','UNDO','W','WIDTH','H','HALFWIDTH'];
+  const arcOpts=['A','ANGLE','S','SECOND','CE','CENTER','CENTRE','C','CLOSE','CL','D','DIRECTION','L','LINE','R','RADIUS','U','UNDO','W','WIDTH','H','HALFWIDTH'];
+  if(!(mode==='arc'?arcOpts:lineOpts).includes(up))return false;
+  if(up==='U'||up==='UNDO'){plineUndo();return true;}
+  if(up==='C'||up==='CLOSE'||up==='CL'){finishPolyline(true);return true;}
+  if(mode==='line'&&(up==='A'||up==='ARC')){
+    ts.plineMode='arc';ts.arcSpec={kind:'tangent'};ts.plinePhase=null;
+    log('PLINE Arc mode: endpoint draws a tangent arc; S = second point, L = Line.',
+        'وضع القوس في PLINE: نقطة النهاية ترسم قوسًا مماسًا للقطعة السابقة، S لقوس يمر بنقطة ثانية، L للرجوع إلى الخط المستقيم');
+    promptForTool();draw();return true;
+  }
+  if(mode==='arc'&&(up==='L'||up==='LINE')){
+    ts.plineMode='line';ts.arcSpec=null;ts.plinePhase=null;
+    log('PLINE Line mode.','رجعنا إلى وضع الخط المستقيم في PLINE — النقاط التالية قطع مستقيمة، A للقوس، C للإغلاق');
+    promptForTool();draw();return true;
+  }
+  if(mode==='line'&&(up==='L'||up==='LENGTH')){ts.plinePhase='length';promptForTool();inputEl.focus();return true;}
+  if(mode==='arc'&&(up==='S'||up==='SECOND')){
+    ts.plinePhase='second';
+    log('PLINE Arc: second point.','اكتب النقطة الثانية التي يمر بها القوس، ثم نقطة نهايته');
+    promptForTool();return true;
+  }
+  if(mode==='arc'&&(up==='CE'||up==='CENTER'||up==='CENTRE')){ts.plinePhase='center';promptForTool();return true;}
+  if(mode==='arc'&&(up==='A'||up==='ANGLE')){ts.plinePhase='angle';promptForTool();inputEl.focus();return true;}
+  if(mode==='arc'&&(up==='R'||up==='RADIUS')){ts.plinePhase='radius';promptForTool();inputEl.focus();return true;}
+  if(mode==='arc'&&(up==='D'||up==='DIRECTION')){ts.plinePhase='direction';promptForTool();return true;}
+  if(up==='W'||up==='WIDTH'||up==='H'||up==='HALFWIDTH'){
+    ts.plinePhase=(up==='H'||up==='HALFWIDTH')?'halfwidthStart':'widthStart';
+    promptForTool();inputEl.focus();return true;
+  }
+  return false;
+}
+function plineUndo(){
+  const ts=state.ts;
+  if(ts.plinePhase||(ts.arcSpec&&ts.arcSpec.kind!=='tangent')){
+    ts.plinePhase=null;
+    ts.arcSpec=(ts.plineMode==='arc')?{kind:'tangent'}:null;
+    log('PLINE arc option cancelled.','أُلغي خيار القوس الحالي وبقيت داخل PLINE');
+  }else if(ts.pts&&ts.pts.length>1){
+    ts.pts.pop();
+    const last=ts.pts[ts.pts.length-1];
+    if(last)delete last.bulge;
+    log('Undo last PLINE segment.','تُراجع عن آخر قطعة في PLINE');
+  }else if(ts.pts&&ts.pts.length===1){
+    ts.pts=[];
+    log('Undo PLINE start point.','تُراجع عن نقطة بداية PLINE');
+  }
+  promptForTool();draw();
+}
+function plineAddPoint(p){
+  const ts=state.ts;ts.pts=ts.pts||[];
+  if(!ts.pts.length){ts.pts.push({x:p.x,y:p.y});ts.rubber=true;return;}
+  const phase=ts.plinePhase;
+  if(phase==='second'||phase==='center'||phase==='direction'){
+    const last=ts.pts[ts.pts.length-1];
+    if(phase==='direction'){
+      const dx=p.x-last.x,dy=p.y-last.y,L=Math.hypot(dx,dy);
+      if(L<1e-9){log('Pick a direction point away from the last vertex.','اضغط نقطة باتجاه المماس بعيدًا عن آخر نقطة');return;}
+      ts.arcSpec={kind:'direction',tangent:{x:dx/L,y:dy/L}};
+    }else{
+      ts.arcSpec={kind:phase,pt:{x:p.x,y:p.y}};
+    }
+    ts.plinePhase=null;
+    log(phase==='second'?'Second point set: specify arc endpoint.':
+        phase==='center'?'Arc centre set: specify arc endpoint.':
+        'Tangent direction set: specify arc endpoint.',
+        phase==='second'?'ثُبّتت النقطة الثانية — اكتب الآن نقطة نهاية القوس':
+        phase==='center'?'ثُبّت مركز القوس — اكتب الآن نقطة نهايته':
+        'ثُبّت اتجاه المماس — اكتب الآن نقطة نهاية القوس');
+    promptForTool();draw();return;
+  }
+  if(phase)ts.plinePhase=null; /* numeric option abandoned by a point */
+  const last=ts.pts[ts.pts.length-1];
+  if(dist(last,p)<1e-9){
+    log('Same as last vertex — pick another point.','هذه نفس آخر نقطة — اختر نقطة أخرى');
+    return;
+  }
+  let end={x:p.x,y:p.y};
+  if((ts.plineMode||'line')==='arc'){
+    const r=plineBulgeFor(ts,last,p);
+    if(!r){
+      lastCmdError='arc-radius-too-small';
+      log('Arc radius too small for that endpoint.','نصف قطر القوس أصغر من نصف المسافة إلى نقطة النهاية — اكتب نقطة أقرب أو اختر R من جديد');
+      promptForTool();return;
+    }
+    end=r.end;
+    if(r.bulge)last.bulge=r.bulge;else delete last.bulge;
+    ts.arcSpec={kind:'tangent'}; /* stay in Arc mode; next arc is tangent */
+  }else{
+    delete last.bulge;
+  }
+  ts.pts.push(end);ts.rubber=true;
+}
+function plineNumeric(n){
+  const ts=state.ts,phase=ts.plinePhase;
+  if(!phase)return false;
+  if(phase==='radius'){
+    if(n===0){log('Radius must not be zero.','نصف قطر القوس لا يكون صفرًا — اكتب قيمة موجبة');return true;}
+    ts.arcSpec={kind:'radius',r:Math.abs(n)};ts.plinePhase=null;
+    log('Arc radius '+Math.abs(n)+': specify endpoint.','نصف قطر القوس '+Math.abs(n)+' — اكتب الآن نقطة نهايته');
+    promptForTool();return true;
+  }
+  if(phase==='angle'){
+    ts.arcSpec={kind:'angle',deg:n};ts.plinePhase=null;
+    log('Arc included angle '+n+'°: specify endpoint.','زاوية القوس '+n+' درجة — اكتب الآن نقطة نهايته');
+    promptForTool();return true;
+  }
+  if(phase==='direction'){
+    ts.arcSpec={kind:'direction',tangent:{x:Math.cos(rad(n)),y:Math.sin(rad(n))}};
+    ts.plinePhase=null;
+    log('Tangent direction '+n+'°: specify endpoint.','اتجاه المماس '+n+' درجة — اكتب الآن نقطة نهاية القوس');
+    promptForTool();return true;
+  }
+  if(phase==='length'){
+    ts.plinePhase=null;
+    const tan=plineLastTangent(ts.pts)||{x:1,y:0};
+    const last=ts.pts[ts.pts.length-1];
+    plineAddPoint({x:last.x+tan.x*n,y:last.y+tan.y*n});
+    promptForTool();draw();return true;
+  }
+  if(phase==='widthStart'||phase==='halfwidthStart'){
+    ts.plineWidthStart=Math.abs(n)*(phase==='halfwidthStart'?2:1);
+    ts.plinePhase=phase==='halfwidthStart'?'halfwidthEnd':'widthEnd';
+    promptForTool();return true;
+  }
+  if(phase==='widthEnd'||phase==='halfwidthEnd'){
+    const endW=Math.abs(n)*(phase==='halfwidthEnd'?2:1);
+    ts.plineWidth=((ts.plineWidthStart||0)+endW)/2;
+    ts.plinePhase=null;
+    log('PLINE width '+ts.plineWidth+'.','عرض خط PLINE الآن '+ts.plineWidth+' وحدة رسم');
+    promptForTool();draw();return true;
+  }
+  return false;
+}
 function finishPolyline(close){
   const ts=state.ts;
   if(!ts.pts||ts.pts.length<2){state.ts={pts:[]};promptForTool();draw();return;}
-  if(state.tool==='polyline')
-    addEntity(newEntity({type:'polyline',pts:ts.pts,closed:!!close&&ts.pts.length>2}));
-  else if(state.tool==='spline')
+  if(state.tool==='spline'){
     addEntity(newEntity({type:'spline',pts:ts.pts}));
+    state.ts={pts:[]};promptForTool();draw();return;
+  }
+  const pts=ts.pts.map(q=>{const o={x:q.x,y:q.y};if(q.bulge)o.bulge=q.bulge;return o;});
+  const last=pts[pts.length-1];
+  const arcMode=(ts.plineMode||'line')==='arc';
+  const closed=!!close&&(pts.length>2||arcMode);
+  if(close&&!closed)
+    log('PLINE needs at least 3 points to close with lines.','إغلاق PLINE بالخطوط يحتاج ثلاث نقاط على الأقل — أُنهي مفتوحًا');
+  if(closed&&arcMode){
+    /* CLose in Arc mode: closing segment is an arc (tangent, or through
+       the Second pt / Direction already specified) */
+    const r=plineBulgeFor(ts,last,pts[0]);
+    if(r&&r.bulge)last.bulge=r.bulge;else delete last.bulge;
+  }else{
+    delete last.bulge;
+  }
+  const props={type:'polyline',pts,closed};
+  if(ts.plineWidth)props.plineWidth=ts.plineWidth;
+  addEntity(newEntity(props));
   state.ts={pts:[]};promptForTool();draw();
 }
 /* ================= expanded tools logic ================= */
@@ -4953,7 +5291,10 @@ function renderDynOptions(){
   let opts=[];
   const t=state.tool,ts=state.ts;
   if(t==='line'&&ts.pts&&ts.pts.length)opts=[['Undo','U'],['Close','C']];
-  else if(t==='polyline'&&ts.pts&&ts.pts.length)opts=[['Close','C'],['Undo','U']];
+  else if(t==='polyline'&&ts.pts&&ts.pts.length)
+    opts=ts.plineMode==='arc'
+      ?[['Line','L'],['Second pt','S'],['Close','C'],['Undo','U']]
+      :[['Arc','A'],['Close','C'],['Undo','U']];
   else if(t==='circle'&&ts.pts&&ts.pts.length)opts=[['Diameter','D']];
   else if(t==='circle')opts=[['2P','2P'],['3P','3P']];
   else if(['move','copy','stretch'].includes(t)&&ts.targets&&ts.targets.length&&!ts.base)opts=[['Displacement','DISPLACEMENT']];
@@ -5176,8 +5517,10 @@ function runCommandInner(val){
   if(/^-?\d+(?:\.\d+)?$/.test(val)){
     if(applyNumeric(+val))return;
   }
-  if(up==='C'&&(state.tool==='polyline')){finishPolyline(true);return;}
-  if(up==='U'||up==='UNDO'){undo();return;}
+  /* PLINE segment options (A/S/L/C/U/…) belong to the running PLINE,
+     never to the Arc/Stretch/Line/Circle tools */
+  if(state.tool==='polyline'&&state.ts.pts&&state.ts.pts.length&&plineOption(up))return;
+  if((up==='U'||up==='UNDO')&&!(state.tool==='line'&&state.ts.pts&&state.ts.pts.length)){undo();return;}
   if(up==='REDO'){redo();return;}
   if(up==='ZE'||up==='ZOOMEXTENTS'){state.mode==='2d'?zoomExtents():zoomExtents3d();return;}
   if(up==='Z'||up==='ZOOM'){zoomCommand('');return;}
@@ -5233,9 +5576,10 @@ function runCommandInner(val){
     log('Specify displacement as dx,dy or @dx,dy or length<angle, then Enter.','اكتب الإزاحة dx,dy أو @dx,dy أو طول<زاوية ثم Enter عند النقطة الثانية');
     inputEl.focus();return;
   }
-  if(state.tool==='circle'&&up==='D'&&state.ts.pts&&state.ts.pts.length){
+  if(state.tool==='circle'&&(up==='D'||up==='DIAMETER')&&state.ts.pts&&state.ts.pts.length){
     state.ts.phase='diameter';
     setPrompt('CIRCLE: specify diameter','اكتب قطر الدائرة ثم Enter');
+    log('CIRCLE Diameter option.','خيار القطر في CIRCLE — القيمة التالية قطر كامل لا نصف قطر');
     inputEl.focus();return;
   }
   if(state.tool==='circle'&&(up==='2P'||up==='3P')){activateTool(up==='2P'?'circle2P':'circle3P');return;}
@@ -5341,6 +5685,7 @@ function zoomCommand(arg){
 }
 function applyNumeric(n){
   const t=state.tool,ts=state.ts;
+  if(t==='polyline'&&plineNumeric(n))return true;
   if(t==='circle'&&ts.phase==='diameter'&&ts.pts&&ts.pts.length){
     const c=ts.pts[0];addEntity(newEntity({type:'circle',cx:c.x,cy:c.y,r:Math.abs(n)/2}));
     log('Circle diameter '+Math.abs(n),'دائرة بقطر '+Math.abs(n));return true;
@@ -5572,9 +5917,10 @@ document.addEventListener('keydown',e=>{
 /* ================= help ================= */
 const HELP_ROWS=[
  ['L','Line','رسم خط مستقيم بين نقطتين'],
- ['PL','Polyline','خط متعدد متصل، C للإغلاق'],
- ['C','Circle','دائرة: المركز ثم نصف القطر'],
- ['A','Arc','قوس يمر بثلاث نقاط'],
+ ['PL','Polyline','خط متعدد: A قوس مماس، S نقطة ثانية، L خط، C إغلاق، U تراجع'],
+ ['C','Circle','دائرة: المركز ثم نصف القطر، أو D ثم القطر'],
+ ['A','Arc','قوس يمر بثلاث نقاط — وداخل PLINE تعني A وضع القوس المماس'],
+ ['S / L (داخل PLINE)','Second pt / Line','داخل PLINE بوضع القوس: S قوس بنقطة ثانية، L رجوع للخط المستقيم'],
  ['REC','Rectangle','مستطيل أو مربع بزاويتين متقابلتين'],
  ['POL','Polygon','مضلّع منتظم بعدد أضلاع تختاره'],
  ['EL','Ellipse','قطع ناقص (بيضوي)'],
