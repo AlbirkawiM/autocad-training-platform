@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>منصة تدريب AutoCAD</title>
+<title>Auto Love</title>
 <style>
 :root{
   --chrome:#2e2e2e; --chrome2:#3a3a3a; --chrome3:#454545; --line:#1c1c1c; --line2:#555;
@@ -393,6 +393,167 @@ body.start-on #main,body.start-on #commandArea,body.start-on #statusbar{display:
   .start-toolbar{margin-bottom:14px;gap:8px}
   #ribbon{min-height:90px}
 }
+
+/* ===== Auto Love branding + phone dimensions / fullscreen ===== */
+#app{height:100svh;height:var(--app-h,100dvh)}
+#fullscreenBtn{display:flex;align-items:center;gap:6px;height:26px;min-height:26px;padding:0 10px;border:1px solid #2e7fa8;border-radius:13px;background:#155a7d;color:#fff;font-size:11.5px;font-weight:600;white-space:nowrap;flex:none}
+#fullscreenBtn:hover{background:#1b6d97}
+#fullscreenBtn .fs-icon{display:grid;place-items:center}
+#fullscreenBtn svg{width:15px;height:15px;display:block}
+#fullscreenBtn .fs-label{font-family:Tahoma,"Noto Sans Arabic",sans-serif}
+#ribbonToggleBtn{display:none;align-items:center;gap:4px;height:24px;min-height:24px;padding:0 9px;border:1px solid #59636d;border-radius:12px;background:#3d454f;color:#e6e9ec;font-size:11.5px;font-family:Tahoma,"Noto Sans Arabic",sans-serif;white-space:nowrap;flex:none}
+#ribbonToggleBtn:hover{background:#4a545f}
+body.ribbon-collapsed #ribbon{display:none}
+#ribbon{min-height:86px}
+.stack select{height:20px;min-height:20px;font-size:10.5px;padding:1px 3px;background:#4a5158;border:1px solid #626b74;border-radius:2px;max-width:96px;color:#e6e9ec}
+.brand-block{margin:0 0 30px}
+#startSide .brand-block h2{font-size:21px;font-weight:700;letter-spacing:.01em;color:#fff;margin:0 0 5px}
+.brand-credit{margin:0 0 7px;font-family:Tahoma,"Noto Sans Arabic",sans-serif;font-size:11.5px;line-height:1.6;color:#f0c9a8;text-align:left;white-space:nowrap}
+@media (min-width:1101px){#startSide{width:254px;padding-left:20px;padding-right:20px}#openMenu{margin:0 -20px}}
+.brand-credit bdi{color:#ffd9b0;font-weight:600}
+.brand-note{margin:0;font-size:10.5px;line-height:1.55;color:#9fb3c4}
+.status-credit{font-family:Tahoma,"Noto Sans Arabic",sans-serif;font-size:11px;color:#c9a86a;white-space:nowrap;padding:0 4px 0 10px;flex:none}
+.status-credit bdi{color:#e3c491}
+/* dynamic input (coordinate fields near cursor / docked on phones) */
+#dynInput{position:absolute;z-index:8;display:flex;align-items:center;gap:5px;background:rgba(38,42,47,.94);border:1px solid #59636d;border-radius:6px;padding:4px 6px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+#dynInput[hidden]{display:none}
+#dynInput .dyn-title{font-size:10px;color:#8fd0f2;white-space:nowrap;font-family:Tahoma,"Noto Sans Arabic",sans-serif}
+.dyn-field{display:flex;align-items:center;gap:3px;font-size:10.5px;color:#c3ccd4;font-family:Tahoma,"Noto Sans Arabic",sans-serif}
+.dyn-field[hidden]{display:none}
+.dyn-field input{width:62px;height:28px;min-height:28px;background:#1f2328;border:1px solid #59636d;border-radius:3px;color:#fff;font-size:12.5px;padding:2px 5px;font-variant-numeric:tabular-nums}
+.dyn-field input:focus{border-color:#35b6ec;outline:none;background:#24333c}
+#dynApply{width:34px;height:28px;min-height:28px;background:#0a9bd8;color:#fff;border-radius:4px;font-size:15px;font-weight:700;flex:none}
+#coords{background:none;border:0;cursor:pointer;font:inherit}
+#coords:hover{color:#fff;text-decoration:underline}
+#dynOptions{display:flex;gap:4px}
+#dynOptions button{height:26px;min-height:26px;padding:0 8px;border:1px solid #59636d;border-radius:13px;background:#2b3138;color:#cfe8f5;font-size:11px;white-space:nowrap}
+#dynOptions button:hover{background:#155a7d;color:#fff}
+#dynKeypadBtn,#dynSettingsBtn{width:32px;height:28px;min-height:28px;border:1px solid #59636d;border-radius:4px;background:#2b3138;color:#e6e9ec;flex:none}
+#dynKeypad{display:none}
+#dynInput.keypad-on{flex-wrap:wrap;max-width:min(96vw,430px)}
+#dynInput.keypad-on #dynKeypad{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;flex:1 1 100%;margin-top:2px}
+#dynKeypad button{height:36px;min-height:36px;border:1px solid #59636d;border-radius:5px;background:#2b3138;color:#fff;font-size:12.5px;font-family:Tahoma,"Noto Sans Arabic",sans-serif}
+#dynKeypad button:active{background:#155a7d}
+#dsettingsOverlay{position:fixed;inset:0;z-index:160;background:rgba(0,0,0,.62);display:none;place-items:center;padding:14px}
+#dsettingsOverlay.open{display:grid}
+.ds-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ds-grid label{font-size:12.5px;color:#c3ccd4;display:flex;flex-direction:column;gap:5px;line-height:1.5}
+.ds-grid select{height:36px;min-height:36px;font-size:13px}
+.ds-grid .ds-check{flex-direction:row;align-items:center;gap:8px}
+.ds-check input{width:20px;height:20px;accent-color:#0a9bd8}
+@media (max-width:640px){.ds-grid{grid-template-columns:1fr}}
+@media (max-width:760px),(max-height:540px) and (max-width:1100px){
+  #dynInput{left:6px;right:48px;bottom:6px;top:auto!important;overflow-x:auto;scrollbar-width:none}
+  #dynInput::-webkit-scrollbar{display:none}
+  #dynInput .dyn-title{display:none}
+  .dyn-field input{width:56px;height:32px;min-height:32px;font-size:13px}
+  #dynApply{height:32px;min-height:32px;width:38px}
+  body.dyn-on #ucsIcon{bottom:52px}
+}
+/* compact phone layout: portrait phones and short landscape phones */
+@media (max-width:760px),(max-height:540px) and (max-width:1100px){
+  #titlebar{height:36px;min-height:36px;padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px));gap:3px}
+  #appMenuBtn{width:30px;height:30px}
+  .qa-btn{width:31px;height:31px}
+  .qa-btn svg{width:17px;height:17px}
+  #titleSearch,.win-ctl,#cartBtn{display:none}
+  #docTitle{display:none}
+  .signin-text{display:none}
+  .title-link{padding:3px 5px;min-height:31px}
+  #fullscreenBtn{height:32px;min-height:32px;padding:0 11px;font-size:12.5px;border-radius:16px}
+  #ribbonTabs{padding:0 2px;mask-image:linear-gradient(90deg,#000 94%,transparent)}
+  .rtab{padding:5px 10px;font-size:12px;min-height:29px}
+  #ribbon{min-height:0;height:auto;padding:2px 2px 0;align-items:flex-start;mask-image:linear-gradient(90deg,#000 94%,transparent)}
+  .panel{padding:0 4px}
+  .panel-tools{flex:none;align-items:flex-start}
+  .panel-name{font-size:9.5px;line-height:1.25;padding:1px 0 2px;min-height:15px}
+  .tool-btn{width:43px;min-height:54px;font-size:9.5px;padding:2px 1px;gap:3px;justify-content:center}
+  .tool-btn svg{width:24px;height:24px}
+  .tool-btn.row{min-width:74px;min-height:19px;font-size:9.5px;padding:1px 4px 1px 2px;gap:4px}
+  .tool-btn.row svg{width:15px;height:15px}
+  .stack{gap:0;padding-top:0}
+  .panel-extra{gap:2px;padding:0 1px 2px}
+  .panel-extra select{max-width:82px;height:18px;min-height:18px}
+  .stack select{height:18px;min-height:18px;max-width:84px}
+  .panel-extra input[type=color]{height:18px}
+  #fileTabs{min-height:38px;padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
+  #hamburger{width:32px;height:32px}
+  .dtab{padding:5px 9px;min-height:32px;font-size:12px}
+  #newTabBtn{width:30px;height:30px}
+  #ribbonToggleBtn{display:flex;height:32px;min-height:32px}
+  #panelJump{display:block;height:32px;min-height:32px;font-size:11.5px;background:#3d454f;border:1px solid #59636d;color:#e6e9ec;border-radius:3px}
+  #workspaceSel{height:32px;min-height:32px;font-size:11.5px}
+  #allToolsBtn{height:32px;min-height:32px;padding:0 9px;font-size:11.5px}
+  #explainBtn{height:32px;min-height:32px;padding:0 10px;font-size:11.5px}
+  #commandArea{padding:3px max(8px,env(safe-area-inset-right,0px)) 4px max(8px,env(safe-area-inset-left,0px))}
+  #cmdHistory{height:17px;font-size:11px}
+  #cmdHistory div{line-height:17px}
+  #cmdRow{flex-wrap:nowrap;gap:6px}
+  #cmdPrompt{flex:0 1 auto;max-width:36%;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+  #cmdInput{height:36px;min-height:36px;font-size:13.5px;padding:5px 8px}
+  #cmdEnter{height:36px;min-height:36px;padding:0 13px}
+  #statusbar{padding:1px max(6px,env(safe-area-inset-right,0px)) 1px max(6px,env(safe-area-inset-left,0px))}
+  .stab{padding:3px 9px;min-height:26px;font-size:11.5px}
+  .st-toggle{padding:3px 6px;min-height:26px;font-size:10.5px}
+  #coords{font-size:11px}
+  .status-credit{font-size:10.5px}
+  #ucsIcon{width:44px;height:44px;left:8px;bottom:8px}
+  #navBar{right:7px;gap:3px}
+  .nav-btn{width:35px;height:35px}
+  #modeBadge{left:8px;top:8px;padding:3px 8px;font-size:11px}
+  #viewCube{right:8px;top:8px}
+  #viewCube .cube{grid-template-columns:repeat(3,30px);grid-template-rows:repeat(3,23px)}
+  #viewCube button{min-height:23px;font-size:8.5px}
+  .brand-block{margin-bottom:12px}
+  #startSide .brand-block h2{font-size:19px}
+  .brand-credit{font-size:12.5px;margin-bottom:4px}
+  .brand-note{font-size:10px}
+}
+/* phone landscape: one slim row for drawing tabs + selectors, canvas gets the height */
+@media (max-height:540px) and (max-width:1100px){
+  #docTitle{display:block;position:static;transform:none;font-size:13px;font-weight:600;color:#fff;margin:0 2px 0 4px}
+  #docTitle .sim-tag{display:none}
+  #fileTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:2px;padding-bottom:2px}
+  #fileTabs::-webkit-scrollbar{display:none}
+  #fileTabs .spacer{display:block;min-width:4px}
+  #drawingTabs{flex:none}
+  #panelJump{order:0;flex:0 1 104px;max-width:104px}
+  #workspaceSel{order:0;flex:0 1 168px;max-width:168px}
+  #allToolsBtn{order:0}
+  #explainBtn{order:0}
+  #startScreen{flex-direction:row}
+  #startSide{width:224px;padding:14px 16px 10px;flex:none}
+  .brand-credit{font-size:11px}
+  #startSide h2{margin-bottom:0}
+  #openMenu{margin:0 -16px}
+  .start-nav{flex-direction:column;flex-wrap:nowrap;gap:2px;margin-top:10px}
+  .start-nav button{padding:4px 0;min-height:28px}
+  .start-links{display:none}
+  #startMain{padding:14px 18px 20px}
+  #startMain h1{margin-bottom:12px;font-size:16px}
+  .start-toolbar{margin-bottom:12px;gap:8px}
+  #recentGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .recent-meta{padding:8px 10px;gap:7px}
+  .recent-thumb{aspect-ratio:2.1}
+}
+/* phone portrait: selectors wrap to a second compact row, credit stays on Start */
+@media (max-width:760px) and (orientation:portrait){
+  #fileTabs{flex-wrap:wrap;row-gap:4px;padding-top:2px;padding-bottom:4px}
+  #fileTabs .spacer{display:none}
+  #ribbonToggleBtn{order:2}
+  #panelJump{order:3;flex:1 1 70px;max-width:none}
+  #workspaceSel{order:4;flex:1 1 120px;max-width:none}
+  #allToolsBtn{order:5}
+  #explainBtn{order:6}
+  .status-credit{display:none}
+  #cmdPrompt{max-width:34%}
+  #startSide{width:100%;padding:12px 16px 6px}
+  .recent-meta{padding:9px 10px;gap:8px}
+}
+@media (max-width:430px){
+  #qa-help{display:none}
+  #fullscreenBtn{padding:0 9px}
+}
 </style>
 </head>
 <body>
@@ -400,11 +561,12 @@ body.start-on #main,body.start-on #commandArea,body.start-on #statusbar{display:
   <header id="titlebar">
     <button id="appMenuBtn" data-tip="Application Menu" data-ar="قائمة التطبيق: منها تبدأ رسمًا جديدًا، أو تفتح مثالًا جاهزًا للتدريب، أو تصل إلى المساعدة." data-steps="اضغط الزر الأحمر ثم اختر الأمر المطلوب." aria-label="Application Menu"></button>
     <span id="quickAccess" style="display:flex;gap:1px"></span>
-    <div id="docTitle"><b>Autodesk AutoCAD 2024</b><span class="sim-tag">Training Simulator · محاكاة تدريبية</span></div>
+    <div id="docTitle"><b>Auto Love</b><span class="sim-tag">AutoCAD Training Simulator · محاكاة تدريبية تعليمية</span></div>
     <div class="spacer"></div>
+    <button id="fullscreenBtn" data-tip="Fullscreen — ملء الشاشة" data-ar="ملء الشاشة: يكبّر المنصة على كامل شاشة الهاتف ويخفي شريط المتصفح حتى تكبر ساحة الرسم. اضغطه مرة أخرى للخروج من ملء الشاشة." data-steps="اضغط الزر للدخول إلى ملء الشاشة، واضغطه مرة أخرى للخروج." aria-label="ملء الشاشة Fullscreen" aria-pressed="false"><span class="fs-icon" aria-hidden="true"></span><span class="fs-label">ملء الشاشة</span></button>
     <input id="titleSearch" type="text" placeholder="Type a keyword or phrase" autocomplete="off"
       data-tip="Search Commands" data-ar="بحث عن أمر أو أداة بالاسم الإنجليزي، مثل Array أو Circle. اكتب ثم اضغط Enter فتظهر قائمة الأدوات المطابقة مع شرحها بالعربي." data-steps="اكتب اسم الأداة ثم Enter." aria-label="Search commands">
-    <button class="title-link" id="signInBtn" data-tip="Sign In" data-ar="في AutoCAD الأصلي هذا لتسجيل الدخول بحساب Autodesk. هنا منصة تدريب فقط، لا حاجة لأي حساب ولا تُطلب أي بيانات." data-steps="اضغط للمتابعة كطالب دون حساب."><span aria-hidden="true">👤</span> Sign In</button>
+    <button class="title-link" id="signInBtn" data-tip="Sign In" data-ar="في AutoCAD الأصلي هذا لتسجيل الدخول بحساب Autodesk. هنا منصة تدريب فقط، لا حاجة لأي حساب ولا تُطلب أي بيانات." data-steps="اضغط للمتابعة كطالب دون حساب."><span aria-hidden="true">👤</span><span class="signin-text">Sign In</span></button>
     <button class="title-link" id="cartBtn" data-tip="Autodesk Store" data-ar="في النسخة الأصلية يفتح متجر Autodesk. في منصة التدريب لا توجد مشتريات، كل الأدوات متاحة للتعلم مجانًا." data-steps="لا حاجة له أثناء التدريب." aria-label="Store">🛒</button>
     <button class="title-link" id="titleHelpBtn" data-tip="Help" data-ar="المساعدة: قائمة أهم اختصارات لوحة المفاتيح مع شرح كل أمر بالعربي." data-steps="اضغط لفتح قائمة الاختصارات." aria-label="Help">?</button>
     <button class="win-ctl" data-win="Minimize" data-tip="Minimize" data-ar="زر تصغير النافذة في برنامج سطح المكتب. في المتصفح لا وظيفة له هنا، وهو موجود لمطابقة شكل الواجهة الأصلية." data-steps="للمشاهدة والتعرف على الواجهة فقط." aria-label="Minimize">—</button>
@@ -418,6 +580,7 @@ body.start-on #main,body.start-on #commandArea,body.start-on #statusbar{display:
     <button id="hamburger" data-tip="Start Menu" data-ar="قائمة البدء: العودة إلى شاشة Start لفتح رسم جديد أو مثال تدريبي." data-steps="اضغط للعودة إلى شاشة البدء." aria-label="Start menu">☰</button>
     <div id="drawingTabs"></div>
     <div class="spacer"></div>
+    <button id="ribbonToggleBtn" data-tip="Collapse Ribbon — طي الشريط" data-ar="طي شريط الأدوات Ribbon لإخفائه وتكبير ساحة الرسم على الهاتف. اضغطه مرة أخرى لإظهار الشريط، أو اضغط أي تبويب في الأعلى." data-steps="اضغط «طي الشريط» لتكبير ساحة الرسم، و«إظهار الشريط» لعودة الأدوات." aria-label="طي شريط الأدوات" aria-expanded="true"><span class="rib-toggle-label">طي الشريط</span><span aria-hidden="true">▴</span></button>
     <select id="panelJump" aria-label="Jump to panel"></select>
     <select id="workspaceSel" data-tip="Workspace Switching" data-ar="تبديل مساحة العمل: Drafting &amp; Annotation للرسم ثنائي الأبعاد 2D، و3D Modeling للنمذجة ثلاثية الأبعاد. التبديل يغيّر الأدوات ولا يمسح رسمك." data-steps="اختر مساحة العمل من القائمة." aria-label="Workspace">
       <option value="2d">Drafting &amp; Annotation</option>
@@ -429,7 +592,11 @@ body.start-on #main,body.start-on #commandArea,body.start-on #statusbar{display:
 
   <section id="startScreen" aria-label="Start screen">
     <aside id="startSide">
-      <h2>AutoCAD 2024</h2>
+      <div class="brand-block">
+        <h2>Auto Love</h2>
+        <p class="brand-credit" dir="rtl">صنع بكل حب <bdi dir="ltr">@Eng Mohammed Albarki</bdi></p>
+        <p class="brand-note">AutoCAD Training Simulator · محاكاة تدريبية تعليمية لواجهة AutoCAD</p>
+      </div>
       <button id="openBtn" data-tip="Open" data-ar="فتح رسم: في النسخة الأصلية تفتح ملف DWG من جهازك. هنا تفتح رسومات وأمثلة تدريبية جاهزة داخل المنصة." data-steps="اضغط ثم اختر نوع الفتح من القائمة." aria-expanded="true"><span>Open...</span><span aria-hidden="true">▾</span></button>
       <div id="openMenu" class="open">
         <button id="openFilesBtn" data-tip="Open Files" data-ar="فتح رسم تدريبي فارغ جديد والبدء بالرسم مباشرة." data-steps="اضغط لبدء رسم جديد.">Open files...</button>
@@ -499,6 +666,25 @@ body.start-on #main,body.start-on #commandArea,body.start-on #statusbar{display:
         <div class="compass">N ↑</div>
       </div>
       <div id="navBar"></div>
+      <div id="dynInput" hidden aria-label="Dynamic Input — الإدخال الديناميكي">
+        <span class="dyn-title">DYN · إحداثيات</span>
+        <label class="dyn-field" data-f="x"><span>X</span><input id="dynX" type="text" inputmode="decimal" autocomplete="off" aria-label="X coordinate"></label>
+        <label class="dyn-field" data-f="y"><span>Y</span><input id="dynY" type="text" inputmode="decimal" autocomplete="off" aria-label="Y coordinate"></label>
+        <label class="dyn-field" data-f="z" hidden><span>Z</span><input id="dynZ" type="text" inputmode="decimal" autocomplete="off" aria-label="Z coordinate"></label>
+        <label class="dyn-field" data-f="len" hidden><span>طول</span><input id="dynLen" type="text" inputmode="decimal" autocomplete="off" aria-label="Length"></label>
+        <label class="dyn-field" data-f="ang" hidden><span>زاوية°</span><input id="dynAng" type="text" inputmode="decimal" autocomplete="off" aria-label="Angle degrees"></label>
+        <button id="dynApply" data-tip="Apply Point — تطبيق النقطة" data-ar="تطبيق الإحداثيات المكتوبة في حقول الإدخال الديناميكي كنقطة رسم، مثل الضغط على Enter في AutoCAD." data-steps="اكتب القيم في الحقول ثم اضغط ✓ أو Enter. Tab للتنقل بين الحقول." aria-label="تطبيق الإحداثيات Apply coordinates">✓</button>
+        <span id="dynOptions"></span>
+        <button id="dynKeypadBtn" aria-label="لوحة مفاتيح الإحداثيات Coordinate keypad" aria-expanded="false">⌨</button>
+        <button id="dynSettingsBtn" data-tip="Dynamic Input Settings — إعدادات الإدخال الديناميكي" data-ar="إعدادات DSETTINGS: صيغة الإدخال قطبية أو ديكارتية، والنقاط التالية نسبية أو مطلقة، وزاوية التتبع القطبي، ودقة الوحدات." data-steps="اضغط لفتح الإعدادات وغيّر ما تريد ثم أغلق." aria-label="إعدادات الإدخال الديناميكي">⚙</button>
+        <div id="dynKeypad" hidden>
+          <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="@">@ نسبي</button><button data-key="#"># مطلق</button>
+          <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key=",">, فاصلة</button><button data-key="<">&lt; زاوية</button>
+          <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="-">−</button><button data-key=".">.</button>
+          <button data-key="0">0</button><button data-key="back">⌫</button><button data-key="tab">Tab</button><button data-key="enter">Enter ↵</button><button data-key="esc">Esc</button>
+          <button data-cmd="FROM">FROM</button><button data-cmd="M2P">M2P</button><button data-cmd="END">END</button><button data-cmd="MID">MID</button><button data-cmd="CEN">CEN</button>
+        </div>
+      </div>
     </div>
 
     <aside id="sidePanel" class="hidden" aria-label="Properties and layers">
@@ -516,7 +702,7 @@ body.start-on #main,body.start-on #commandArea,body.start-on #statusbar{display:
     <div id="cmdRow">
       <span id="cmdPrompt">Command:</span>
       <input id="cmdInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
-        placeholder="Type a command (L, C, REC…) or coordinates x,y — اكتب أمرًا أو إحداثيات"
+        placeholder="L, C, REC… · 100,50 · @100,50 · @100&lt;45 — أمر أو إحداثيات" list="cmdList"
         data-tip="Command Line" data-ar="سطر الأوامر: قلب العمل في AutoCAD. اكتب اختصار الأداة مثل L للخط وC للدائرة وREC للمستطيل ثم Enter، أو اكتب إحداثيات مثل 50,30 أو مسافة مثل 40. الرسالة بجانبه تخبرك بالخطوة التالية دائمًا." data-steps="اكتب الأمر أو الرقم ثم اضغط Enter. Esc للإلغاء.">
       <button id="cmdEnter" data-tip="Enter" data-ar="تنفيذ الأمر المكتوب أو تأكيد الخطوة الحالية. في AutoCAD يعمل مفتاح Enter وزر الفأرة الأيمن بنفس الطريقة." data-steps="اكتب الأمر ثم اضغط Enter.">Enter ↵</button>
     </div>
@@ -539,7 +725,30 @@ body.start-on #main,body.start-on #commandArea,body.start-on #statusbar{display:
     <button class="all-close" id="allClose">Close · إغلاق</button>
   </div>
 </div>
+<datalist id="cmdList"></datalist>
 <div id="tooltip" role="tooltip"></div>
+<div id="dsettingsOverlay" role="dialog" aria-label="Drafting Settings">
+  <div class="help-card">
+    <h2>DSETTINGS · UNITS</h2>
+    <p class="sub">إعدادات الرسم والإدخال الديناميكي والوحدات. أهم قاعدة: مع Dynamic Input النقطة الأولى مطلقة، والنقاط التالية نسبية افتراضيًا، و# تفرض المطلق و@ للنسبي الصريح.</p>
+    <div class="ds-grid">
+      <label>Dynamic Input (DYNMODE)
+        <select id="dsDynMode"><option value="0">0 — Off · إيقاف</option><option value="1">1 — Pointer Input · إحداثيات</option><option value="2">2 — Dimensional · طول/زاوية</option><option value="3" selected>3 — Both · الاثنان</option></select></label>
+      <label>Pointer format · صيغة الإدخال
+        <select id="dsDynFormat"><option value="polar" selected>Polar · قطبي (طول/زاوية)</option><option value="cartesian">Cartesian · ديكارتي (ΔX/ΔY)</option></select></label>
+      <label>Subsequent points · النقاط التالية
+        <select id="dsDynSub"><option value="relative" selected>Relative · نسبية من آخر نقطة</option><option value="absolute">Absolute · مطلقة دائمًا</option></select></label>
+      <label>Polar increment · زاوية التتبع القطبي
+        <select id="dsPolarInc"><option>15</option><option>30</option><option selected>45</option><option>90</option></select></label>
+      <label>Units precision · دقة الإحداثيات (منازل عشرية)
+        <select id="dsPrecision"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+      <label class="ds-check"><input type="checkbox" id="dsOsnap"> Object Snap F3 · الالتقاط للعناصر</label>
+      <label class="ds-check"><input type="checkbox" id="dsOtrack"> Object Snap Tracking F11 · تتبع الالتقاط</label>
+      <label class="ds-check"><input type="checkbox" id="dsPolar"> Polar Tracking F10 · التتبع القطبي</label>
+    </div>
+    <div class="close-row"><button id="dsettingsClose">Close · إغلاق</button></div>
+  </div>
+</div>
 <div id="helpOverlay">
   <div class="help-card">
     <h2>Keyboard Shortcuts</h2>
@@ -865,7 +1074,8 @@ const state={
   currentLayer:'0', curColor:null, curLinetype:'Continuous', curLineweight:1.4,
   filletRadius:10, chamferDist:10, polygonSides:6,
   selection:new Set(), sel3d:null, lastProfile:null,
-  toggles:{grid:true,snap:false,ortho:false,polar:false,osnap:true},
+  toggles:{grid:true,snap:false,ortho:false,polar:false,osnap:true,dyn:true,osnap3d:false,ducs:false,otrack:true},
+  coordMode:0,lastPoint:null,lastPoint3d:null,angleLock:null,snapOverride:null,pendingPoint:null,ttPoint:null,cursorGround:null,dynMode:3,dynFormat:'polar',dynSubsequent:'relative',polarIncrement:45,unitPrecision:2,ucsOrigin:{x:0,y:0},ucsAngle:0,ucsHistory:[],viewHistory:[],prevSelection:[],cmdHistory:[],cmdHistIdx:-1,
   view:{scale:2.2,ox:160,oy:420},
   cam:{az:0.75,el:0.52,dist:330,target:[0,18,0]},
   visual:'shaded', grid3:true,
@@ -893,7 +1103,18 @@ function log(msg,ar){
   }
   while(histEl.children.length>4)histEl.removeChild(histEl.firstChild);
 }
-function setPrompt(en,ar){ promptEl.innerHTML=en+(ar?' <span class="ar">'+ar+'</span>':''); }
+function setPrompt(en,ar){
+  if(state.mode==='2d'&&state.tool!=='select'&&state.tool!=='pan'&&/specify|point|corner|center|pick/i.test(en)){
+    en+=' or [100,50 / @100,50 / @100&lt;45]';
+    ar=(ar||'')+' — أو اكتب إحداثيات: 100,50 مطلقة، @100,50 نسبية، @100&lt;45 قطبية (طول&lt;زاوية)';
+  }
+  if(state.mode==='3d'&&SOLID_TOOLS.includes(state.tool)){
+    en+=' or [100,50,20 / @100,50,20]';
+    ar=(ar||'')+' — أو اكتب إحداثيات ثلاثية: 100,50,20 مطلقة، @100,50,20 نسبية';
+  }
+  promptEl.innerHTML=en+(ar?' <span class="ar">'+ar+'</span>':'');
+  if(typeof updateDynPanel==='function')updateDynPanel();
+}
 function promptForTool(){
   const t=state.tool, ts=state.ts;
   if(state.mode==='3d'){
@@ -974,6 +1195,7 @@ document.addEventListener('pointerout',e=>{
   if(e.target.closest&&e.target.closest('[data-tip]')&&!tipPinned){clearTimeout(tipTimer);hideTip();}
 });
 document.addEventListener('focusin',e=>{
+  if(matchMedia('(pointer:coarse)').matches)return;
   const el=e.target.closest&&e.target.closest('[data-tip]'); if(el)showTip(el);
 });
 document.addEventListener('focusout',()=>{if(!tipPinned)hideTip();});
@@ -988,7 +1210,7 @@ document.addEventListener('pointerdown',e=>{
 document.addEventListener('click',e=>{
   if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false;return;}
   const el=e.target.closest&&e.target.closest('[data-tip]');
-  if(state.explain&&el&&el.id!=='explainBtn'){
+  if(state.explain&&el&&el.id!=='explainBtn'&&el.id!=='fullscreenBtn'&&el.id!=='ribbonToggleBtn'&&el.id!=='dynApply'&&el.id!=='dynSettingsBtn'){
     e.preventDefault();e.stopPropagation();showTip(el);tipPinned=true;return;
   }
   if(tipPinned&&!el)hideTip();
@@ -997,6 +1219,7 @@ document.addEventListener('click',e=>{
 /* ================= ribbon construction (reference layout) ================= */
 function toast(ar){const t=$('#toast');t.textContent=ar;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),4200);}
 function infoAction(id){const t=T[id];if(!t)return;toast(t.ar);log(t.label+' — training explanation.','شرح تدريبي: '+t.ar);}
+reg('dynT','Dynamic Input','measure','F12','الإدخال الديناميكي Dynamic Input: حقول إحداثيات وطول وزاوية تظهر بجانب المؤشر أثناء الرسم وتتحدث مباشرة. اكتب فيها القيم واضغط Enter، وTab للتنقل بين الحقول. على الهاتف تظهر كشريط مضغوط أسفل ساحة الرسم.','فعّله أو أوقفه بزر DYN في شريط الحالة أو F12، ثم ارسم خطًا واكتب الطول والزاوية.');
 reg('attachInfo','Attach','xref','ATTACH','إرفاق ملف خارجي (رسم أو صورة أو PDF) كمرجع داخل رسمك الحالي دون دمجه فيه.','في التدريب استخدم Underlay لإدراج إطار مرجعي.');
 reg('dataExtract','Data Extraction','tableIc','DATAEXTRACTION','استخراج بيانات العناصر (أطوال، مساحات، أعداد) إلى جدول تلقائيًا لحساب الكميات.','للمعرفة؛ جرّب AREA وLIST لقياس العناصر هنا.');
 reg('calculator','QuickCalc','measure','QC','آلة حاسبة سريعة داخل AutoCAD لحساب الأطوال والزوايا أثناء الرسم.','اكتب العمليات في سطر الأوامر أو استخدم DIST للقياس.');
@@ -1349,7 +1572,7 @@ function buildRibbon(){
   tabs.forEach(name=>{
     const b=document.createElement('button');b.className='rtab'+(name===state.ribbonTab?' active':'');b.textContent=name;
     b.dataset.tip=name+' Tab';b.dataset.ar=arMap[name]||'';b.dataset.steps='اضغط لعرض أدوات هذا التبويب.';
-    b.addEventListener('click',()=>{state.ribbonTab=name;buildRibbon();});
+    b.addEventListener('click',()=>{state.ribbonTab=name;buildRibbon();if(document.body.classList.contains('ribbon-collapsed'))setRibbonCollapsed(false);});
     nav.appendChild(b);
   });
   const more=document.createElement('button');more.className='rtab';more.textContent='▾';more.setAttribute('aria-label','More tabs');
@@ -1469,7 +1692,7 @@ function buildStatusBar(){
     bar.appendChild(b);
   });
   const sep=document.createElement('span');sep.className='st-sep';bar.appendChild(sep);
-  const toggles=[['grid','GRID','gridT'],['snap','SNAP','snapT'],['ortho','ORTHO','ortho'],['polar','POLAR','polar'],['osnap','OSNAP','osnap']];
+  const toggles=[['grid','GRID','gridT'],['snap','SNAP','snapT'],['ortho','ORTHO','ortho'],['polar','POLAR','polar'],['osnap','OSNAP','osnap'],['dyn','DYN','dynT']];
   toggles.forEach(([key,label,tid])=>{
     const t=T[tid],b=document.createElement('button');
     b.className='st-toggle'+(state.toggles[key]?' on':'');b.id='st-'+key;
@@ -1479,14 +1702,29 @@ function buildStatusBar(){
     b.addEventListener('click',()=>toggleStatus(key));
     bar.appendChild(b);
   });
-  const coords=document.createElement('span');coords.id='coords';coords.textContent='0.00 , 0.00';
+  const coords=document.createElement('button');coords.id='coords';coords.textContent='0.00 , 0.00';
+  coords.dataset.tip='Coordinates — الإحداثيات';
+  coords.dataset.ar='قراءة إحداثيات المؤشر مباشرة. اضغطها للتبديل بين: إحداثيات مطلقة X,Y، ونسبية إلى آخر نقطة ΔX,ΔY مع الطول والزاوية، وإيقاف التحديث.';
+  coords.dataset.steps='اضغط قراءة الإحداثيات في شريط الحالة للتبديل بين أوضاع العرض.';
+  coords.setAttribute('aria-label','Coordinates — اضغط لتبديل وضع عرض الإحداثيات');
+  coords.addEventListener('click',cycleCoordMode);
   bar.appendChild(coords);
+  if(typeof updateCoords==='function')updateCoords();
+  const credit=document.createElement('span');credit.className='status-credit';credit.dir='rtl';
+  credit.innerHTML='صنع بكل حب <bdi dir="ltr">@Eng Mohammed Albarki</bdi>';
+  bar.appendChild(credit);
 }
 function toggleStatus(key){
   state.toggles[key]=!state.toggles[key];
+  if(key==='ortho'&&state.toggles.ortho)state.toggles.polar=false;
+  if(key==='polar'&&state.toggles.polar)state.toggles.ortho=false;
+  if(key==='dyn')state.dynMode=state.toggles.dyn?3:0;
+  ['ortho','polar'].forEach(k=>{const b=$('#st-'+k);if(b){b.classList.toggle('on',state.toggles[k]);b.setAttribute('aria-pressed',state.toggles[k]);}});
   const b=$('#st-'+key);if(b){b.classList.toggle('on',state.toggles[key]);b.setAttribute('aria-pressed',state.toggles[key]);}
-  const names={grid:'Grid',snap:'Snap',ortho:'Ortho',polar:'Polar',osnap:'Object Snap'};
-  log(names[key]+' '+(state.toggles[key]?'ON':'OFF'));
+  const names={grid:'Grid',snap:'Snap',ortho:'Ortho',polar:'Polar',osnap:'Object Snap',dyn:'Dynamic Input',osnap3d:'3D Object Snap',ducs:'Dynamic UCS',otrack:'Object Snap Tracking'};
+  log(names[key]+' '+(state.toggles[key]?'ON':'OFF'),
+      key==='dyn'?(state.toggles.dyn?'الإدخال الديناميكي مفعّل: حقول X وY والطول والزاوية بجانب المؤشر':'أُوقف الإدخال الديناميكي'):undefined);
+  if(key==='dyn'&&typeof updateDynPanel==='function')updateDynPanel();
   draw();
 }
 function updateBadge(){
@@ -1789,6 +2027,13 @@ function snapCandidates(){
                {p:{x:(e.x1+e.x2)/2,y:(e.y1+e.y2)/2},kind:'midpoint'});
     }else if(e.type==='circle'||e.type==='arc'||e.type==='polygon'||e.type==='ellipse'){
       out.push({p:{x:e.cx,y:e.cy},kind:'center'});
+      if(e.type==='circle'||e.type==='arc'){
+        [0,Math.PI/2,Math.PI,3*Math.PI/2].forEach(a=>out.push({p:{x:e.cx+e.r*Math.cos(a),y:e.cy+e.r*Math.sin(a)},kind:'quadrant'}));
+        if(e.type==='arc')out.push({p:{x:e.cx+e.r*Math.cos(e.a1),y:e.cy+e.r*Math.sin(e.a1)},kind:'endpoint'},
+                                    {p:{x:e.cx+e.r*Math.cos(e.a2),y:e.cy+e.r*Math.sin(e.a2)},kind:'endpoint'});
+      }
+      if(e.type==='ellipse')out.push({p:{x:e.cx+e.rx,y:e.cy},kind:'quadrant'},{p:{x:e.cx-e.rx,y:e.cy},kind:'quadrant'},
+                                     {p:{x:e.cx,y:e.cy+e.ry},kind:'quadrant'},{p:{x:e.cx,y:e.cy-e.ry},kind:'quadrant'});
       if(e.type==='polygon')polygonPts(e).forEach(p=>out.push({p,kind:'endpoint'}));
     }else if(e.type==='rect'){
       rectCorners(e).forEach(p=>out.push({p,kind:'endpoint'}));
@@ -1801,6 +2046,10 @@ function snapCandidates(){
 }
 function applySnap(p,lastPt){
   let result={x:p.x,y:p.y},marker=null;
+  if(state.snapOverride&&typeof snapOverridePoint==='function'){
+    const c=snapOverridePoint(state.snapOverride,p);
+    if(c&&dist(p,c.p)<26/state.view.scale){return{p:{x:c.p.x,y:c.p.y},marker:c};}
+  }
   if(state.toggles.osnap){
     const tol=14/state.view.scale;let best=null,bd=tol;
     snapCandidates().forEach(c=>{const d=dist(p,c.p);if(d<bd){bd=d;best=c;}});
@@ -1815,12 +2064,15 @@ function applySnap(p,lastPt){
     }
     if(best){result={x:best.p.x,y:best.p.y};marker=best;}
   }
-  if(!marker&&lastPt&&state.toggles.ortho){
+  if(!marker&&lastPt&&state.angleLock!==null&&state.angleLock!==undefined){
+    const a=rad(state.angleLock),d=(p.x-lastPt.x)*Math.cos(a)+(p.y-lastPt.y)*Math.sin(a);
+    result={x:lastPt.x+d*Math.cos(a),y:lastPt.y+d*Math.sin(a)};
+  }else if(!marker&&lastPt&&state.toggles.ortho){
     if(Math.abs(p.x-lastPt.x)>Math.abs(p.y-lastPt.y))result={x:p.x,y:lastPt.y};
     else result={x:lastPt.x,y:p.y};
   }else if(!marker&&lastPt&&state.toggles.polar){
     const dx=p.x-lastPt.x,dy=p.y-lastPt.y,d=Math.hypot(dx,dy);
-    if(d>0){const step=Math.PI/4,a=Math.round(Math.atan2(dy,dx)/step)*step;
+    if(d>0){const step=rad(state.polarIncrement||45),a=Math.round(Math.atan2(dy,dx)/step)*step;
       if(Math.abs(Math.atan2(dy,dx)-a)<0.14)result={x:lastPt.x+d*Math.cos(a),y:lastPt.y+d*Math.sin(a)};}
   }
   if(!marker&&state.toggles.snap){
@@ -2139,6 +2391,38 @@ function draw2d(){
     ctx.strokeStyle='rgba(255,255,255,.75)';ctx.setLineDash([5,4]);ctx.lineWidth=1.1;
     ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(cursor.x,cursor.y);ctx.stroke();ctx.setLineDash([]);
   }
+  /* polar / object-snap tracking alignment lines */
+  if(state.tool!=='select'&&cursor.x>=0){
+    const ref=(state.ts.pts&&state.ts.pts.length)?state.ts.pts[state.ts.pts.length-1]:(state.ts.base||null);
+    ctx.save();ctx.setLineDash([4,4]);ctx.lineWidth=1;
+    if(ref&&(state.toggles.polar||state.toggles.ortho||state.angleLock!==null)){
+      const a=w2s(ref);
+      ctx.strokeStyle='rgba(87,199,133,.65)';
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(cursor.x,cursor.y);ctx.stroke();
+      const L=dist(ref,cursorWorld),ang=((deg(Math.atan2(cursorWorld.y-ref.y,cursorWorld.x-ref.x))%360)+360)%360;
+      ctx.setLineDash([]);ctx.fillStyle='#a9e8c3';ctx.font='11px "Segoe UI",sans-serif';
+      ctx.fillText((Math.round(L*10)/10)+' < '+(Math.round(ang*10)/10)+'°',cursor.x+14,cursor.y+22);
+    }
+    if(snapMarker&&state.toggles.otrack){
+      const s=w2s(snapMarker.p);
+      ctx.strokeStyle='rgba(53,182,236,.4)';ctx.setLineDash([3,5]);
+      ctx.beginPath();
+      ctx.moveTo(s.x,0);ctx.lineTo(s.x,CH);
+      ctx.moveTo(0,s.y);ctx.lineTo(CW,s.y);
+      ctx.stroke();
+    }
+    if(state.ttPoint){
+      const s=w2s(state.ttPoint);
+      ctx.strokeStyle='rgba(232,182,76,.7)';ctx.setLineDash([4,4]);
+      ctx.beginPath();
+      ctx.moveTo(s.x,0);ctx.lineTo(s.x,CH);
+      ctx.moveTo(0,s.y);ctx.lineTo(CW,s.y);
+      ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle='#e8b64c';ctx.font='11px "Segoe UI",sans-serif';
+      ctx.fillText('TT',s.x+8,s.y-8);
+    }
+    ctx.restore();
+  }
   if(state.ts.boxSel){
     const b=state.ts.boxSel;
     ctx.fillStyle=b.crossing?'rgba(87,199,133,.14)':'rgba(53,182,236,.14)';
@@ -2154,10 +2438,14 @@ function draw2d(){
     if(snapMarker.kind==='endpoint')ctx.rect(s.x-7,s.y-7,14,14);
     else if(snapMarker.kind==='midpoint'){ctx.moveTo(s.x,s.y-8);ctx.lineTo(s.x+8,s.y+6);ctx.lineTo(s.x-8,s.y+6);ctx.closePath();}
     else if(snapMarker.kind==='center')ctx.arc(s.x,s.y,8,0,2*Math.PI);
+    else if(snapMarker.kind==='quadrant'){ctx.moveTo(s.x,s.y-8);ctx.lineTo(s.x+8,s.y);ctx.lineTo(s.x,s.y+8);ctx.lineTo(s.x-8,s.y);ctx.closePath();}
+    else if(snapMarker.kind==='tangent'){ctx.arc(s.x,s.y,7,0,2*Math.PI);ctx.moveTo(s.x-10,s.y-7);ctx.lineTo(s.x+10,s.y-7);}
+    else if(snapMarker.kind==='perpendicular'){ctx.moveTo(s.x-7,s.y+7);ctx.lineTo(s.x-7,s.y-7);ctx.lineTo(s.x+7,s.y-7);ctx.moveTo(s.x-7,s.y);ctx.lineTo(s.x,s.y);ctx.lineTo(s.x,s.y-7);}
+    else if(snapMarker.kind==='nearest'){ctx.moveTo(s.x-7,s.y-7);ctx.lineTo(s.x+7,s.y-7);ctx.lineTo(s.x-7,s.y+7);ctx.lineTo(s.x+7,s.y+7);ctx.closePath();}
     else{ctx.moveTo(s.x-8,s.y-8);ctx.lineTo(s.x+8,s.y+8);ctx.moveTo(s.x+8,s.y-8);ctx.lineTo(s.x-8,s.y+8);}
     ctx.stroke();
     ctx.fillStyle='#a9e8c3';ctx.font='11px "Segoe UI",sans-serif';
-    ctx.fillText({endpoint:'Endpoint',midpoint:'Midpoint',center:'Center',intersection:'Intersection'}[snapMarker.kind],s.x+12,s.y-10);
+    ctx.fillText({endpoint:'Endpoint',midpoint:'Midpoint',center:'Center',intersection:'Intersection',quadrant:'Quadrant',tangent:'Tangent',perpendicular:'Perpendicular',nearest:'Nearest',geocenter:'Geometric Center',node:'Node',extension:'Extension',insertion:'Insertion',parallel:'Parallel'}[snapMarker.kind]||snapMarker.kind,s.x+12,s.y-10);
   }
   drawCrosshair();
 }
@@ -2242,7 +2530,7 @@ function activateTool(id){
   enterWorkspace();
   if(state.layout&&id!=='pan'){log('Switch to Model tab to draw.','عد إلى تبويب Model للرسم');return;}
   if(id==='erase'&&state.selection.size){eraseSelected();return;}
-  state.tool=id;state.ts={pts:[]};
+  state.tool=id;state.ts={pts:[]};state.pendingPoint=null;state.snapOverride=null;state.angleLock=null;state.ttPoint=null;
   if((MODIFY_TOOLS.includes(id)||['stretch','arrayRect','arrayPolar','arrayPath','align'].includes(id))&&state.selection.size&&!['trim','extend','offset','fillet','chamfer'].includes(id)){
     state.ts.targets=[...state.selection];
   }
@@ -2251,7 +2539,7 @@ function activateTool(id){
   const t=T[id];if(t)log(t.label+(t.cmd&&t.cmd!=='—'?'  ('+t.cmd+')':''));
 }
 function cancelTool(){
-  state.tool='select';state.ts={};snapMarker=null;
+  state.tool='select';state.ts={};snapMarker=null;state.pendingPoint=null;state.snapOverride=null;state.angleLock=null;state.ttPoint=null;
   markActiveTool();promptForTool();draw();
 }
 function newEntity(props){
@@ -2295,6 +2583,7 @@ function drawPoint(t,p){
   const ts=state.ts;ts.pts=ts.pts||[];
   switch(t){
     case 'line':{
+      if(!ts.pts.length&&!ts.firstPt)ts.firstPt={x:p.x,y:p.y};
       ts.pts.push(p);
       if(ts.pts.length===2){
         const[a,b]=ts.pts;
@@ -2756,7 +3045,7 @@ function finishCreateBlock(name){
   log('Block "'+state.blocks[state.blocks.length-1].name+'" created. Use Insert to place copies.',
       'تم إنشاء الرمز — استخدم Insert لوضع نسخ منه');
   toast('تم إنشاء Block باسم '+state.blocks[state.blocks.length-1].name+' — اضغط Insert لوضع نسخ منه.');
-  state.tool='select';state.ts={pts:[]};inputEl.placeholder='Type a command (L, C, REC…) or coordinates x,y — اكتب أمرًا أو إحداثيات';
+  state.tool='select';state.ts={pts:[]};inputEl.placeholder='L, C, REC… · 100,50 · @100,50 · @100<45 — أمر أو إحداثيات';
   refreshSide();promptForTool();draw();
 }
 function appendBlocks(body){
@@ -3375,10 +3664,12 @@ cv.addEventListener('pointermove',e=>{
     const last=state.ts.pts&&state.ts.pts.length?state.ts.pts[state.ts.pts.length-1]:(state.ts.base||null);
     const snapped=applySnap(raw,['line','polyline','spline'].includes(state.tool)?last:null);
     cursorWorld=snapped.p;snapMarker=snapped.marker;
-    $('#coords').textContent=cursorWorld.x.toFixed(2)+' , '+cursorWorld.y.toFixed(2);
+    updateCoords();
   }else{
-    $('#coords').textContent='Az '+Math.round(deg(state.cam.az)%360)+'° · El '+Math.round(deg(state.cam.el))+'°';
+    state.cursorGround=groundPoint(p.x,p.y);
+    updateCoords();
   }
+  updateDynPanel();
   if(drag){
     if(drag.kind==='pan'){
       const dx=p.x-drag.start.x,dy=p.y-drag.start.y;
@@ -3481,12 +3772,43 @@ cv.addEventListener('pointerup',e=>{
   }
   if(state.tool==='pan'){downInfo=null;return;}
   if(downInfo&&!downInfo.moved){
-    handlePoint({x:cursorWorld.x,y:cursorWorld.y});
+    submitPoint({x:cursorWorld.x,y:cursorWorld.y},'click');
   }
   downInfo=null;
 });
 cv.addEventListener('pointerleave',()=>{cursor={x:-999,y:-999};snapMarker=null;draw();});
-cv.addEventListener('contextmenu',e=>e.preventDefault());
+function showOsnapMenu(clientX,clientY){
+  const f=$('#flyout');
+  f.innerHTML='<div class="fly-head">Object Snap — الالتقاط المؤقت (مرة واحدة)</div>';
+  [['Endpoint','END'],['Midpoint','MID'],['Center','CEN'],['Geometric Center','GCE'],['Node','NOD'],
+   ['Quadrant','QUA'],['Intersection','INT'],['Extension','EXT'],['Insertion','INS'],
+   ['Perpendicular','PER'],['Tangent','TAN'],['Nearest','NEA'],['Parallel','PAR'],
+   ['Mid Between 2 Points','M2P'],['Point Filter .X','.X'],['Point Filter .Y','.Y'],
+   ['Temporary Tracking','TT'],['From','FROM'],['Osnap Settings','DSETTINGS']].forEach(([label,cmd])=>{
+    const b=document.createElement('button');
+    b.innerHTML='<span>'+label+' <small style="color:#8fd0f2">'+cmd+'</small></span>';
+    b.addEventListener('click',()=>{hideFlyout();runCommand(cmd);});
+    f.appendChild(b);
+  });
+  f.classList.add('open');f._anchor=null;
+  f.style.left=clamp(clientX,6,innerWidth-226)+'px';
+  f.style.top=clamp(clientY,6,innerHeight-420)+'px';
+}
+cv.addEventListener('contextmenu',e=>{
+  e.preventDefault();
+  if(e.shiftKey&&isPointPrompt())showOsnapMenu(e.clientX,e.clientY);
+});
+let longPressTimer=null;
+cv.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='touch'||!isPointPrompt())return;
+  const x=e.clientX,y=e.clientY;
+  clearTimeout(longPressTimer);
+  longPressTimer=setTimeout(()=>{
+    if(downInfo&&!downInfo.moved){downInfo.moved=true;showOsnapMenu(x,y);}
+  },650);
+});
+['pointerup','pointercancel','pointermove'].forEach(ev=>
+  cv.addEventListener(ev,()=>clearTimeout(longPressTimer),{passive:true}));
 cv.addEventListener('wheel',e=>{
   e.preventDefault();
   const f=e.deltaY<0?1.14:1/1.14;
@@ -3891,6 +4213,587 @@ $('#explainBtn').addEventListener('click',()=>{
       state.explain?'وضع الشرح مفعّل: اضغط أي أداة لقراءة شرحها بالعربي':'أُوقف وضع الشرح');
 });
 
+/* ================= fullscreen + ribbon collapse + phone viewport ================= */
+const FS_EXPAND='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+const FS_COMPRESS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+function isFullscreen(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+function updateFullscreenBtn(){
+  const b=$('#fullscreenBtn');if(!b)return;
+  const on=isFullscreen();
+  b.querySelector('.fs-icon').innerHTML=on?FS_COMPRESS:FS_EXPAND;
+  b.querySelector('.fs-label').textContent=on?'إنهاء ملء الشاشة':'ملء الشاشة';
+  b.setAttribute('aria-pressed',on);
+  b.setAttribute('aria-label',on?'إنهاء ملء الشاشة Exit fullscreen':'ملء الشاشة Fullscreen');
+  document.body.classList.toggle('is-fullscreen',on);
+}
+function refreshViewport(){
+  if(window.visualViewport)document.documentElement.style.setProperty('--app-h',window.visualViewport.height+'px');
+  requestAnimationFrame(()=>{resize();draw();});
+}
+let vpTimer=null;
+function scheduleViewportRefresh(){clearTimeout(vpTimer);vpTimer=setTimeout(refreshViewport,60);}
+async function toggleFullscreen(){
+  try{
+    if(isFullscreen()){
+      if(document.exitFullscreen)await document.exitFullscreen();
+      else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+    }else{
+      const el=document.documentElement;
+      if(el.requestFullscreen)await el.requestFullscreen();
+      else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+      else throw new Error('unsupported');
+    }
+  }catch(err){
+    toast('ملء الشاشة غير متاح في هذا المتصفح — دوّر الهاتف أفقيًا واطوِ الشريط بزر «طي الشريط» لتكبير ساحة الرسم.');
+  }
+  updateFullscreenBtn();scheduleViewportRefresh();
+}
+$('#fullscreenBtn').addEventListener('click',toggleFullscreen);
+document.addEventListener('fullscreenchange',()=>{updateFullscreenBtn();scheduleViewportRefresh();});
+document.addEventListener('webkitfullscreenchange',()=>{updateFullscreenBtn();scheduleViewportRefresh();});
+function setRibbonCollapsed(collapsed){
+  document.body.classList.toggle('ribbon-collapsed',collapsed);
+  const b=$('#ribbonToggleBtn');
+  b.querySelector('.rib-toggle-label').textContent=collapsed?'إظهار الشريط':'طي الشريط';
+  b.setAttribute('aria-expanded',!collapsed);
+  b.setAttribute('aria-label',collapsed?'إظهار شريط الأدوات':'طي شريط الأدوات');
+  scheduleViewportRefresh();
+}
+$('#ribbonToggleBtn').addEventListener('click',()=>setRibbonCollapsed(!document.body.classList.contains('ribbon-collapsed')));
+window.addEventListener('resize',scheduleViewportRefresh);
+window.addEventListener('orientationchange',()=>{scheduleViewportRefresh();setTimeout(refreshViewport,350);});
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',scheduleViewportRefresh);
+  window.visualViewport.addEventListener('scroll',scheduleViewportRefresh);
+}
+updateFullscreenBtn();refreshViewport();
+
+/* ================= coordinate entry (AutoCAD style) ================= */
+const NUM='-?\\d+(?:\\.\\d+)?';
+function lastRefPoint(){
+  const ts=state.ts;
+  if(state.pendingPoint&&state.pendingPoint.kind==='from'&&state.pendingPoint.base)return state.pendingPoint.base;
+  if(state.pendingPoint&&state.pendingPoint.kind==='tt-offset'&&state.ttPoint)return state.ttPoint;
+  if(ts.base)return ts.base;
+  if(ts.pts&&ts.pts.length)return ts.pts[ts.pts.length-1];
+  return state.lastPoint||{x:0,y:0};
+}
+function hasRefPoint(){
+  const ts=state.ts;
+  return !!(ts.base||(ts.pts&&ts.pts.length));
+}
+function isPointPrompt(){
+  if(state.startOn||state.layout)return false;
+  if(state.ts.phase==='typing'||state.ts.phase==='blockname')return false;
+  if(state.mode==='3d')return SOLID_TOOLS.includes(state.tool);
+  return state.tool!=='select'&&state.tool!=='pan';
+}
+const fmtN=v=>{const f=Math.pow(10,state.unitPrecision==null?2:state.unitPrecision);return String(Math.round(v*f)/f);};
+function updateCoords(){
+  const el=$('#coords');if(!el)return;
+  if(state.coordMode===2)return; /* static / off */
+  if(state.mode==='3d'){
+    const g=state.cursorGround;
+    const x=g?g[0]:state.cam.target[0], y=g?-g[2]:-state.cam.target[2], z=g?0:state.cam.target[1];
+    el.textContent=fmtN(x)+' , '+fmtN(y)+' , '+fmtN(z);
+    return;
+  }
+  const p=cursorWorld;
+  if(state.coordMode===0&&(state.ucsOrigin.x||state.ucsOrigin.y||state.ucsAngle)){
+    const u=worldToUcs(p);
+    el.textContent=fmtN(u.x)+' , '+fmtN(u.y)+'  (UCS)';
+    return;
+  }
+  if(state.coordMode===1){
+    const r=lastRefPoint(),dx=p.x-r.x,dy=p.y-r.y;
+    const L=Math.hypot(dx,dy),ang=((deg(Math.atan2(dy,dx))%360)+360)%360;
+    el.textContent='Δ '+fmtN(dx)+' , '+fmtN(dy)+' · '+fmtN(L)+' < '+fmtN(ang)+'°';
+  }else{
+    el.textContent=fmtN(p.x)+' , '+fmtN(p.y);
+  }
+}
+function cycleCoordMode(){
+  state.coordMode=(state.coordMode+1)%3;
+  const names=['Absolute coordinates X , Y','Relative to last point ΔX , ΔY · length < angle','Coordinates display static / off'];
+  const ar=['عرض الإحداثيات المطلقة X وY من نقطة الأصل UCS','عرض الإحداثيات النسبية إلى آخر نقطة مع الطول والزاوية','إيقاف تحديث قراءة الإحداثيات'];
+  log(names[state.coordMode]+'.',ar[state.coordMode]);
+  const el=$('#coords');
+  if(el)el.style.opacity=state.coordMode===2?'.55':'1';
+  updateCoords();
+}
+function snapOverridePoint(kind,p){
+  const cands=snapCandidates().filter(c=>c.kind===kind);
+  if(kind==='intersection'){
+    const list=entities().filter(e=>['line','circle'].includes(e.type)&&layerOf(e.layer).visible);
+    list.forEach(e=>intersectionsWith(e,list).forEach(q=>cands.push({p:q,kind})));
+  }
+  if(kind==='nearest'||kind==='perpendicular'){
+    const from=kind==='perpendicular'&&hasRefPoint()?lastRefPoint():p;
+    entities().forEach(e=>{
+      if(!layerOf(e.layer).visible)return;
+      entitySegments(e).forEach(([a,b])=>{
+        const dx=b.x-a.x,dy=b.y-a.y,L2=dx*dx+dy*dy;if(!L2)return;
+        const t=clamp(((from.x-a.x)*dx+(from.y-a.y)*dy)/L2,0,1);
+        cands.push({p:{x:a.x+dx*t,y:a.y+dy*t},kind});
+      });
+      if(e.type==='circle'||e.type==='arc'){
+        const a=Math.atan2(from.y-e.cy,from.x-e.cx);
+        cands.push({p:{x:e.cx+e.r*Math.cos(a),y:e.cy+e.r*Math.sin(a)},kind});
+      }
+    });
+  }
+  if(kind==='geocenter'||kind==='node'||kind==='insertion'){
+    entities().forEach(e=>{
+      if(!layerOf(e.layer).visible)return;
+      if(kind==='geocenter'&&isClosedShape(e))cands.push({p:centroidOf(e),kind});
+      if(kind==='node'&&e.type==='point')cands.push({p:{x:e.x,y:e.y},kind});
+      if(kind==='insertion'&&(e.type==='text'||e.type==='point'))cands.push({p:{x:e.x,y:e.y},kind});
+    });
+  }
+  if(kind==='extension'||kind==='parallel'){
+    const from=hasRefPoint()?lastRefPoint():p;
+    entities().forEach(e=>{
+      if(!layerOf(e.layer).visible)return;
+      entitySegments(e).forEach(([a,b])=>{
+        const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(!L)return;
+        if(kind==='extension'){
+          const t=((p.x-a.x)*dx+(p.y-a.y)*dy)/(L*L);
+          cands.push({p:{x:a.x+dx*t,y:a.y+dy*t},kind});
+        }else{
+          const ux=dx/L,uy=dy/L,t=(p.x-from.x)*ux+(p.y-from.y)*uy;
+          cands.push({p:{x:from.x+ux*t,y:from.y+uy*t},kind});
+        }
+      });
+    });
+  }
+  if(kind==='tangent'){
+    const from=hasRefPoint()?lastRefPoint():p;
+    entities().forEach(e=>{
+      if((e.type!=='circle'&&e.type!=='arc')||!layerOf(e.layer).visible)return;
+      const dx=from.x-e.cx,dy=from.y-e.cy,d=Math.hypot(dx,dy);
+      if(d<=e.r){const a=Math.atan2(dy,dx);cands.push({p:{x:e.cx+e.r*Math.cos(a),y:e.cy+e.r*Math.sin(a)},kind});return;}
+      const base=Math.atan2(dy,dx),off=Math.acos(clamp(e.r/d,-1,1));
+      [base+off,base-off].forEach(a=>cands.push({p:{x:e.cx+e.r*Math.cos(a),y:e.cy+e.r*Math.sin(a)},kind}));
+    });
+  }
+  let best=null,bd=1e18;
+  cands.forEach(c=>{const d=dist(p,c.p);if(d<bd){bd=d;best=c;}});
+  return best;
+}
+function submitPoint(p,source){
+  if(state.mode!=='2d')return;
+  const pend=state.pendingPoint;
+  if(pend&&(pend.kind==='ucsOrigin'||pend.kind==='zoomWindow'||pend.kind==='selWindow')){
+    if(pend.kind==='ucsOrigin'){
+      state.ucsHistory.push({o:{...state.ucsOrigin},ang:state.ucsAngle});
+      state.ucsOrigin={x:p.x,y:p.y};state.pendingPoint=null;
+      log('UCS origin: '+fmtN(p.x)+' , '+fmtN(p.y)+'. Typed coordinates are now relative to it; * forces WCS.',
+          'نقطة أصل UCS الآن '+fmtN(p.x)+' , '+fmtN(p.y)+' — الإحداثيات المكتوبة تُقاس منها، و* تفرض النظام العالمي');
+      updateCoords();draw();return;
+    }
+    pend.pts.push(p);
+    if(pend.pts.length<2){log('Specify other corner.','اضغط الزاوية المقابلة');return;}
+    const[a,b]=pend.pts;state.pendingPoint=null;
+    const x1=Math.min(a.x,b.x),x2=Math.max(a.x,b.x),y1=Math.min(a.y,b.y),y2=Math.max(a.y,b.y);
+    if(pend.kind==='zoomWindow'){
+      state.viewHistory.push({...state.view});
+      const sc=clamp(Math.min(CW/Math.max(1,x2-x1),CH/Math.max(1,y2-y1))*0.95,0.05,60);
+      state.view={scale:sc,ox:CW/2-(x1+x2)/2*sc,oy:CH/2+(y1+y2)/2*sc};
+      draw();log('Zoom Window.','كُبّرت المنطقة المحددة على الشاشة');return;
+    }
+    state.prevSelection=[...state.selection];
+    state.selection.clear();
+    entities().forEach(ent=>{
+      if(layerOf(ent.layer).locked||!layerOf(ent.layer).visible)return;
+      const pts=entityBounds(ent);
+      const inside=pts.every(q=>q.x>=x1&&q.x<=x2&&q.y>=y1&&q.y<=y2);
+      const crossing=pts.some(q=>q.x>=x1&&q.x<=x2&&q.y>=y1&&q.y<=y2);
+      if(pend.crossing?crossing:inside)state.selection.add(ent.id);
+    });
+    log(state.selection.size+' object(s) selected.','حُدّد '+state.selection.size+' عنصر');
+    refreshSide();draw();return;
+  }
+  if(pend){
+    if(pend.kind==='m2p'){
+      pend.pts.push(p);
+      if(pend.pts.length<2){log('M2P: specify second point of midpoint.','M2P: اضغط أو اكتب النقطة الثانية لحساب المنتصف بينهما');return;}
+      const[a,b]=pend.pts;state.pendingPoint=null;
+      submitPoint({x:(a.x+b.x)/2,y:(a.y+b.y)/2},source);return;
+    }
+    if(pend.kind==='from'&&!pend.base){
+      pend.base=p;
+      log('FROM: specify offset from base point, e.g. @30,20 or @50<45.','FROM: اكتب الإزاحة من نقطة الأساس مثل @30,20 أو @50<45، أو اضغط نقطة الوصول');
+      updateDynPanel();return;
+    }
+    if(pend.kind==='tt'){
+      state.ttPoint=p;state.pendingPoint={kind:'tt-offset'};
+      log('TT: tracking point set. Move along alignment or type @dx,dy / @length<angle.','TT: ثُبّتت نقطة التتبع المؤقتة — تحرك على خط المحاذاة أو اكتب @dx,dy أو @طول<زاوية');
+      draw();updateDynPanel();return;
+    }
+    if(pend.kind==='track'){
+      pend.cur=p;
+      log('Tracking point: '+fmtN(p.x)+' , '+fmtN(p.y)+'. Type another @offset or Enter to finish here.',
+          'نقطة التتبع الآن '+fmtN(p.x)+' , '+fmtN(p.y)+' — اكتب إزاحة أخرى @dx,dy أو Enter للإنهاء هنا');
+      draw();return;
+    }
+    if(pend.kind==='filter'){
+      if(pend.axis==='xy'){state.pendingPoint=null;submitPoint(p,source);return;}
+      if(!pend.first){
+        pend.first=p;
+        log('Point filter: specify point for remaining coordinate.','مرشح النقطة: اضغط أو اكتب نقطة الإحداثي المتبقي');
+        return;
+      }
+      const q=pend.axis==='x'?{x:pend.first.x,y:p.y}:{x:p.x,y:pend.first.y};
+      state.pendingPoint=null;submitPoint(q,source);return;
+    }
+    if(pend.kind==='from'||pend.kind==='tt-offset'){
+      if(pend.kind==='tt-offset'&&source==='click'&&state.ttPoint){
+        const tol=14/state.view.scale;
+        if(Math.abs(p.x-state.ttPoint.x)<tol)p={x:state.ttPoint.x,y:p.y};
+        else if(Math.abs(p.y-state.ttPoint.y)<tol)p={x:p.x,y:state.ttPoint.y};
+      }
+      state.pendingPoint=null;state.ttPoint=null;
+    }
+  }
+  if(state.snapOverride&&source==='click'){
+    const c=snapOverridePoint(state.snapOverride,p);
+    if(c){p={x:c.p.x,y:c.p.y};snapMarker=c;
+      log('Snapped to '+c.kind+' ('+fmtN(p.x)+' , '+fmtN(p.y)+').','التُقطت نقطة '+c.kind+' عند '+fmtN(p.x)+' , '+fmtN(p.y));}
+    else log('No '+state.snapOverride+' point found there.','لا توجد نقطة التقاط من هذا النوع قرب موضع الضغط');
+    state.snapOverride=null;
+  }
+  state.angleLock=null;
+  state.lastPoint={x:p.x,y:p.y};
+  cursorWorld={x:p.x,y:p.y};
+  handlePoint({x:p.x,y:p.y});
+  updateCoords();updateDynPanel();
+}
+function createSolidAt(type,x,y,z){
+  const lift=(SOLID_DEFS[type]?SOLID_DEFS[type].lift:20)*(state.solidSize||1);
+  createSolid(type,[x,0,-y]);
+  const o=objects3d()[objects3d().length-1];
+  if(o)o.pos=[x,z+lift,-y];
+  state.lastPoint3d=[x,y,z];
+  log(entityName3d(o)+' at '+fmtN(x)+' , '+fmtN(y)+' , '+fmtN(z)+'.','وُضع المجسّم عند الإحداثيات '+fmtN(x)+' , '+fmtN(y)+' , '+fmtN(z));
+  refreshSide();draw();
+}
+function ucsToWorld(p){
+  const a=rad(state.ucsAngle||0),c=Math.cos(a),sn=Math.sin(a);
+  return{x:state.ucsOrigin.x+p.x*c-p.y*sn,y:state.ucsOrigin.y+p.x*sn+p.y*c};
+}
+function worldToUcs(p){
+  const a=rad(state.ucsAngle||0),c=Math.cos(a),sn=Math.sin(a);
+  const dx=p.x-state.ucsOrigin.x,dy=p.y-state.ucsOrigin.y;
+  return{x:dx*c+dy*sn,y:-dx*sn+dy*c};
+}
+function ucsVector(v){
+  const a=rad(state.ucsAngle||0),c=Math.cos(a),sn=Math.sin(a);
+  return{x:v.x*c-v.y*sn,y:v.x*sn+v.y*c};
+}
+function isDisplacementPrompt(){
+  return ['move','copy','stretch'].includes(state.tool)&&state.ts.targets&&state.ts.targets.length&&!state.ts.base;
+}
+function setDisplacement(vec){
+  state.ts.displacement={dx:vec.x,dy:vec.y};
+  state.ts.base={x:vec.x,y:vec.y};
+  log('Displacement = '+fmtN(vec.x)+' , '+fmtN(vec.y)+'. Press Enter at second point to apply it.',
+      'الإزاحة = '+fmtN(vec.x)+' , '+fmtN(vec.y)+' — اضغط Enter عند النقطة الثانية لتطبيقها كما هي دون @');
+  promptForTool();updateDynPanel();
+  return true;
+}
+function parsePointInput(val){
+  const up=val.toUpperCase().replace(/\s+/g,'');
+  const snapWords={END:'endpoint',ENDPOINT:'endpoint',MID:'midpoint',MIDPOINT:'midpoint',CEN:'center',CENTER:'center',
+    GCE:'geocenter',GEOCENTER:'geocenter',NOD:'node',NODE:'node',
+    INT:'intersection',INTERSECTION:'intersection',APP:'intersection',
+    QUA:'quadrant',QUADRANT:'quadrant',TAN:'tangent',TANGENT:'tangent',
+    PER:'perpendicular',PERPENDICULAR:'perpendicular',NEA:'nearest',NEAREST:'nearest',
+    EXT:'extension',EXTENSION:'extension',INS:'insertion',INSERTION:'insertion',PAR:'parallel',PARALLEL:'parallel'};
+  if(isPointPrompt()&&snapWords[up]){
+    state.snapOverride=snapWords[up];
+    const arNames={endpoint:'نهاية عنصر Endpoint',midpoint:'منتصف Midpoint',center:'مركز Center',geocenter:'مركز هندسي Geometric Center',
+      node:'عقدة Node (نقطة مرسومة)',intersection:'تقاطع Intersection',quadrant:'نقطة ربعية Quadrant',tangent:'نقطة تماس Tangent',
+      perpendicular:'نقطة عمودية Perpendicular',nearest:'أقرب نقطة Nearest',extension:'امتداد خط Extension',
+      insertion:'نقطة إدراج Insertion',parallel:'اتجاه موازٍ Parallel'};
+    log('_'+up.toLowerCase()+' of: pick near the '+state.snapOverride+' point.',
+        'الالتقاط المؤقت _'+up.toLowerCase()+' of: اضغط قرب '+arNames[state.snapOverride]+' وستلتصق النقطة بها لمرة واحدة');
+    draw();return true;
+  }
+  if(isPointPrompt()&&(up==='M2P'||up==='MTP')){
+    state.pendingPoint={kind:'m2p',pts:[]};
+    log('M2P: specify first point of midpoint.','M2P: اضغط أو اكتب النقطة الأولى، ثم الثانية، وسنأخذ المنتصف بينهما');
+    return true;
+  }
+  if(isPointPrompt()&&up==='FROM'){
+    state.pendingPoint={kind:'from',base:null};
+    log('FROM: specify base point.','FROM: اضغط أو اكتب نقطة الأساس، ثم اكتب الإزاحة منها مثل @30,20');
+    return true;
+  }
+  if(isPointPrompt()&&(up==='TT'||up==='TRACKING'||up==='TK')){
+    state.pendingPoint=up==='TT'?{kind:'tt'}:{kind:'track',base:lastRefPoint(),cur:lastRefPoint()};
+    log(up+': specify temporary tracking point.','TT/TK: اضغط نقطة التتبع المؤقتة، ثم اكتب إزاحات متتالية @dx,dy واضغط Enter للإنهاء عند النقطة النهائية');
+    return true;
+  }
+  if(isPointPrompt()&&/^\.(X|Y|XY|Z|XZ|YZ)$/.test(up)){
+    if(up==='.XY'){state.pendingPoint={kind:'filter',axis:'xy',first:null};}
+    else if(up==='.X'||up==='.Y')state.pendingPoint={kind:'filter',axis:up[1].toLowerCase(),first:null};
+    else{log(up+' filter needs 3D point input; in 2D use .X or .Y.','مرشح '+up+' للإحداثيات ثلاثية الأبعاد؛ في 2D استخدم .X أو .Y');return true;}
+    log(up+' point filter: specify point (need '+(up==='.X'?'YZ':up==='.Y'?'XZ':'point')+').',
+        'مرشح '+up+': اضغط نقطة لأخذ الإحداثي منها، ثم نقطة للإحداثي المتبقي');
+    return true;
+  }
+  if(val.trim()==='@'&&isPointPrompt()){
+    const p=state.lastPoint||lastRefPoint();
+    log('Last point: '+fmtN(p.x)+' , '+fmtN(p.y),'آخر نقطة مدخلة: '+fmtN(p.x)+' , '+fmtN(p.y));
+    submitPoint({x:p.x,y:p.y},'coord');return true;
+  }
+  let m=val.match(new RegExp('^<\\s*('+NUM+')$'));
+  if(m&&isPointPrompt()){
+    state.angleLock=+m[1];
+    log('Angle override <'+state.angleLock+'°: type a distance or click along the locked direction.',
+        'قفل الزاوية <'+state.angleLock+'°: اكتب الطول ثم Enter، أو اضغط على امتداد هذا الاتجاه');
+    updateDynPanel();draw();return true;
+  }
+  /* spherical: [@]distance<angleXY<angleFromXY */
+  m=val.match(new RegExp('^(@?\\*?|#)\\s*('+NUM+')\\s*<\\s*('+NUM+')\\s*<\\s*('+NUM+')$'));
+  if(m){
+    const d=+m[2],a=rad(+m[3]),b=rad(+m[4]);
+    const v={x:d*Math.cos(b)*Math.cos(a),y:d*Math.cos(b)*Math.sin(a),z:d*Math.sin(b)};
+    return submitVector3d(m[1],v);
+  }
+  /* cylindrical: [@]distance<angle,z */
+  m=val.match(new RegExp('^(@?\\*?|#)\\s*('+NUM+')\\s*<\\s*('+NUM+')\\s*,\\s*('+NUM+')$'));
+  if(m){
+    const d=+m[2],a=rad(+m[3]);
+    return submitVector3d(m[1],{x:d*Math.cos(a),y:d*Math.sin(a),z:+m[4]});
+  }
+  /* polar: [@|#|*|@*]distance<angle */
+  m=val.match(new RegExp('^(@\\*|@|#|\\*)?\\s*('+NUM+')\\s*<\\s*('+NUM+')$'));
+  if(m){
+    const prefix=m[1]||'',d=+m[2],a=rad(+m[3]);
+    const vec={x:d*Math.cos(a),y:d*Math.sin(a)};
+    if(state.mode==='3d')return submitVector3d(prefix,{x:vec.x,y:vec.y,z:0});
+    if(isDisplacementPrompt()&&prefix!=='#'&&prefix!=='*')return setDisplacement(ucsVector(vec));
+    let p;
+    if(prefix.startsWith('@')){const b=lastRefPoint(),v=prefix==='@*'?vec:ucsVector(vec);p={x:b.x+v.x,y:b.y+v.y};}
+    else if(prefix==='*')p={x:vec.x,y:vec.y};
+    else p=ucsToWorld(vec);
+    if(isPointPrompt()||state.pendingPoint)submitPoint(p,'coord');
+    else{state.lastPoint=p;log('Point: '+fmtN(p.x)+' , '+fmtN(p.y),'إحداثيات النقطة — اختر أداة رسم أولًا لاستخدامها');}
+    return true;
+  }
+  /* cartesian: [@|#|*|@*]x,y[,z] */
+  m=val.match(new RegExp('^(@\\*|@|#|\\*)?\\s*('+NUM+')\\s*,\\s*('+NUM+')(?:\\s*,\\s*('+NUM+'))?$'));
+  if(m){
+    const prefix=m[1]||'';
+    if(state.mode==='3d'){
+      return submitVector3d(prefix,{x:+m[2],y:+m[3],z:m[4]!==undefined?+m[4]:0},true);
+    }
+    const raw={x:+m[2],y:+m[3]};
+    if(isDisplacementPrompt()&&prefix!=='#'&&prefix!=='*')return setDisplacement(ucsVector(raw));
+    let p;
+    if(prefix.startsWith('@')){const b=lastRefPoint(),v=prefix==='@*'?raw:ucsVector(raw);p={x:b.x+v.x,y:b.y+v.y};}
+    else if(prefix==='*')p={x:raw.x,y:raw.y};
+    else if(prefix==='#')p=ucsToWorld(raw);
+    else if(state.toggles.dyn&&state.dynSubsequent==='relative'&&hasRefPoint()&&!state.pendingPoint){
+      /* Dynamic Input: subsequent bare coordinates are relative; # forces absolute */
+      const b=lastRefPoint(),v=ucsVector(raw);p={x:b.x+v.x,y:b.y+v.y};
+    }
+    else p=ucsToWorld(raw);
+    if(isPointPrompt()||state.pendingPoint)submitPoint(p,'coord');
+    else{state.lastPoint=p;cursorWorld=p;updateCoords();
+      log('Point: '+fmtN(p.x)+' , '+fmtN(p.y),'إحداثيات النقطة — اختر أداة رسم أولًا لاستخدامها');}
+    return true;
+  }
+  if(/[@#*<]/.test(val)||/^-?[\d.]+,/.test(val)||/^\.[a-z]/i.test(val)){
+    log('Invalid coordinate "'+val+'". Examples: 10,20 · @5,0 · @10<45 · #10,20 absolute · <45 then distance.',
+        'صيغة إحداثيات غير صحيحة، والأمر ما زال فعالًا. أمثلة صحيحة: 10,20 مطلقة، @5,0 نسبية، @10<45 قطبية، #10,20 مطلقة قسرًا مع Dynamic Input، أو <45 لقفل الزاوية ثم اكتب الطول');
+    toast('صيغة الإحداثيات: 10,20 أو @5,0 أو @10<45');
+    return true;
+  }
+  return false;
+}
+function submitVector3d(prefix,v,isCartesian){
+  let x,y,z;
+  if(prefix.startsWith('@')){
+    const b=state.lastPoint3d||[0,0,0];
+    x=b[0]+v.x;y=b[1]+v.y;z=b[2]+v.z;
+  }else{x=v.x;y=v.y;z=v.z;}
+  if(state.mode!=='3d'){
+    /* cylindrical/spherical typed in 2D: use XY projection, report Z */
+    const p=prefix.startsWith('@')?{x:lastRefPoint().x+ucsVector(v).x,y:lastRefPoint().y+ucsVector(v).y}:ucsToWorld(v);
+    if(isPointPrompt()||state.pendingPoint)submitPoint(p,'coord');
+    log('Point XY: '+fmtN(p.x)+' , '+fmtN(p.y)+' (Z='+fmtN(z)+')','أُخذت إحداثيات XY للنقطة في 2D وقيمة Z هي '+fmtN(z));
+    return true;
+  }
+  if(SOLID_TOOLS.includes(state.tool))createSolidAt(state.tool,x,y,z);
+  else if(state.tool==='move3d'&&state.sel3d){
+    const o=objects3d().find(q=>q.id===state.sel3d);
+    if(o){pushUndo();
+      if(prefix.startsWith('@'))o.pos=[o.pos[0]+v.x,o.pos[1]+v.z,o.pos[2]-v.y];
+      else o.pos=[x,z,-y];
+      state.lastPoint3d=[x,y,z];refreshSide();draw();
+      log('Moved to '+fmtN(x)+' , '+fmtN(y)+' , '+fmtN(z)+'.','نُقل المجسّم إلى الإحداثيات المكتوبة');}
+  }else log('Point: '+fmtN(x)+' , '+fmtN(y)+' , '+fmtN(z),'إحداثيات النقطة — اختر أداة مجسّم لوضعها عندها');
+  return true;
+}
+/* dynamic input panel */
+let dynSig='';
+function dynDocked(){return innerWidth<=760||(innerHeight<=540&&innerWidth<=1100);}
+function updateDynPanel(){
+  const panel=$('#dynInput');if(!panel)return;
+  const show=state.toggles.dyn&&isPointPrompt();
+  panel.hidden=!show;
+  document.body.classList.toggle('dyn-on',show&&dynDocked());
+  if(!show)return;
+  const ref=hasRefPoint()?lastRefPoint():null;
+  const sig=state.mode+'|'+state.tool+'|'+(ref?fmtN(ref.x)+','+fmtN(ref.y):'none')+'|'+(state.ts.pts?state.ts.pts.length:0);
+  if(sig!==dynSig){
+    dynSig=sig;
+    panel.querySelectorAll('input').forEach(i=>delete i.dataset.dirty);
+  }
+  panel.querySelector('[data-f="z"]').hidden=state.mode!=='3d';
+  const showDim=!!ref&&state.mode!=='3d'&&state.dynFormat==='polar'&&state.dynMode!==1;
+  panel.querySelector('[data-f="len"]').hidden=!showDim;
+  panel.querySelector('[data-f="ang"]').hidden=!showDim;
+  const showXY=state.mode==='3d'||state.dynMode!==2||!ref;
+  panel.querySelector('[data-f="x"]').hidden=!showXY;
+  panel.querySelector('[data-f="y"]').hidden=!showXY;
+  panel.querySelector('[data-f="x"] span').textContent=(ref&&state.dynFormat==='cartesian'&&state.mode!=='3d')?'ΔX':'X';
+  panel.querySelector('[data-f="y"] span').textContent=(ref&&state.dynFormat==='cartesian'&&state.mode!=='3d')?'ΔY':'Y';
+  renderDynOptions();
+  const setVal=(id,v)=>{const i=$(id);if(i&&document.activeElement!==i&&!i.dataset.dirty)i.value=fmtN(v);};
+  if(state.mode==='3d'){
+    const g=state.cursorGround;
+    setVal('#dynX',g?g[0]:0);setVal('#dynY',g?-g[2]:0);setVal('#dynZ',0);
+  }else if(ref&&state.dynFormat==='cartesian'){
+    setVal('#dynX',cursorWorld.x-ref.x);setVal('#dynY',cursorWorld.y-ref.y);
+    setVal('#dynLen',dist(ref,cursorWorld));
+    setVal('#dynAng',((deg(Math.atan2(cursorWorld.y-ref.y,cursorWorld.x-ref.x))%360)+360)%360);
+  }else{
+    const u=worldToUcs(cursorWorld);
+    setVal('#dynX',u.x);setVal('#dynY',u.y);
+    if(ref){
+      setVal('#dynLen',dist(ref,cursorWorld));
+      setVal('#dynAng',((deg(Math.atan2(cursorWorld.y-ref.y,cursorWorld.x-ref.x))%360)+360)%360);
+    }
+  }
+  if(!dynDocked()){
+    const x=cursor.x>=0?cursor.x+18:18, y=cursor.y>=0?cursor.y+18:46;
+    panel.style.left=clamp(x,6,Math.max(6,CW-panel.offsetWidth-6))+'px';
+    panel.style.top=clamp(y,6,Math.max(6,CH-panel.offsetHeight-6))+'px';
+  }else{
+    panel.style.left='';panel.style.top='';
+  }
+}
+function applyDynInput(){
+  const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?null:v;};
+  const lenEl=$('#dynLen'),angEl=$('#dynAng');
+  if(state.mode==='3d'){
+    const x=num('#dynX'),y=num('#dynY'),z=num('#dynZ');
+    if(x===null||y===null){toast('اكتب قيم X وY صحيحة في حقول الإحداثيات.');return;}
+    if(SOLID_TOOLS.includes(state.tool))createSolidAt(state.tool,x,y,z||0);
+    return;
+  }
+  const ref=hasRefPoint()?lastRefPoint():null;
+  if(ref&&(lenEl.dataset.dirty||angEl.dataset.dirty)){
+    const L=num('#dynLen'),a=num('#dynAng');
+    if(L===null){toast('اكتب طولًا صحيحًا في حقل الطول.');return;}
+    const ang=a===null?Math.atan2(cursorWorld.y-ref.y,cursorWorld.x-ref.x):rad(a);
+    submitPoint({x:ref.x+L*Math.cos(ang),y:ref.y+L*Math.sin(ang)},'dyn');
+    return;
+  }
+  const x=num('#dynX'),y=num('#dynY');
+  if(x===null||y===null){toast('اكتب قيم X وY صحيحة، مثل 100 و50.');return;}
+  if(ref&&state.dynFormat==='cartesian'){const v=ucsVector({x,y});submitPoint({x:ref.x+v.x,y:ref.y+v.y},'dyn');return;}
+  submitPoint(ucsToWorld({x,y}),'dyn');
+}
+document.querySelectorAll('#dynInput input').forEach(i=>{
+  i.addEventListener('input',()=>i.dataset.dirty='1');
+  i.addEventListener('focus',()=>i.select());
+  i.addEventListener('keydown',e=>{
+    e.stopPropagation();
+    if(e.key==='Enter'){e.preventDefault();applyDynInput();}
+    else if(e.key==='Escape'){e.preventDefault();i.blur();cancelTool();}
+    else if(e.key==='F12'){e.preventDefault();toggleStatus('dyn');}
+  });
+});
+$('#dynApply').addEventListener('click',applyDynInput);
+function renderDynOptions(){
+  const box=$('#dynOptions');if(!box)return;
+  let opts=[];
+  const t=state.tool,ts=state.ts;
+  if(t==='line'&&ts.pts&&ts.pts.length)opts=[['Undo','U'],['Close','C']];
+  else if(t==='polyline'&&ts.pts&&ts.pts.length)opts=[['Close','C'],['Undo','U']];
+  else if(t==='circle'&&ts.pts&&ts.pts.length)opts=[['Diameter','D']];
+  else if(t==='circle')opts=[['2P','2P'],['3P','3P']];
+  else if(['move','copy','stretch'].includes(t)&&ts.targets&&ts.targets.length&&!ts.base)opts=[['Displacement','DISPLACEMENT']];
+  else if(t==='rect'&&ts.pts&&ts.pts.length)opts=[['Dimensions','DIMENSIONS']];
+  const sig=opts.map(o=>o[1]).join(',');
+  if(box.dataset.sig===sig)return;
+  box.dataset.sig=sig;box.innerHTML='';
+  opts.forEach(([label,cmd])=>{
+    const b=document.createElement('button');b.textContent='['+label+']';
+    b.setAttribute('aria-label',label);
+    b.addEventListener('click',()=>runCommand(cmd));
+    box.appendChild(b);
+  });
+}
+$('#dynKeypadBtn').addEventListener('click',()=>{
+  const p=$('#dynInput'),on=p.classList.toggle('keypad-on');
+  $('#dynKeypad').hidden=!on;
+  $('#dynKeypadBtn').setAttribute('aria-expanded',on);
+});
+document.querySelectorAll('#dynKeypad button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.dataset.cmd){runCommand(b.dataset.cmd);return;}
+    const k=b.dataset.key;
+    const target=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#dynInput input')
+      ?document.activeElement:inputEl;
+    if(k==='enter'){if(target===inputEl)enterAction();else applyDynInput();return;}
+    if(k==='esc'){cancelTool();return;}
+    if(k==='tab'){
+      const fields=[...document.querySelectorAll('#dynInput input')].filter(i=>!i.closest('.dyn-field').hidden);
+      const i=fields.indexOf(document.activeElement);
+      (fields[(i+1)%fields.length]||inputEl).focus();return;
+    }
+    target.focus();
+    if(k==='back')target.value=target.value.slice(0,-1);
+    else target.value+=k;
+    target.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+});
+function openDSettings(){
+  $('#dsDynMode').value=String(state.dynMode);
+  $('#dsDynFormat').value=state.dynFormat;
+  $('#dsDynSub').value=state.dynSubsequent;
+  $('#dsPolarInc').value=String(state.polarIncrement);
+  $('#dsPrecision').value=String(state.unitPrecision);
+  $('#dsOsnap').checked=state.toggles.osnap;
+  $('#dsOtrack').checked=state.toggles.otrack;
+  $('#dsPolar').checked=state.toggles.polar;
+  $('#dsettingsOverlay').classList.add('open');
+}
+function applyDSettings(){
+  state.dynMode=+$('#dsDynMode').value;
+  state.toggles.dyn=state.dynMode>0;
+  const db=$('#st-dyn');if(db){db.classList.toggle('on',state.toggles.dyn);db.setAttribute('aria-pressed',state.toggles.dyn);}
+  state.dynFormat=$('#dsDynFormat').value;
+  state.dynSubsequent=$('#dsDynSub').value;
+  state.polarIncrement=+$('#dsPolarInc').value;
+  state.unitPrecision=+$('#dsPrecision').value;
+  state.toggles.osnap=$('#dsOsnap').checked;
+  state.toggles.otrack=$('#dsOtrack').checked;
+  state.toggles.polar=$('#dsPolar').checked;
+  if(state.toggles.polar)state.toggles.ortho=false;
+  buildStatusBar();updateCoords();updateDynPanel();draw();
+}
+['dsDynMode','dsDynFormat','dsDynSub','dsPolarInc','dsPrecision','dsOsnap','dsOtrack','dsPolar']
+  .forEach(id=>$('#'+id).addEventListener('change',applyDSettings));
+$('#dynSettingsBtn').addEventListener('click',openDSettings);
+$('#dsettingsClose').addEventListener('click',()=>$('#dsettingsOverlay').classList.remove('open'));
+$('#dsettingsOverlay').addEventListener('click',e=>{if(e.target.id==='dsettingsOverlay')e.currentTarget.classList.remove('open');});
+
 /* ================= command line ================= */
 const ALIASES={
   L:'line',LINE:'line',PL:'polyline',PLINE:'polyline',C:'circle',CIRCLE:'circle',
@@ -3927,6 +4830,21 @@ const ALIASES_3D={
 function enterAction(){
   const val=inputEl.value.trim();
   if(val){inputEl.value='';runCommand(val);return;}
+  if(state.pendingPoint&&state.pendingPoint.kind==='track'){
+    const p=state.pendingPoint.cur;state.pendingPoint=null;submitPoint(p,'coord');return;
+  }
+  if(state.ts.displacement&&['move','copy','stretch'].includes(state.tool)){
+    const{dx,dy}=state.ts.displacement,t=state.tool;
+    if(t==='stretch'){
+      const base=state.ts.base;
+      applyTransform(state.ts.targets,pt=>dist(pt,base)<1000?{x:pt.x+dx,y:pt.y+dy}:pt,{});
+    }else{
+      applyTransform(state.ts.targets,pt=>({x:pt.x+dx,y:pt.y+dy}),{},t==='copy');
+      if(t==='copy')state.flags.copied=true;
+    }
+    log('Displacement applied: '+fmtN(dx)+' , '+fmtN(dy)+'.','طُبّقت الإزاحة '+fmtN(dx)+' , '+fmtN(dy));
+    finishModify();return;
+  }
   /* empty Enter: finish / repeat */
   if(state.tool==='polyline'||state.tool==='spline'){finishPolyline(false);return;}
   if(state.tool==='mline'){finishMline();return;}
@@ -3936,8 +4854,36 @@ function enterAction(){
   promptForTool();
 }
 function runCommand(raw){
-  const val=raw.trim();
+  let val=raw.trim();
   if(!val)return;
+  state.cmdHistory.push(val);if(state.cmdHistory.length>40)state.cmdHistory.shift();
+  state.cmdHistIdx=-1;
+  if(val.startsWith("'")){
+    /* transparent command: run without cancelling current command */
+    const inner=val.slice(1).toUpperCase();
+    if(inner==='ZOOM'||inner==='Z'){state.mode==='2d'?zoomExtents():zoomExtents3d();}
+    else if(inner==='PAN')log('Transparent PAN: drag with middle button or Shift.','PAN الشفاف: اسحب بالزر الأوسط أو Shift دون إلغاء الأمر الحالي');
+    else if(inner==='OSNAP')toggleStatus('osnap');
+    else if(inner==='DYN')toggleStatus('dyn');
+    else log('Transparent command: '+inner,'أمر شفاف يعمل دون إلغاء الأمر الحالي');
+    promptForTool();return;
+  }
+  const argMatch=val.match(/^(DYNMODE|COORDS|UCS|ZOOM|Z)\s+(.+)$/i);
+  if(argMatch){
+    const cmd=argMatch[1].toUpperCase(),arg=argMatch[2].trim().toUpperCase();
+    if(cmd==='DYNMODE'&&/^[0-3]$/.test(arg)){
+      state.dynMode=+arg;state.toggles.dyn=state.dynMode>0;buildStatusBar();updateDynPanel();
+      log('DYNMODE = '+arg,'وضع الإدخال الديناميكي الآن '+arg+' (0 إيقاف، 1 إحداثيات، 2 طول/زاوية، 3 الاثنان)');
+      return;
+    }
+    if(cmd==='COORDS'&&/^[0-2]$/.test(arg)){
+      state.coordMode=+arg;updateCoords();
+      log('COORDS = '+arg,'وضع عرض الإحداثيات الآن '+arg+' (0 مطلقة، 1 نسبية/قطبية، 2 ثابتة)');
+      return;
+    }
+    if(cmd==='UCS'){ucsCommand(arg);return;}
+    if(cmd==='ZOOM'||cmd==='Z'){zoomCommand(arg);return;}
+  }
   if(state.ts.phase==='blockname'){finishCreateBlock(val);return;}
   if(state.ts.phase==='typing'&&['leader','mleader','commentTool','mtext','attributeTool'].includes(state.tool)){
     const t=state.tool,pts=state.ts.pts||[];
@@ -3958,28 +4904,20 @@ function runCommand(raw){
         t==='commentTool'?'Comment added.':'Leader placed.',
         t==='commentTool'?'أُضيف التعليق على الرسم':'وُضعت الإشارة مع نصها');
     }
-    inputEl.placeholder='Type a command (L, C, REC…) or coordinates x,y — اكتب أمرًا أو إحداثيات';
+    inputEl.placeholder='L, C, REC… · 100,50 · @100,50 · @100<45 — أمر أو إحداثيات';
     state.ts={pts:[]};promptForTool();draw();return;
   }
   /* text entry */
   if(state.tool==='text'&&state.ts.phase==='typing'){
     const p=state.ts.pts[0];
     addEntity(newEntity({type:'text',x:p.x,y:p.y,text:val,size:state.textSize}));
-    inputEl.placeholder='Type a command (L, C, REC…) or coordinates x,y — اكتب أمرًا أو إحداثيات';
+    inputEl.placeholder='L, C, REC… · 100,50 · @100,50 · @100<45 — أمر أو إحداثيات';
     return;
   }
   const up=val.toUpperCase();
   log('Command: '+val);
-  /* coordinate entry x,y or @dx,dy */
-  const coord=val.match(/^(@?)(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
-  if(coord&&state.mode==='2d'){
-    let p={x:+coord[2],y:+coord[3]};
-    if(coord[1]==='@'){
-      const last=(state.ts.pts&&state.ts.pts[state.ts.pts.length-1])||state.ts.base||{x:0,y:0};
-      p={x:last.x+p.x,y:last.y+p.y};
-    }
-    cursorWorld=p;handlePoint(p);return;
-  }
+  /* coordinate entry: 100,50 · @100,50 · @100<45 · <45 · END/MID/CEN… · M2P/FROM/TT/.X */
+  if(parsePointInput(val))return;
   /* numeric entry */
   if(/^-?\d+(?:\.\d+)?$/.test(val)){
     if(applyNumeric(+val))return;
@@ -3993,6 +4931,8 @@ function runCommand(raw){
   if(up==='ORTHO'){toggleStatus('ortho');return;}
   if(up==='POLAR'){toggleStatus('polar');return;}
   if(up==='OSNAP'){toggleStatus('osnap');return;}
+  if(up==='DYN'||up==='DYNMODE'){toggleStatus('dyn');return;}
+  if(up==='COORDS'){cycleCoordMode();return;}
   if(up==='NEW'){newDrawing();return;}
   if(up==='EXAMPLE'){toggleExample();return;}
   if(up==='2D'){setWorkspace('2d');return;}
@@ -4031,6 +4971,57 @@ function runCommand(raw){
   if(up==='UCS'){if(state.mode==='3d')setView3d('iso');toast('أُعيد ضبط نظام الإحداثيات UCS.');return;}
   if(up==='LIGHT'){toggleLight();return;}
   if(up==='MAT'||up==='MATERIALS'){enterWorkspace();openSide('props');return;}
+  if(up==='DSETTINGS'||up==='DS'||up==='UNITS'||up==='-UNITS'){openDSettings();return;}
+  if(up==='UCS'){ucsCommand('');return;}
+  if(up==='ZOOM'){zoomCommand('');return;}
+  if(up==='MULTIPLE'){state.multiple=true;log('MULTIPLE: next command repeats.','MULTIPLE: سيتكرر الأمر التالي حتى Esc');return;}
+  if(up==='DISPLACEMENT'&&isDisplacementPrompt()){
+    log('Specify displacement as dx,dy or @dx,dy or length<angle, then Enter.','اكتب الإزاحة dx,dy أو @dx,dy أو طول<زاوية ثم Enter عند النقطة الثانية');
+    inputEl.focus();return;
+  }
+  if(state.tool==='circle'&&up==='D'&&state.ts.pts&&state.ts.pts.length){
+    state.ts.phase='diameter';
+    setPrompt('CIRCLE: specify diameter','اكتب قطر الدائرة ثم Enter');
+    inputEl.focus();return;
+  }
+  if(state.tool==='circle'&&(up==='2P'||up==='3P')){activateTool(up==='2P'?'circle2P':'circle3P');return;}
+  if(state.tool==='rect'&&up==='DIMENSIONS'&&state.ts.pts&&state.ts.pts.length){
+    state.ts.phase='dimW';
+    setPrompt('RECTANG: specify length (width)','اكتب طول المستطيل (العرض الأفقي) ثم Enter');
+    inputEl.focus();return;
+  }
+  if((state.tool==='line'||state.tool==='polyline')&&up==='U'&&state.ts.pts&&state.ts.pts.length){
+    if(state.tool==='polyline'){state.ts.pts.pop();}
+    else{
+      const last=entities()[entities().length-1];
+      if(last&&last.type==='line'&&Math.abs(last.x2-state.ts.pts[0].x)<1e-6&&Math.abs(last.y2-state.ts.pts[0].y)<1e-6){
+        pushUndo();drawing().entities=entities().filter(e=>e.id!==last.id);
+        state.ts.pts=[{x:last.x1,y:last.y1}];
+      }else state.ts.pts=[];
+    }
+    log('Undo last point.','تُراجع عن آخر نقطة في الخط');
+    promptForTool();draw();return;
+  }
+  if(state.tool==='line'&&up==='C'&&state.ts.pts&&state.ts.pts.length&&state.ts.firstPt){
+    submitPoint({x:state.ts.firstPt.x,y:state.ts.firstPt.y},'coord');
+    state.ts={pts:[]};promptForTool();draw();return;
+  }
+  if(state.tool==='select'&&state.mode==='2d'){
+    if(up==='ALL'){state.prevSelection=[...state.selection];
+      state.selection=new Set(entities().filter(e=>layerOf(e.layer).visible&&!layerOf(e.layer).locked).map(e=>e.id));
+      log(state.selection.size+' object(s) selected (ALL).','حُدّدت كل العناصر الظاهرة');refreshSide();draw();return;}
+    if(up==='P'){const t=new Set(state.prevSelection);state.prevSelection=[...state.selection];state.selection=t;
+      log(state.selection.size+' object(s) selected (Previous).','استُعيد التحديد السابق');refreshSide();draw();return;}
+    if(up==='L'&&entities().length){state.prevSelection=[...state.selection];
+      state.selection=new Set([entities()[entities().length-1].id]);
+      log('Last object selected.','حُدّد آخر عنصر مرسوم');refreshSide();draw();return;}
+    if(up==='W'||up==='C'){
+      state.pendingPoint={kind:'selWindow',crossing:up==='C',pts:[]};
+      log(up==='W'?'Window: specify first corner.':'Crossing: specify first corner.',
+          up==='W'?'تحديد نافذة Window: اضغط الزاوية الأولى، ويُحدَّد ما بداخلها كاملًا':'تحديد تقاطع Crossing: اضغط الزاوية الأولى، ويُحدَّد ما يلمس النافذة');
+      return;
+    }
+  }
   const map=state.mode==='3d'?ALIASES_3D:ALIASES;
   if(map[up]){
     if(state.mode==='3d'&&['move','copy','rotate','scale','erase'].includes(ALIASES[up])&&!ALIASES_3D[up]){}
@@ -4042,8 +5033,70 @@ function runCommand(raw){
   log('Unknown command "'+val+'". Try L, C, REC, M, CO — or HELP.',
       'أمر غير معروف. جرّب L للخط، C للدائرة، REC للمستطيل، أو اكتب HELP');
 }
+function ucsCommand(arg){
+  const a=(arg||'').toUpperCase();
+  if(a==='W'||a==='WORLD'){
+    state.ucsHistory.push({o:{...state.ucsOrigin},ang:state.ucsAngle});
+    state.ucsOrigin={x:0,y:0};state.ucsAngle=0;
+    log('UCS: World (WCS).','نظام الإحداثيات الآن عالمي WCS من نقطة الأصل 0,0');
+  }else if(a==='P'||a==='PREVIOUS'){
+    const prev=state.ucsHistory.pop();
+    if(prev){state.ucsOrigin=prev.o;state.ucsAngle=prev.ang;log('UCS: Previous.','استُعيد نظام الإحداثيات السابق');}
+    else log('No previous UCS.','لا يوجد نظام إحداثيات سابق');
+  }else if(a==='O'||a==='ORIGIN'||a===''){
+    state.pendingPoint={kind:'ucsOrigin'};
+    log('UCS: specify new origin point.','UCS: اضغط أو اكتب نقطة الأصل الجديدة لنظام الإحداثيات');
+    if(!a)log('UCS options: World / Origin / Previous / X angle. Type UCS W, UCS O, UCS P, UCS X 45.','خيارات UCS: اكتب UCS W للعالمي، UCS O لنقطة أصل جديدة، UCS P للسابق، UCS X 45 لتدوير المحاور');
+    return;
+  }else if(/^X\s+-?\d/.test(a)){
+    state.ucsHistory.push({o:{...state.ucsOrigin},ang:state.ucsAngle});
+    state.ucsAngle=parseFloat(a.slice(1))||0;
+    log('UCS rotated '+state.ucsAngle+'° about origin.','دُوّرت محاور UCS بمقدار '+state.ucsAngle+' درجة حول نقطة الأصل');
+  }else{
+    log('UCS options: World / Origin / Previous / X angle.','خيارات UCS: UCS W عالمي، UCS O أصل جديد، UCS P سابق، UCS X 45 تدوير المحاور');
+    return;
+  }
+  updateCoords();updateDynPanel();draw();
+}
+function zoomCommand(arg){
+  const a=(arg||'').toUpperCase();
+  if(a==='E'||a==='EXTENTS'||a===''){ 
+    if(a===''){log('ZOOM options: Extents / Window / Previous / Scale. Type ZOOM W, ZOOM P, ZOOM E.','خيارات ZOOM: اكتب ZOOM W لنافذة، ZOOM P للمنظر السابق، ZOOM E لإظهار الكل');return;}
+    state.viewHistory.push({...state.view});zoomExtents();return;
+  }
+  if(a==='P'||a==='PREVIOUS'){
+    const prev=state.viewHistory.pop();
+    if(prev){state.view=prev;draw();log('Zoom Previous.','رجعنا إلى المنظر السابق');}
+    else log('No previous view.','لا يوجد منظر سابق');
+    return;
+  }
+  if(a==='W'||a==='WINDOW'){
+    state.pendingPoint={kind:'zoomWindow',pts:[]};
+    log('ZOOM Window: specify first corner.','ZOOM نافذة: اضغط الزاوية الأولى للمنطقة المراد تكبيرها');
+    return;
+  }
+  const f=parseFloat(a);
+  if(!isNaN(f)&&f>0){state.viewHistory.push({...state.view});zoomStep(f);return;}
+  log('ZOOM options: Extents / Window / Previous / scale factor.','خيارات ZOOM: ZOOM E الكل، ZOOM W نافذة، ZOOM P السابق، أو رقم لمعامل التكبير');
+}
 function applyNumeric(n){
   const t=state.tool,ts=state.ts;
+  if(t==='circle'&&ts.phase==='diameter'&&ts.pts&&ts.pts.length){
+    const c=ts.pts[0];addEntity(newEntity({type:'circle',cx:c.x,cy:c.y,r:Math.abs(n)/2}));
+    log('Circle diameter '+Math.abs(n),'دائرة بقطر '+Math.abs(n));return true;
+  }
+  if(t==='rect'&&ts.phase==='dimW'&&ts.pts&&ts.pts.length){
+    ts.dimW=Math.abs(n);ts.phase='dimH';
+    setPrompt('RECTANG: specify width (height)','اكتب ارتفاع المستطيل ثم Enter');
+    return true;
+  }
+  if(t==='rect'&&ts.phase==='dimH'&&ts.pts&&ts.pts.length){
+    const a=ts.pts[0];
+    const sx=cursorWorld.x>=a.x?1:-1,sy=cursorWorld.y>=a.y?1:-1;
+    addEntity(newEntity({type:'rect',x:a.x,y:a.y,w:sx*ts.dimW,h:sy*Math.abs(n)}));
+    log('Rectangle '+ts.dimW+' × '+Math.abs(n),'مستطيل بأبعاد '+ts.dimW+' × '+Math.abs(n));
+    return true;
+  }
   if(state.mode==='3d'){
     if(SOLID_TOOLS.includes(t)){
       state.solidSize=clamp(n<=4?n:n/50,0.2,4);
@@ -4065,13 +5118,19 @@ function applyNumeric(n){
     log('Polygon sides: '+state.polygonSides,'عدد الأضلاع الآن '+state.polygonSides+' — اضغط المركز');
     refreshSide();return true;
   }
-  if((t==='line'||t==='polyline')&&ts.pts&&ts.pts.length){
-    const last=ts.pts[ts.pts.length-1];
+  if(['line','polyline','spline','mline','mirror','distTool','measureTool','dim','dimAligned','align','stretch'].includes(t)&&hasRefPoint()){
+    /* direct distance entry: typed length along cursor / locked / ortho / polar direction */
+    const last=lastRefPoint();
     let dx=cursorWorld.x-last.x,dy=cursorWorld.y-last.y;
     const L=Math.hypot(dx,dy);
     if(L<0.001){dx=1;dy=0;}else{dx/=L;dy/=L;}
-    if(state.toggles.ortho){if(Math.abs(dx)>Math.abs(dy)){dx=Math.sign(dx);dy=0;}else{dx=0;dy=Math.sign(dy);}}
-    handlePoint({x:last.x+dx*n,y:last.y+dy*n});
+    if(state.angleLock!==null){dx=Math.cos(rad(state.angleLock));dy=Math.sin(rad(state.angleLock));}
+    else if(state.toggles.ortho){if(Math.abs(dx)>Math.abs(dy)){dx=Math.sign(dx)||1;dy=0;}else{dx=0;dy=Math.sign(dy)||1;}}
+    else if(state.toggles.polar){
+      const step=rad(state.polarIncrement||45),a=Math.round(Math.atan2(dy,dx)/step)*step;
+      if(Math.abs(Math.atan2(dy,dx)-a)<0.14){dx=Math.cos(a);dy=Math.sin(a);}
+    }
+    submitPoint({x:last.x+dx*n,y:last.y+dy*n},'distance');
     return true;
   }
   if(t==='circle'&&ts.pts&&ts.pts.length){
@@ -4117,6 +5176,15 @@ inputEl.addEventListener('keydown',e=>{
   if(e.key==='Enter'){e.preventDefault();enterAction();}
   else if(e.key===' '&&!inputEl.value.trim()){e.preventDefault();enterAction();}
   else if(e.key==='Escape'){inputEl.value='';cancelTool();}
+  else if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+    e.preventDefault();
+    if(state.cmdHistory.length){
+      if(state.cmdHistIdx<0)state.cmdHistIdx=state.cmdHistory.length;
+      state.cmdHistIdx=clamp(state.cmdHistIdx+(e.key==='ArrowUp'?-1:1),0,state.cmdHistory.length);
+      inputEl.value=state.cmdHistory[state.cmdHistIdx]||'';
+    }
+  }
+  else if(e.key==='F12'){e.preventDefault();toggleStatus('dyn');}
   e.stopPropagation();
 });
 $('#cmdEnter').addEventListener('click',enterAction);
@@ -4130,8 +5198,14 @@ document.addEventListener('keydown',e=>{
   }
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();return;}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo();return;}
-  const fkeys={F3:'osnap',F7:'grid',F8:'ortho',F9:'snap',F10:'polar'};
+  const fkeys={F3:'osnap',F4:'osnap3d',F6:'ducs',F7:'grid',F8:'ortho',F9:'snap',F10:'polar',F11:'otrack',F12:'dyn'};
   if(fkeys[e.key]){e.preventDefault();toggleStatus(fkeys[e.key]);return;}
+  if(e.key==='F1'){e.preventDefault();
+    const t=T[state.tool];
+    if(t){log(t.label+': '+t.steps,t.ar);toast(t.ar);}
+    return;}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='i'){e.preventDefault();cycleCoordMode();return;}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='a'&&state.mode==='2d'){e.preventDefault();runCommand('ALL');return;}
   if(e.key==='Enter'){enterAction();return;}
   if(/^[a-zA-Z0-9]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey){
     inputEl.focus();
@@ -4157,7 +5231,16 @@ const HELP_ROWS=[
  ['ZE','Zoom Extents','إظهار الرسم كاملًا'],
  ['F3 / F8','OSNAP / ORTHO','الالتقاط للعناصر / الوضع المتعامد'],
  ['U','Undo','التراجع عن آخر خطوة'],
- ['50,30','Coordinates','إحداثيات مطلقة، و@10,5 نسبية'],
+ ['100,50','Absolute Coordinates','إحداثيات مطلقة من نقطة الأصل UCS'],
+ ['@100,50','Relative Coordinates','إحداثيات نسبية من آخر نقطة'],
+ ['@100<45','Relative Polar','قطبي نسبي: طول<زاوية بالدرجات'],
+ ['#100,50','Force Absolute','فرض الإحداثيات المطلقة مع Dynamic Input'],
+ ['<45 then 10','Angle Override','قفل الزاوية ثم كتابة الطول'],
+ ['25','Direct Distance','مسافة مباشرة باتجاه المؤشر'],
+ ['END/MID/CEN','Object Snap Overrides','التقاط مؤقت: نهاية/منتصف/مركز، وأيضًا QUA/TAN/PER/NEA'],
+ ['M2P / FROM / TT','Point Helpers','المنتصف بين نقطتين / إزاحة من أساس / تتبع مؤقت'],
+ ['F12 / DYNMODE','Dynamic Input','الإدخال الديناميكي بجانب المؤشر، وDSETTINGS للإعدادات'],
+ ['F3/F8/F10/F11','OSNAP/ORTHO/POLAR/OTRACK','الالتقاط، المتعامد، التتبع القطبي، تتبع الالتقاط'],
  ['AR / S','Array / Stretch','مصفوفة تكرار / مطّ جزء من الشكل'],
  ['BR / J / X','Break / Join / Explode','كسر خط / دمج خطين / تفكيك عنصر'],
  ['XL / DO / BO','XLINE / Donut / Boundary','خط إنشائي / حلقة / حد مغلق'],
@@ -4341,6 +5424,14 @@ function buildStart(){
   $('#allSearch').addEventListener('input',e=>renderAllTools(e.target.value));
 }
 
+/* command autocomplete */
+(function(){
+  const dl=$('#cmdList');if(!dl)return;
+  [...Object.keys(ALIASES),...Object.keys(ALIASES_3D),'DYNMODE','DSETTINGS','UNITS','UCS','ZOOM','COORDS','FROM','M2P','TT','END','MID','CEN','QUA','TAN','PER','NEA']
+    .filter((v,i,a)=>a.indexOf(v)===i).sort()
+    .forEach(v=>{const o=document.createElement('option');o.value=v;dl.appendChild(o);});
+})();
+
 /* ================= init ================= */
 buildChrome();
 buildRibbon();
@@ -4349,7 +5440,7 @@ document.body.classList.add('start-on');
 updateBadge();
 state.view={scale:2.2,ox:150,oy:430};
 resize();
-log('Welcome to the AutoCAD training workspace.','مرحبًا بك في منصة تدريب AutoCAD — مرّر فوق أي أداة لشرحها بالعربي');
+log('Welcome to Auto Love — AutoCAD training workspace.','مرحبًا بك في Auto Love — مرّر فوق أي أداة لشرحها بالعربي');
 log('Try: press C, click a center, type 40, Enter.','جرّب: اضغط C ثم مركز الدائرة واكتب 40 ثم Enter');
 promptForTool();
 </script>
