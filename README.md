@@ -1,6 +1,6 @@
 # Auto Love
 
-صنع بكل حب @Eng Mohammed Albarki
+Made with all love ❤️ eng_m6m
 
 منصة ويب تعليمية للطلاب تحاكي واجهة AutoCAD 2024 لشرح الأدوات والتدرب على الرسم دون الحاجة إلى تنصيب البرنامج.
 

@@ -594,7 +594,7 @@ body.ribbon-collapsed #ribbon{display:none}
     <aside id="startSide">
       <div class="brand-block">
         <h2>Auto Love</h2>
-        <p class="brand-credit" dir="rtl">صنع بكل حب <bdi dir="ltr">@Eng Mohammed Albarki</bdi></p>
+        <p class="brand-credit" dir="ltr">Made with all love ❤️ eng_m6m</p>
         <p class="brand-note">AutoCAD Training Simulator · محاكاة تدريبية تعليمية لواجهة AutoCAD</p>
       </div>
       <button id="openBtn" data-tip="Open" data-ar="فتح رسم: في النسخة الأصلية تفتح ملف DWG من جهازك. هنا تفتح رسومات وأمثلة تدريبية جاهزة داخل المنصة." data-steps="اضغط ثم اختر نوع الفتح من القائمة." aria-expanded="true"><span>Open...</span><span aria-hidden="true">▾</span></button>
@@ -1710,8 +1710,8 @@ function buildStatusBar(){
   coords.addEventListener('click',cycleCoordMode);
   bar.appendChild(coords);
   if(typeof updateCoords==='function')updateCoords();
-  const credit=document.createElement('span');credit.className='status-credit';credit.dir='rtl';
-  credit.innerHTML='صنع بكل حب <bdi dir="ltr">@Eng Mohammed Albarki</bdi>';
+  const credit=document.createElement('span');credit.className='status-credit';credit.dir='ltr';
+  credit.textContent='Made with all love ❤️ eng_m6m';
   bar.appendChild(credit);
 }
 function toggleStatus(key){
