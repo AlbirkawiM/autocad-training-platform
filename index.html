@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#2e3339">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Auto Love">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:,">
 <title>Auto Love</title>
 <style>
@@ -561,6 +568,48 @@ body.ribbon-collapsed #ribbon{display:none}
   #qa-help{display:none}
   #fullscreenBtn{padding:0 9px}
 }
+
+/* ===== offline / PWA / autosave ===== */
+#installBox{margin:14px 0 4px;padding:12px;border:1px solid #4c5a66;border-radius:6px;background:#2c343c;display:none}
+#installBox.show{display:block}
+#installBtn{width:100%;min-height:42px;border-radius:5px;background:#0a9bd8;color:#fff;font-weight:700;font-size:13.5px;font-family:Tahoma,sans-serif;display:none}
+#installBtn.show{display:block}
+#installBtn:hover{background:#35b6ec}
+#iosHint{display:none;direction:rtl;text-align:right;font-family:Tahoma,sans-serif;font-size:12.5px;line-height:1.8;color:#d7dee5}
+#iosHint.show{display:block}
+#iosHint button{color:#8fd0f2;font-size:12px;min-height:28px;padding:2px 4px}
+.offline-note{direction:rtl;text-align:right;font-family:Tahoma,sans-serif;font-size:11.5px;line-height:1.7;color:#9fb3c4;margin:8px 0 0}
+.net-badge{display:inline-flex;align-items:center;gap:5px;font-family:Tahoma,sans-serif;font-size:11px;white-space:nowrap;padding:2px 8px;border-radius:10px;border:1px solid #59636d;color:#c9d2da;flex:none}
+.net-badge .dot{width:8px;height:8px;border-radius:50%;background:#57c785;flex:none}
+.net-badge.off{color:#ffd9a8;border-color:#8a6d2f}
+.net-badge.off .dot{background:#e8b64c}
+.saved-ind{font-family:Tahoma,sans-serif;font-size:11px;color:#9fd8b4;white-space:nowrap;padding:0 4px;flex:none}
+.saved-ind.warn{color:#ffb3a8}
+#startNetRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+#updateToast{display:none;position:fixed;left:50%;bottom:calc(64px + var(--bottom-pad));transform:translateX(-50%) translateY(16px);background:#22262b;color:#f0f3f6;border:1px solid #0a9bd8;border-radius:8px;padding:12px 16px;font-size:13.5px;z-index:320;opacity:0;pointer-events:none;transition:.25s;max-width:min(92vw,520px);text-align:center;line-height:1.7;font-family:Tahoma,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#updateToast.show{display:block;opacity:1;transform:translateX(-50%);pointer-events:auto}
+#updateToast button{margin-inline-start:10px;background:#0a9bd8;color:#fff;font-weight:700;border-radius:5px;padding:6px 16px;min-height:36px;font-family:Tahoma,sans-serif}
+#updateToast .dismiss{background:transparent;color:#9fb3c4;font-weight:400;padding:6px 8px}
+.recent-head{font-size:13px;font-weight:600;color:#d7dee5;margin:22px 0 12px;font-family:Tahoma,sans-serif}
+.recent-head:first-of-type{margin-top:0}
+.recent-grid{display:grid;grid-template-columns:repeat(6,minmax(128px,1fr));gap:18px 14px}
+.recent-grid.list{grid-template-columns:1fr;gap:6px}
+.recent-grid.list .recent-card{flex-direction:row;align-items:center}
+.recent-grid.list .recent-thumb{width:120px;flex:none}
+.recent-grid.list .recent-meta{flex-direction:row;align-items:center;gap:24px}
+.recent-grid.list .recent-date{margin-top:0}
+.own-empty{grid-column:1/-1;color:#c9d2da;font-size:13px;font-family:Tahoma,sans-serif;line-height:1.9;direction:rtl;text-align:right;background:#3d4854;border-radius:4px;padding:14px 16px;margin:0}
+.own-card{cursor:pointer;position:relative}
+.own-card .recent-open{display:flex;flex-direction:column;flex:1;text-align:left;padding:0;min-height:0;width:100%}
+.recent-count{font-size:11px;color:#8fd0f2;font-family:Tahoma,sans-serif}
+.own-actions{display:flex;gap:6px;padding:0 10px 10px}
+.own-actions button{flex:1;min-height:32px;border:1px solid #59636d;border-radius:4px;color:#d7dee5;font-size:11.5px;font-family:Tahoma,sans-serif;background:#333d47}
+.own-actions button:hover{background:#46525e;color:#fff}
+.own-actions button.armed{background:#8f0b21;border-color:#c8102e;color:#fff;font-weight:700}
+.rename-input{width:100%;background:#24282d;border:1px solid #35b6ec;color:#fff;border-radius:3px;padding:5px 7px;font-size:12.5px;min-height:32px}
+@media (max-width:1100px){.recent-grid{grid-template-columns:repeat(4,minmax(124px,1fr))}}
+@media (max-width:760px){.recent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#statusbar .saved-ind{display:none}#statusbar .net-badge{font-size:10.5px;padding:2px 6px}}
+@media (max-height:540px) and (max-width:1100px){.recent-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
 </style>
 </head>
 <body>
@@ -610,8 +659,14 @@ body.ribbon-collapsed #ribbon{display:none}
         <button id="openSheetBtn" data-tip="Open a Sheet Set" data-ar="مجموعة لوحات Sheet Set: تنظيم عدة رسومات مشروع واحد. هنا نفتح مثال مخطط الغرفة كلوحة تدريبية." data-steps="اضغط لفتح مثال المخطط.">Open a sheet set...</button>
         <button id="exploreBtn" class="hot" data-tip="Explore Sample Drawings" data-ar="استكشاف رسومات نموذجية جاهزة للدراسة والتعديل عليها، مثل مخططات الطوابق في بطاقات Recent." data-steps="اضغط أي بطاقة في Recent لفتح نموذجها التدريبي.">Explore sample drawings...</button>
       </div>
+      <div id="installBox">
+        <button id="installBtn" data-tip="Install Auto Love — تثبيت التطبيق" data-ar="تثبيت Auto Love على جهازك مثل أي تطبيق، وبعدها يشتغل حتى بدون إنترنت ورسوماتك تبقى محفوظة." data-steps="اضغط الزر ثم أكّد التثبيت من رسالة المتصفح.">⬇ تثبيت Auto Love · Install</button>
+        <div id="iosHint">للتثبيت على آيفون/آيباد: اضغط زر <b>مشاركة</b> ⬆ ثم <b>إضافة إلى الشاشة الرئيسية</b>، وبعدها يشتغل Auto Love بدون إنترنت.<br><button id="iosHintDismiss">فهمت، إخفاء</button></div>
+        <p class="offline-note">بعد أول فتح بالإنترنت، المنصة تنحفظ على جهازك وتشتغل أوفلاين، ورسوماتك تنحفظ تلقائيًا.</p>
+      </div>
+      <div id="startNetRow"><span class="net-badge" id="startNetBadge"><span class="dot"></span><span class="net-text">متصل</span></span><span class="saved-ind" id="startSavedInd"></span></div>
       <nav class="start-nav">
-        <button data-start-info="projects" data-tip="Autodesk Projects" data-ar="مشاريع Autodesk السحابية في النسخة الأصلية. في التدريب رسوماتك تبقى داخل هذه الجلسة فقط." data-steps="للمعرفة فقط أثناء التدريب.">Autodesk Projects</button>
+        <button data-start-info="projects" data-tip="Autodesk Projects" data-ar="مشاريع Autodesk السحابية في النسخة الأصلية. في التدريب رسوماتك تنحفظ تلقائيًا على هذا الجهاز وتظهر في Recent." data-steps="للمعرفة فقط أثناء التدريب.">Autodesk Projects</button>
         <button id="learningBtn" data-tip="Learning" data-ar="التعلم: تمارين تدريبية قصيرة بمهام واضحة تُعلَّم تلقائيًا عند إنجازها، مع شرح عربي لكل أداة." data-steps="اضغط لفتح التمارين داخل مساحة الرسم.">Learning</button>
         <button data-start-info="insights" data-tip="My Insights" data-ar="رؤى الاستخدام في النسخة الأصلية: إحصاءات عن أوامرك الأكثر استخدامًا. هنا تتبّع تقدمك من لوحة Practice." data-steps="افتح Practice لمتابعة تقدمك.">My Insights</button>
       </nav>
@@ -620,7 +675,7 @@ body.ribbon-collapsed #ribbon{display:none}
         <button id="onlineHelpBtn" data-tip="Online Help" data-ar="المساعدة: اختصارات لوحة المفاتيح وشرح الأوامر بالعربي داخل المنصة." data-steps="اضغط لفتح المساعدة.">Online help</button>
         <button data-start-info="forum" data-tip="Community Forum" data-ar="منتدى مجتمع مستخدمي AutoCAD لطرح الأسئلة وتبادل الخبرات في النسخة الأصلية." data-steps="للمعرفة العامة.">Community forum</button>
         <button data-start-info="support" data-tip="Customer Support" data-ar="دعم العملاء الرسمي من Autodesk في النسخة الأصلية. أثناء التدريب اسأل أستاذك أو استخدم وضع الشرح." data-steps="للمعرفة العامة.">Customer support</button>
-        <button data-start-info="mobile" data-tip="AutoCAD Mobile App" data-ar="تطبيق AutoCAD للهاتف في النسخة الأصلية. هذه المنصة نفسها تعمل على هاتفك من المتصفح دون تنصيب." data-steps="افتح المنصة من هاتفك وتدرب مباشرة.">AutoCAD mobile app</button>
+        <button data-start-info="mobile" data-tip="AutoCAD Mobile App" data-ar="تطبيق AutoCAD للهاتف في النسخة الأصلية. هذه المنصة نفسها تعمل على هاتفك، وتكدر تثبتها من زر «تثبيت Auto Love» لتشتغل بدون إنترنت." data-steps="افتح المنصة من هاتفك وتدرب مباشرة.">AutoCAD mobile app</button>
         <button data-start-info="web" data-tip="AutoCAD Web App" data-ar="نسخة AutoCAD على الويب في الأصل. منصتنا التدريبية تحاكيها لتعلم الواجهة والأدوات." data-steps="أنت تستخدم المحاكاة التدريبية الآن.">AutoCAD web app</button>
       </div>
     </aside>
@@ -643,7 +698,10 @@ body.ribbon-collapsed #ribbon{display:none}
         </div>
         <button id="startGear" data-tip="Start Settings" data-ar="إعدادات شاشة البدء في النسخة الأصلية، مثل عدد الرسومات الأخيرة المعروضة." data-steps="للمعرفة أثناء التدريب." aria-label="Settings"></button>
       </div>
-      <div id="recentGrid"></div>
+      <h2 class="recent-head" id="ownHead">رسوماتك المحفوظة · Your drawings</h2>
+      <div id="ownGrid" class="recent-grid"></div>
+      <h2 class="recent-head">نماذج تدريبية · Sample drawings</h2>
+      <div id="recentGrid" class="recent-grid"></div>
     </div>
     <button id="feedbackTab" data-tip="Feedback" data-ar="زر إرسال الملاحظات في الواجهة الأصلية. ملاحظاتك على التدريب أخبر بها أستاذك." data-steps="للمعرفة أثناء التدريب." aria-label="Feedback">➤</button>
   </section>
@@ -722,6 +780,7 @@ body.ribbon-collapsed #ribbon{display:none}
 <div id="appMenu" role="menu"></div>
 <div id="flyout" role="menu"></div>
 <div id="toast" role="status"></div>
+<div id="updateToast" role="status"><span>يوجد تحديث جديد لـ Auto Love ✨ رسمك محفوظ تلقائيًا، حدّث بأمان.</span><button id="updateNowBtn">تحديث الآن</button><button class="dismiss" id="updateLaterBtn">لاحقًا</button></div>
 <div id="allTools" role="dialog" aria-label="All tools">
   <div class="all-card">
     <header>
@@ -1116,6 +1175,7 @@ function recordScript(line){
   if(scriptSuppress>0)return;
   line=String(line==null?'':line).trim();if(!line)return;
   const a=scriptLines();a.push(line);if(a.length>3000)a.shift();
+  if(typeof scheduleAutosave==='function')scheduleAutosave();
 }
 function recordScriptBlank(){ /* empty Enter terminator (ends PLINE/LINE/…) */
   if(scriptSuppress>0)return;
@@ -1215,9 +1275,9 @@ const tipEl=$('#tooltip');let tipTimer=null,tipPinned=false;
 function showTip(el,x,y){
   const name=el.dataset.tip; if(!name)return;
   const cmd=el.dataset.cmd;
-  tipEl.innerHTML='<div class="tt-head"><span class="tt-name">'+name+'</span>'+(cmd&&cmd!=='—'?'<span class="tt-cmd">'+cmd+'</span>':'')+'</div>'
-    +'<div class="tt-ar">'+(el.dataset.ar||'')+'</div>'
-    +(el.dataset.steps?'<div class="tt-steps"><b>طريقة الاستخدام:</b> '+el.dataset.steps+'</div>':'');
+  tipEl.innerHTML='<div class="tt-head"><span class="tt-name">'+esc(name)+'</span>'+(cmd&&cmd!=='—'?'<span class="tt-cmd">'+esc(cmd)+'</span>':'')+'</div>'
+    +'<div class="tt-ar">'+esc(el.dataset.ar||'')+'</div>'
+    +(el.dataset.steps?'<div class="tt-steps"><b>طريقة الاستخدام:</b> '+esc(el.dataset.steps)+'</div>':'');
   tipEl.classList.add('show');
   const r=el.getBoundingClientRect(), tw=tipEl.offsetWidth, th=tipEl.offsetHeight;
   let left=(x!==undefined?x:r.left+r.width/2-tw/2), top=(y!==undefined?y:r.bottom+8);
@@ -1493,7 +1553,7 @@ const RIBBON_2D={
      ['plotTool','viewportInfo']),
    panel2('Visual Styles',[actionBtn('shaded',()=>setWorkspace('3d'),'big','Shaded 3D'),stack(actionBtn('wireframe',()=>setWorkspace('3d'),'row','Wireframe 3D'),actionBtn('gridT',()=>toggleStatus('grid'),'row','Grid'))],
      ['shaded','wireframe','gridT']),
-   panel2('Coordinates',[actionBtn('ucsTool',()=>{state.view={scale:2.2,ox:150,oy:430};draw();toast('أُعيد ضبط نظام الإحداثيات UCS إلى الأصل.');},'big','UCS')],['ucsTool']),
+   panel2('Coordinates',[actionBtn('ucsTool',()=>{if(!window.__alRestoredView)state.view={scale:2.2,ox:150,oy:430};draw();toast('أُعيد ضبط نظام الإحداثيات UCS إلى الأصل.');},'big','UCS')],['ucsTool']),
    panel2('Interface',[stack(actionBtn('props',()=>openSide('props'),'row','Properties'),actionBtn('layers',()=>openSide('layers'),'row','Layers'),actionBtn('practice',()=>openSide('practice'),'row','Practice')),
      stack(actionBtn('example',toggleExample,'row','Example'),actionBtn('help',()=>$('#helpOverlay').classList.add('open'),'row','Help'))],
      ['props','layers','practice','example','help'])
@@ -1679,7 +1739,7 @@ function buildDrawingTabs(){
   state.drawings.forEach((d,i)=>{
     const b=document.createElement('button');b.className='dtab'+(i===state.cur&&!state.startOn?' active':'');
     b.dataset.tip=d.name;b.dataset.ar='تبويب رسم: كل رسم له تبويبه المستقل، والتنقل بينها لا يمسح أي رسم.';b.dataset.steps='اضغط للانتقال إلى هذا الرسم.';
-    b.innerHTML='<span>'+d.name+'</span>'+(state.drawings.length>1?'<span class="x" data-close="'+i+'">×</span>':'');
+    b.innerHTML='<span>'+esc(d.name)+'</span>'+(state.drawings.length>1?'<span class="x" data-close="'+i+'">×</span>':'');
     b.addEventListener('click',e=>{
       const c=e.target.closest('[data-close]');
       if(c){closeDrawing(+c.dataset.close);return;}
@@ -1696,18 +1756,25 @@ function buildDrawingTabs(){
 }
 function newDrawing(){
   enterWorkspace();
-  state.drawings.push({name:'Drawing'+(state.drawings.length+1),entities:[],objects:[],script:[]});
+  let n=1;const used=new Set(state.drawings.map(d=>d.name));
+  if(typeof savedLibrary!=='undefined')Object.values(savedLibrary).forEach(r=>used.add(r.name));
+  while(used.has('Drawing'+n))n++;
+  state.drawings.push({name:'Drawing'+n,entities:[],objects:[],script:[],explicit:true});
   switchDrawing(state.drawings.length-1);
-  log('New drawing created.','تم إنشاء رسم جديد فارغ');
+  if(typeof scheduleAutosave==='function')scheduleAutosave(true);
+  log('New drawing created.','تم إنشاء رسم جديد فارغ — ينحفظ تلقائيًا على جهازك');
 }
 function switchDrawing(i){
   state.cur=i;state.selection.clear();state.sel3d=null;state.undoStack=[];state.redoStack=[];
   state.exampleOn=entities().some(e=>e.example);
   buildDrawingTabs();updateQuick();refreshSide();draw();promptForTool();
+  if(typeof scheduleAutosave==='function')scheduleAutosave();
 }
 function closeDrawing(i){
+  if(typeof flushAutosave==='function')flushAutosave();
   state.drawings.splice(i,1);
   if(state.cur>=state.drawings.length)state.cur=state.drawings.length-1;
+  if(!state.drawings.length)state.drawings.push({name:'Drawing1',entities:[],objects:[],script:[]});
   switchDrawing(state.cur);
 }
 function updateQuick(){
@@ -1749,6 +1816,14 @@ function buildStatusBar(){
   coords.addEventListener('click',cycleCoordMode);
   bar.appendChild(coords);
   if(typeof updateCoords==='function')updateCoords();
+  const net=document.createElement('span');net.className='net-badge';net.id='statusNetBadge';
+  net.innerHTML='<span class="dot"></span><span class="net-text">متصل</span>';
+  net.dataset.tip='Connection — حالة الاتصال';net.dataset.ar='حالة الاتصال: المنصة تشتغل بدون إنترنت بعد أول فتح، ورسوماتك تنحفظ تلقائيًا على هذا الجهاز.';net.dataset.steps='إذا انقطع الإنترنت كمّل رسمك عادي، شغلك محفوظ.';
+  bar.appendChild(net);
+  const saved=document.createElement('span');saved.className='saved-ind';saved.id='statusSavedInd';
+  bar.appendChild(saved);
+  if(typeof updateNetBadge==='function')updateNetBadge();
+  if(typeof updateSavedIndicator==='function')updateSavedIndicator();
   const credit=document.createElement('span');credit.className='status-credit';credit.dir='ltr';
   credit.textContent='Made with all love ❤️ eng_m6m';
   bar.appendChild(credit);
@@ -2375,6 +2450,7 @@ const w2s=p=>({x:state.view.ox+p.x*state.view.scale,y:state.view.oy-p.y*state.vi
 const s2w=(x,y)=>({x:(x-state.view.ox)/state.view.scale,y:(state.view.oy-y)/state.view.scale});
 let cursor={x:-999,y:-999},cursorWorld={x:0,y:0},snapMarker=null,hoverEnt=null;
 function draw(){
+  if(typeof scheduleAutosave==='function')scheduleAutosave();
   if(!CW)return;
   ctx.setTransform(DPR,0,0,DPR,0,0);
   if(state.mode==='3d')draw3d();
@@ -3357,7 +3433,7 @@ function finishPolyline(close){
 }
 /* ================= expanded tools logic ================= */
 function enterWorkspace(){ if(state.startOn){state.startOn=false;document.body.classList.remove('start-on');buildDrawingTabs();requestAnimationFrame(()=>{resize();draw();});} }
-function showStart(){ state.startOn=true;document.body.classList.add('start-on');buildDrawingTabs(); }
+function showStart(){ if(typeof flushAutosave==='function')flushAutosave(); state.startOn=true;document.body.classList.add('start-on');buildDrawingTabs(); if(typeof renderRecent==='function')renderRecent(); }
 function showLayout(){ enterWorkspace(); if(state.mode!=='2d')setWorkspace('2d'); state.layout=true;buildStatusBar();updateBadge();draw();promptForTool();log('Plot preview: Layout paper space.','معاينة الطباعة داخل إطار الورقة — عد إلى Model للرسم'); }
 function centroidOf(e){const pts=entityBounds(e);let x=0,y=0;pts.forEach(p=>{x+=p.x;y+=p.y;});return{x:x/pts.length,y:y/pts.length};}
 function areaOf(e){
@@ -6016,10 +6092,111 @@ function thumbSVG(kind){
   }
   return '<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="'+bg+'"/>'+inner+'</svg>';
 }
+function ownThumbSVG(rec){
+  const ents=(rec.entities||[]).filter(e=>e&&e.type);
+  const pts=[];
+  const add=(x,y)=>{if(isFinite(x)&&isFinite(y))pts.push([x,y]);};
+  ents.forEach(e=>{
+    if(e.pts)e.pts.forEach(q=>add(q.x,q.y));
+    if(e.type==='line'||e.type==='dim'){add(e.x1,e.y1);add(e.x2,e.y2);}
+    if(e.type==='rect'){add(e.x,e.y);add(e.x+e.w,e.y+e.h);}
+    if(e.cx!==undefined&&e.r!==undefined){add(e.cx-e.r,e.cy-e.r);add(e.cx+e.r,e.cy+e.r);}
+    if(e.type==='ellipse'){add(e.cx-e.rx,e.cy-e.ry);add(e.cx+e.rx,e.cy+e.ry);}
+    if(e.x!==undefined&&e.y!==undefined)add(e.x,e.y);
+  });
+  let inner='';
+  if(!pts.length){
+    inner='<text x="80" y="54" fill="#5a6875" font-size="11" text-anchor="middle" font-family="Tahoma">رسم فارغ</text>';
+  }else{
+    let minX=Math.min(...pts.map(q=>q[0])),maxX=Math.max(...pts.map(q=>q[0]));
+    let minY=Math.min(...pts.map(q=>q[1])),maxY=Math.max(...pts.map(q=>q[1]));
+    if(maxX-minX<1){minX-=5;maxX+=5;} if(maxY-minY<1){minY-=5;maxY+=5;}
+    const sc=Math.min(140/(maxX-minX),80/(maxY-minY));
+    const ox=80-(minX+maxX)/2*sc, oy=50+(minY+maxY)/2*sc;
+    const X=x=>(x*sc+ox).toFixed(1), Y=y=>(-y*sc+oy).toFixed(1);
+    const layers=rec.layers||state.layers;
+    const col=e=>{
+      let c=e.color;
+      if(!c){const l=layers.find(l=>l.name===e.layer);c=l?l.color:'#e8e8e8';}
+      return /^#[0-9a-f]{3,8}$/i.test(c)?c:'#e8e8e8';
+    };
+    const poly=(list,closed,c)=>'<polyline points="'+list.map(q=>X(q[0])+','+Y(q[1])).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="1.6"'+(closed?'':'')+'/>' ;
+    ents.slice(0,400).forEach(e=>{
+      const c=col(e);
+      try{
+        if(e.type==='line'||e.type==='dim')inner+='<line x1="'+X(e.x1)+'" y1="'+Y(e.y1)+'" x2="'+X(e.x2)+'" y2="'+Y(e.y2)+'" stroke="'+c+'" stroke-width="1.6"/>';
+        else if(e.type==='rect')inner+='<rect x="'+X(Math.min(e.x,e.x+e.w))+'" y="'+Y(Math.max(e.y,e.y+e.h))+'" width="'+Math.abs(e.w*sc).toFixed(1)+'" height="'+Math.abs(e.h*sc).toFixed(1)+'" fill="none" stroke="'+c+'" stroke-width="1.6"/>';
+        else if(e.type==='circle'||e.type==='polygon')inner+='<circle cx="'+X(e.cx)+'" cy="'+Y(e.cy)+'" r="'+Math.max(1,e.r*sc).toFixed(1)+'" fill="none" stroke="'+c+'" stroke-width="1.6"/>';
+        else if(e.type==='ellipse')inner+='<ellipse cx="'+X(e.cx)+'" cy="'+Y(e.cy)+'" rx="'+Math.max(1,e.rx*sc).toFixed(1)+'" ry="'+Math.max(1,e.ry*sc).toFixed(1)+'" fill="none" stroke="'+c+'" stroke-width="1.6"/>';
+        else if(e.type==='arc'){
+          const list=[];let a1=e.a1,a2=e.a2;if(a2<a1)a2+=Math.PI*2;
+          for(let i=0;i<=20;i++){const a=a1+(a2-a1)*i/20;list.push([e.cx+e.r*Math.cos(a),e.cy+e.r*Math.sin(a)]);}
+          inner+=poly(list,false,c);
+        }
+        else if((e.type==='polyline'||e.type==='spline')&&e.pts&&e.pts.length){
+          let list=e.pts.map(q=>[q.x,q.y]);
+          if(e.closed&&list.length>2)list=list.concat([list[0]]);
+          inner+=poly(list,e.closed,c);
+        }
+        else if(e.type==='point'||e.type==='text')inner+='<circle cx="'+X(e.x)+'" cy="'+Y(e.y)+'" r="2.2" fill="'+c+'"/>';
+        else if(e.cx!==undefined&&e.r!==undefined)inner+='<circle cx="'+X(e.cx)+'" cy="'+Y(e.cy)+'" r="'+Math.max(1,e.r*sc).toFixed(1)+'" fill="none" stroke="'+c+'" stroke-width="1.4"/>';
+      }catch(err){}
+    });
+    if((rec.objects||[]).length)inner+='<text x="80" y="94" fill="#8fd0f2" font-size="9" text-anchor="middle">3D · '+rec.objects.length+'</text>';
+  }
+  return '<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#16191d"/>'+inner+'</svg>';
+}
+function fmtSavedDate(ts){
+  try{return new Date(ts).toLocaleString('ar-EG-u-nu-latn',{day:'numeric',month:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});}
+  catch(e){return new Date(ts).toLocaleString();}
+}
 function renderRecent(){
-  const grid=$('#recentGrid');grid.innerHTML='';
-  grid.classList.toggle('list',state.recentView==='list');
+  const grid=$('#recentGrid'),own=$('#ownGrid');
   const q=($('#recentSearch').value||'').trim().toLowerCase();
+  const listMode=state.recentView==='list';
+  /* --- student's own saved drawings --- */
+  if(own){
+    own.innerHTML='';own.classList.toggle('list',listMode);
+    let mine=(typeof savedDrawingsList==='function'?savedDrawingsList():[])
+      .filter(r=>!q||r.name.toLowerCase().includes(q));
+    mine.sort((a,b)=>state.recentSort==='name'?a.name.localeCompare(b.name)*state.recentDir:(b.updatedAt-a.updatedAt)*state.recentDir);
+    if(!mine.length){
+      own.innerHTML='<p class="own-empty">'+(q?'لا توجد رسومات محفوظة مطابقة لبحثك.':'بعد ما عندك رسومات محفوظة. اضغط + أو Open files وابدأ الرسم، ورسمك ينحفظ تلقائيًا هنا حتى لو سكرت الصفحة أو انقطع الإنترنت.')+'</p>';
+    }
+    mine.forEach(rec=>{
+      const card=document.createElement('div');card.className='recent-card own-card';
+      const count=(rec.entities||[]).length+(rec.objects||[]).length;
+      const isOpen=state.drawings.some(d=>d.id===rec.id);
+      const open=document.createElement('button');open.className='recent-open';
+      open.dataset.tip=rec.name;
+      open.dataset.ar='رسمك المحفوظ على هذا الجهاز: اضغط لفتحه والمتابعة من حيث توقفت، حتى بدون إنترنت.';
+      open.dataset.steps='اضغط البطاقة لفتح الرسم.';
+      open.innerHTML='<span class="recent-thumb">'+ownThumbSVG(rec)+'<span class="dwg-badge">A</span></span>'
+        +'<span class="recent-meta"><span class="recent-name">'+esc(rec.name)+(isOpen?' <span class="recent-count">· مفتوح</span>':'')+'</span>'
+        +'<span class="recent-count">'+count+' عنصر · محفوظ تلقائيًا</span>'
+        +'<span class="recent-date">'+fmtSavedDate(rec.updatedAt)+'</span></span>';
+      open.addEventListener('click',()=>openSavedDrawing(rec.id));
+      card.appendChild(open);
+      const actions=document.createElement('div');actions.className='own-actions';
+      const ren=document.createElement('button');ren.textContent='✎ إعادة تسمية';
+      ren.setAttribute('aria-label','إعادة تسمية '+rec.name);
+      ren.addEventListener('click',ev=>{ev.stopPropagation();startRename(card,rec);});
+      const del=document.createElement('button');del.textContent='🗑 حذف';
+      del.setAttribute('aria-label','حذف '+rec.name);
+      let armed=false,armTimer=null;
+      del.addEventListener('click',ev=>{
+        ev.stopPropagation();
+        if(!armed){armed=true;del.textContent='متأكد؟ اضغط للحذف';del.classList.add('armed');
+          armTimer=setTimeout(()=>{armed=false;del.textContent='🗑 حذف';del.classList.remove('armed');},3500);return;}
+        clearTimeout(armTimer);deleteSavedDrawing(rec.id);
+      });
+      actions.appendChild(ren);actions.appendChild(del);card.appendChild(actions);
+      own.appendChild(card);
+    });
+  }
+  /* --- sample drawings --- */
+  grid.innerHTML='';
+  grid.classList.toggle('list',listMode);
   let items=RECENT.filter(r=>!q||r.name.toLowerCase().includes(q));
   items.sort((a,b)=>state.recentSort==='name'?a.name.localeCompare(b.name)*state.recentDir:(b.ts-a.ts)*state.recentDir);
   if(!items.length){
@@ -6038,6 +6215,34 @@ function renderRecent(){
     b.addEventListener('click',()=>openSample(r));
     grid.appendChild(b);
   });
+}
+function startRename(card,rec){
+  const nameEl=card.querySelector('.recent-name');if(!nameEl)return;
+  const input=document.createElement('input');
+  input.className='rename-input';input.value=rec.name;input.maxLength=60;
+  input.setAttribute('aria-label','اسم الرسم الجديد');
+  nameEl.replaceWith(input);input.focus();input.select();
+  let done=false;
+  const commit=()=>{
+    if(done)return;done=true;
+    const name=input.value.trim();
+    if(name&&name!==rec.name){
+      rec.name=name;rec.updatedAt=Date.now();
+      const openTab=state.drawings.find(d=>d.id===rec.id);
+      if(openTab)openTab.name=name;
+      if(typeof flushAutosave==='function')flushAutosave(true);
+      buildDrawingTabs();
+      toast('تمت إعادة تسمية الرسم إلى «'+name+'» ✅');
+    }
+    renderRecent();
+  };
+  input.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){e.preventDefault();commit();}
+    if(e.key==='Escape'){done=true;renderRecent();}
+    e.stopPropagation();
+  });
+  input.addEventListener('click',e=>e.stopPropagation());
+  input.addEventListener('blur',commit);
 }
 function openSample(r){
   enterWorkspace();
@@ -6138,6 +6343,332 @@ function buildStart(){
     .forEach(v=>{const o=document.createElement('option');o.value=v;dl.appendChild(o);});
 })();
 
+/* ================= offline PWA + autosave =================
+   Drawings autosave to this device (localStorage) so work survives
+   closing the page and works with no internet after the first visit.
+   Schema is versioned; corrupt/foreign data is ignored safely. */
+const STORAGE_KEY='autolove.drawings.v1';
+const INSTALL_HINT_KEY='autolove.installHintDismissed.v1';
+let savedLibrary={};            /* id -> saved drawing record (Recent) */
+let saveTimer=null,firstDirtyAt=0,lastPayloadHash='',lastSavedAt=0,saveWarned=false,saveFailed=false;
+let deferredInstallPrompt=null,waitingWorker=null,updateReloading=false;
+
+function newDrawingId(){return 'd'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function ensureDrawingMeta(d){
+  if(!d.id)d.id=newDrawingId();
+  if(!Array.isArray(d.entities))d.entities=[];
+  if(!Array.isArray(d.objects))d.objects=[];
+  if(!Array.isArray(d.script))d.script=[];
+  return d;
+}
+function drawingContentJSON(d){
+  return JSON.stringify({name:d.name,entities:d.entities,objects:d.objects,script:d.script});
+}
+function syncLibraryFromTabs(){
+  state.drawings.forEach(d=>{
+    ensureDrawingMeta(d);
+    /* every open tab is persisted for session restore; pristine empty
+       drawings are filtered out of the Recent list instead */
+    const now=Date.now();
+    let rec=savedLibrary[d.id];
+    if(!rec){
+      rec={id:d.id,name:d.name,entities:[],objects:[],script:[],createdAt:now,updatedAt:now};
+      savedLibrary[d.id]=rec;
+    }
+    if(drawingContentJSON(rec)!==drawingContentJSON(d)){
+      rec.name=d.name;
+      rec.entities=clone(d.entities);rec.objects=clone(d.objects);rec.script=clone(d.script);
+      rec.updatedAt=now;
+    }
+    rec.explicit=!!d.explicit;
+    rec.layers=clone(state.layers);
+    rec.view=clone(state.view);
+  });
+  /* cap the library so storage stays healthy; never drop an open drawing */
+  const recs=Object.values(savedLibrary);
+  if(recs.length>60){
+    const openIds=new Set(state.drawings.map(d=>d.id));
+    recs.filter(r=>!openIds.has(r.id)).sort((a,b)=>a.updatedAt-b.updatedAt)
+      .slice(0,recs.length-60).forEach(r=>{delete savedLibrary[r.id];});
+  }
+}
+function collectSettings(){
+  return {
+    layers:clone(state.layers),currentLayer:state.currentLayer,curColor:state.curColor,
+    curLinetype:state.curLinetype,curLineweight:state.curLineweight,toggles:clone(state.toggles),
+    dynMode:state.dynMode,dynFormat:state.dynFormat,dynSubsequent:state.dynSubsequent,
+    polarIncrement:state.polarIncrement,unitPrecision:state.unitPrecision,coordMode:state.coordMode,
+    view:clone(state.view),cam:clone(state.cam),visual:state.visual,grid3:state.grid3,
+    hatchPattern:state.hatchPattern,hatchAngle:state.hatchAngle,hatchScale:state.hatchScale,
+    textSize:state.textSize,filletRadius:state.filletRadius,chamferDist:state.chamferDist,
+    polygonSides:state.polygonSides,blocks:clone(state.blocks||[])
+  };
+}
+function flushAutosave(force){
+  if(!window.__alOfflineReady)return false;
+  clearTimeout(saveTimer);saveTimer=null;firstDirtyAt=0;
+  try{
+    syncLibraryFromTabs();
+    const payload={
+      v:1,savedAt:Date.now(),
+      session:{openIds:state.drawings.map(d=>d.id),curId:drawing()?drawing().id:null,mode:state.mode},
+      settings:collectSettings(),
+      drawings:Object.values(savedLibrary)
+    };
+    const hash=JSON.stringify({s:payload.session,st:payload.settings,d:payload.drawings});
+    if(!force&&hash===lastPayloadHash)return true;
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(payload));
+    lastPayloadHash=hash;lastSavedAt=payload.savedAt;saveFailed=false;
+    updateSavedIndicator();
+    return true;
+  }catch(err){
+    saveFailed=true;updateSavedIndicator();
+    if(!saveWarned){
+      saveWarned=true;
+      toast('تعذّر الحفظ التلقائي — مساحة تخزين المتصفح ممتلئة أو محظورة. احذف رسومات قديمة من Recent أو انسخ كود رسمك بزر Copy حتى لا يضيع شغلك.');
+    }
+    return false;
+  }
+}
+function scheduleAutosave(immediate){
+  if(!window.__alOfflineReady)return;
+  const now=Date.now();
+  if(!firstDirtyAt)firstDirtyAt=now;
+  if(immediate||now-firstDirtyAt>4000){flushAutosave();return;}
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>flushAutosave(),700);
+}
+function savedDrawingsList(){
+  return Object.values(savedLibrary).filter(r=>r.explicit||(r.entities||[]).length||(r.objects||[]).length||(r.script||[]).length);
+}
+function openSavedDrawing(id){
+  const rec=savedLibrary[id];if(!rec)return;
+  enterWorkspace();
+  const openIdx=state.drawings.findIndex(d=>d.id===id);
+  if(openIdx>=0){switchDrawing(openIdx);}
+  else{
+    const d=ensureDrawingMeta(clone({
+      id:rec.id,name:rec.name,entities:rec.entities||[],objects:rec.objects||[],
+      script:rec.script||[],explicit:true
+    }));
+    state.drawings.push(d);
+    if(Array.isArray(rec.layers)&&rec.layers.length){state.layers=clone(rec.layers);}
+    if(rec.view&&isFinite(rec.view.scale)){state.view=clone(rec.view);}
+    switchDrawing(state.drawings.length-1);
+    if(typeof refreshSide==='function')refreshSide();
+  }
+  if((rec.objects||[]).length&&!(rec.entities||[]).length&&state.mode!=='3d'&&typeof setWorkspace==='function')setWorkspace('3d');
+  else if((rec.entities||[]).length&&state.mode!=='2d'&&typeof setWorkspace==='function')setWorkspace('2d');
+  draw();promptForTool();
+  log('Opened "'+rec.name+'" from saved drawings.','فُتح رسمك المحفوظ — كمّل من حيث توقفت');
+  scheduleAutosave();
+}
+function deleteSavedDrawing(id){
+  const rec=savedLibrary[id];if(!rec)return;
+  const name=rec.name;
+  delete savedLibrary[id];
+  const wasOpen=state.drawings.some(d=>d.id===id);
+  if(wasOpen){
+    state.drawings=state.drawings.filter(d=>d.id!==id);
+    if(!state.drawings.length)state.drawings.push({name:'Drawing1',entities:[],objects:[],script:[]});
+    if(state.cur>=state.drawings.length)state.cur=state.drawings.length-1;
+    switchDrawing(state.cur);
+  }
+  flushAutosave(true);
+  buildDrawingTabs();renderRecent();draw();
+  toast('تم حذف «'+name+'» من الرسومات المحفوظة.');
+}
+function applySettings(st){
+  if(!st||typeof st!=='object')return;
+  if(Array.isArray(st.layers)&&st.layers.length&&st.layers.every(l=>l&&l.name))state.layers=clone(st.layers);
+  ['currentLayer','curColor','curLinetype','curLineweight','dynMode','dynFormat','dynSubsequent',
+   'polarIncrement','unitPrecision','coordMode','visual','grid3','hatchPattern','hatchAngle',
+   'hatchScale','textSize','filletRadius','chamferDist','polygonSides'].forEach(k=>{
+    if(st[k]!==undefined)state[k]=st[k];
+  });
+  if(st.toggles&&typeof st.toggles==='object')Object.assign(state.toggles,st.toggles);
+  if(st.view&&isFinite(st.view.scale)){state.view=clone(st.view);window.__alRestoredView=true;}
+  if(st.cam&&typeof st.cam==='object')state.cam=Object.assign(state.cam,clone(st.cam));
+  if(Array.isArray(st.blocks))state.blocks=clone(st.blocks);
+  if(!state.layers.some(l=>l.name===state.currentLayer))state.currentLayer=state.layers[0].name;
+}
+function restoreSession(){
+  let raw=null;
+  try{raw=localStorage.getItem(STORAGE_KEY);}catch(e){return;}
+  if(!raw)return;
+  let data=null;
+  try{data=JSON.parse(raw);}catch(e){return;}       /* corrupt data: ignore, start clean */
+  if(!data||data.v!==1||!Array.isArray(data.drawings))return;
+  savedLibrary={};
+  data.drawings.forEach(rec=>{
+    if(rec&&rec.id&&typeof rec.name==='string'){
+      rec.entities=Array.isArray(rec.entities)?rec.entities:[];
+      rec.objects=Array.isArray(rec.objects)?rec.objects:[];
+      rec.script=Array.isArray(rec.script)?rec.script:[];
+      rec.createdAt=rec.createdAt||Date.now();
+      rec.updatedAt=rec.updatedAt||rec.createdAt;
+      savedLibrary[rec.id]=rec;
+    }
+  });
+  applySettings(data.settings);
+  lastSavedAt=data.savedAt||0;
+  const openIds=(data.session&&Array.isArray(data.session.openIds))?data.session.openIds:[];
+  const tabs=openIds.map(id=>savedLibrary[id]).filter(Boolean).map(rec=>ensureDrawingMeta(clone({
+    id:rec.id,name:rec.name,entities:rec.entities,objects:rec.objects,script:rec.script,explicit:true
+  })));
+  if(tabs.length){
+    state.drawings=tabs;
+    const curIdx=tabs.findIndex(d=>d.id===(data.session&&data.session.curId));
+    state.cur=curIdx>=0?curIdx:0;
+  }
+  /* keep entity ids unique after restore */
+  let maxId=0;
+  Object.values(savedLibrary).concat(state.drawings).forEach(d=>{
+    (d.entities||[]).concat(d.objects||[]).forEach(e=>{if(e&&isFinite(e.id)&&e.id>maxId)maxId=e.id;});
+  });
+  if(maxId>=uid)uid=maxId+1;
+  lastPayloadHash=JSON.stringify({s:data.session,st:data.settings,d:data.drawings});
+}
+/* ---- connection + saved indicators ---- */
+function updateNetBadge(){
+  const online=navigator.onLine!==false;
+  document.querySelectorAll('.net-badge').forEach(b=>{
+    b.classList.toggle('off',!online);
+    const t=b.querySelector('.net-text');
+    if(t)t.textContent=online?'متصل':'أوفلاين – شغلك محفوظ';
+  });
+}
+function updateSavedIndicator(){
+  let text='';
+  if(saveFailed)text='⚠ تعذّر الحفظ التلقائي';
+  else if(lastSavedAt){
+    let time='';
+    try{time=new Date(lastSavedAt).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit'});}
+    catch(e){time=new Date(lastSavedAt).toLocaleTimeString();}
+    text='✓ تم الحفظ تلقائياً '+time;
+  }else text='الحفظ التلقائي مفعّل';
+  document.querySelectorAll('.saved-ind').forEach(el=>{
+    el.textContent=text;el.classList.toggle('warn',saveFailed);
+    el.title='رسوماتك تنحفظ تلقائيًا على هذا الجهاز وتشتغل بدون إنترنت';
+  });
+}
+/* ---- install flow: Android/desktop button + iOS hint ---- */
+function isStandalone(){
+  return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+}
+function refreshInstallUI(){
+  const box=$('#installBox'),btn=$('#installBtn'),hint=$('#iosHint');
+  if(!box)return;
+  if(isStandalone()){box.classList.remove('show');return;}
+  const showBtn=!!deferredInstallPrompt;
+  if(btn)btn.classList.toggle('show',showBtn);
+  const showHint=hint&&hint.classList.contains('show');
+  box.classList.toggle('show',showBtn||!!showHint);
+}
+function initInstallUI(){
+  const btn=$('#installBtn'),hint=$('#iosHint');
+  window.addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault();
+    deferredInstallPrompt=e;
+    refreshInstallUI();
+  });
+  window.addEventListener('appinstalled',()=>{
+    deferredInstallPrompt=null;
+    refreshInstallUI();
+    toast('تم تثبيت Auto Love ✅ هسه يشتغل من شاشتك الرئيسية وحتى بدون إنترنت.');
+  });
+  if(btn)btn.addEventListener('click',async()=>{
+    if(!deferredInstallPrompt)return;
+    const promptEvent=deferredInstallPrompt;
+    deferredInstallPrompt=null;
+    refreshInstallUI();
+    try{
+      promptEvent['prompt'](); /* PWA install prompt API, not a page dialog */
+      const choice=await promptEvent.userChoice;
+      if(choice&&choice.outcome==='accepted')toast('جاري تثبيت Auto Love… ✅');
+    }catch(e){}
+  });
+  const ua=navigator.userAgent||'';
+  const isIOS=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+  const isSafari=/safari/i.test(ua)&&!/crios|fxios|edgios/i.test(ua);
+  let dismissed=false;
+  try{dismissed=localStorage.getItem(INSTALL_HINT_KEY)==='1';}catch(e){}
+  if(hint&&isIOS&&isSafari&&!isStandalone()&&!dismissed)hint.classList.add('show');
+  const dismissBtn=$('#iosHintDismiss');
+  if(dismissBtn)dismissBtn.addEventListener('click',()=>{
+    if(hint)hint.classList.remove('show');
+    try{localStorage.setItem(INSTALL_HINT_KEY,'1');}catch(e){}
+    refreshInstallUI();
+  });
+  refreshInstallUI();
+}
+/* ---- service worker: offline shell + update prompt ---- */
+function showUpdateToast(worker){
+  waitingWorker=worker||waitingWorker;
+  const t=$('#updateToast');
+  if(t)t.classList.add('show');
+}
+function initServiceWorker(){
+  const later=$('#updateLaterBtn'),nowBtn=$('#updateNowBtn');
+  if(later)later.addEventListener('click',()=>{const t=$('#updateToast');if(t)t.classList.remove('show');});
+  if(nowBtn)nowBtn.addEventListener('click',()=>{
+    flushAutosave(true); /* protect the drawing before reloading */
+    if(waitingWorker)waitingWorker.postMessage({type:'SKIP_WAITING'});
+    else location.reload();
+  });
+  if(!('serviceWorker' in navigator))return;
+  const host=location.hostname;
+  const secure=location.protocol==='https:'||host==='localhost'||host==='127.0.0.1';
+  if(!secure)return; /* file:// and Space preview: fail silently */
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(updateReloading)return;
+    updateReloading=true;
+    location.reload();
+  });
+  const register=()=>{
+    navigator.serviceWorker.register('sw.js').then(reg=>{
+      if(reg.waiting&&navigator.serviceWorker.controller)showUpdateToast(reg.waiting);
+      reg.addEventListener('updatefound',()=>{
+        const worker=reg.installing;
+        if(!worker)return;
+        worker.addEventListener('statechange',()=>{
+          if(worker.state==='installed'&&navigator.serviceWorker.controller){
+            showUpdateToast(reg.waiting||worker);
+          }
+        });
+      });
+      document.addEventListener('visibilitychange',()=>{
+        if(document.visibilityState==='visible')reg.update().catch(()=>{});
+      });
+    }).catch(()=>{ /* no sw.js here (preview): offline shell just stays off */ });
+  };
+  if(document.readyState==='complete')register();
+  else window.addEventListener('load',register);
+}
+/* ---- wire everything up ---- */
+restoreSession();
+window.__alOfflineReady=true;
+updateNetBadge();updateSavedIndicator();
+initInstallUI();initServiceWorker();
+window.addEventListener('online',()=>{updateNetBadge();toast('رجع الاتصال ✅');});
+window.addEventListener('offline',()=>{updateNetBadge();toast('انقطع الإنترنت — عادي، كمّل رسمك: المنصة تشتغل أوفلاين وشغلك محفوظ.');});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushAutosave();});
+window.addEventListener('pagehide',()=>flushAutosave());
+window.addEventListener('beforeunload',()=>flushAutosave());
+window.addEventListener('storage',e=>{
+  if(e.key!==STORAGE_KEY||!e.newValue)return;
+  try{
+    const data=JSON.parse(e.newValue);
+    if(!data||data.v!==1||!Array.isArray(data.drawings))return;
+    const openIds=new Set(state.drawings.map(d=>d.id));
+    data.drawings.forEach(rec=>{
+      if(rec&&rec.id&&!openIds.has(rec.id))savedLibrary[rec.id]=rec;
+    });
+    if(state.startOn)renderRecent();
+  }catch(err){}
+});
+
+
 /* ================= init ================= */
 buildChrome();
 buildRibbon();
@@ -6150,7 +6681,7 @@ log('Welcome to Auto Love — AutoCAD training workspace.','مرحبًا بك ف
 log('Try: press C, click a center, type 40, Enter.','جرّب: اضغط C ثم مركز الدائرة واكتب 40 ثم Enter');
 promptForTool();
 /* small handle for automated checks of the drawing engine */
-window.AutoLove={state,runCommand,runScriptText,copyScript,activateTool,scriptLines};
+window.AutoLove={state,runCommand,runScriptText,copyScript,activateTool,scriptLines,flushAutosave,savedDrawingsList,openSavedDrawing,deleteSavedDrawing,STORAGE_KEY};
 </script>
 </body>
 </html>
