@@ -610,6 +610,111 @@ body.ribbon-collapsed #ribbon{display:none}
 @media (max-width:1100px){.recent-grid{grid-template-columns:repeat(4,minmax(124px,1fr))}}
 @media (max-width:760px){.recent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#statusbar .saved-ind{display:none}#statusbar .net-badge{font-size:10.5px;padding:2px 6px}}
 @media (max-height:540px) and (max-width:1100px){.recent-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+
+/* ===== interactive tutorials ===== */
+#tutorialsBtn{height:24px;min-height:24px;padding:0 11px;border:1px solid #b98a2f;border-radius:12px;background:#4a3a14;color:#ffd98a;font-size:11.5px;font-weight:700;font-family:Tahoma,"Noto Sans Arabic",sans-serif;white-space:nowrap;flex:none}
+#tutorialsBtn:hover{background:#5d4818;color:#ffe9b0}
+.tutorials-head{margin:4px 0 6px}
+.tutorials-head h2{font-size:15px;font-weight:700;color:#fff;margin:0 0 4px;font-family:Tahoma,"Noto Sans Arabic",sans-serif}
+.tutorials-head p{direction:rtl;text-align:right;font-family:Tahoma,"Noto Sans Arabic",sans-serif;font-size:12.5px;line-height:1.8;color:#c9d2da;margin:0}
+#tutorialGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,340px));gap:14px;margin:12px 0 26px}
+.lesson-card{background:#3d4854;border:1px solid #59636d;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.lesson-card:hover{border-color:#e8b64c}
+.lesson-thumb{background:#16191d;aspect-ratio:1.9;display:block}
+.lesson-thumb svg{width:100%;height:100%;display:block}
+.lesson-meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.lesson-title{direction:rtl;text-align:right;font-family:Tahoma,"Noto Sans Arabic",sans-serif;font-size:14.5px;font-weight:700;color:#fff;line-height:1.7;margin:0}
+.lesson-desc{direction:rtl;text-align:right;font-family:Tahoma,"Noto Sans Arabic",sans-serif;font-size:12.5px;line-height:1.8;color:#c9d2da;margin:0}
+.lesson-tags{display:flex;flex-wrap:wrap;gap:6px;direction:rtl}
+.lesson-tags span{font-family:Tahoma,"Noto Sans Arabic",sans-serif;font-size:11px;color:#cfe8f5;background:#2b343d;border:1px solid #4c5a66;border-radius:10px;padding:2px 9px}
+.lesson-tags span b{color:#ffd98a;font-family:Consolas,monospace}
+.lesson-start{margin-top:auto;min-height:42px;border-radius:5px;background:#0a9bd8;color:#fff;font-weight:700;font-size:14px;font-family:Tahoma,"Noto Sans Arabic",sans-serif}
+.lesson-start:hover{background:#35b6ec}
+.lesson-done{color:#9fd8b4!important;border-color:#2f6b45!important}
+#tutorialPanel{width:334px;flex:none;background:#2e343b;border-left:1px solid #1e2125;display:flex;flex-direction:column;min-height:0;z-index:30}
+#tutorialPanel[hidden]{display:none}
+.tut-head{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#333a42;border-bottom:1px solid #22262b;flex:none}
+.tut-head .tut-kicker{font-family:Tahoma,"Noto Sans Arabic",sans-serif;font-size:11px;color:#ffd98a;font-weight:700;white-space:nowrap}
+.tut-head .tut-lesson-name{flex:1;min-width:0;direction:rtl;text-align:right;font-family:Tahoma,"Noto Sans Arabic",sans-serif;font-size:12.5px;color:#e6e9ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tut-collapse{width:34px;height:34px;min-height:34px;border:1px solid #59636d;border-radius:5px;background:#2b3138;color:#e6e9ec;font-size:15px;flex:none}
+.tut-scroll{overflow-y:auto;padding:13px 15px 16px;flex:1;min-height:0;direction:rtl;text-align:right;font-family:Tahoma,"Noto Sans Arabic",sans-serif}
+#tutorialPanel.collapsed .tut-scroll{display:none}
+.tut-progress-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:#c9d2da;margin-bottom:7px}
+.tut-progress-row b{color:#fff}
+.tut-bar{height:8px;border-radius:4px;background:#22262b;overflow:hidden;margin-bottom:14px}
+.tut-bar i{display:block;height:100%;background:linear-gradient(90deg,#57c785,#35b6ec);border-radius:4px;transition:width .35s}
+.tut-step-title{font-size:16.5px;font-weight:700;color:#fff;line-height:1.65;margin:0 0 8px}
+.tut-body{font-size:13.5px;line-height:1.95;color:#d7dee5;margin:0 0 12px}
+.tut-body b{color:#ffd98a}
+.tut-tool{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:11px;font-size:12.5px;color:#c9d2da}
+.tut-tool .tool-chip{direction:ltr;background:#155a7d;border:1px solid #35b6ec;color:#fff;border-radius:5px;padding:4px 11px;font-family:"Segoe UI",sans-serif;font-size:13px;font-weight:700}
+.tut-do{font-size:13px;color:#c9d2da;margin:0 0 7px}
+.tut-code{display:block;direction:ltr;text-align:center;background:#16191d;border:1.5px solid #e8b64c;border-radius:7px;color:#ffd98a;font-family:Consolas,"Courier New",monospace;font-size:21px;font-weight:700;letter-spacing:.02em;padding:11px 8px;margin:0 0 6px;word-break:break-all}
+.tut-code-sub{text-align:center;font-size:12px;color:#9fb3c4;margin:0 0 13px}
+.tut-feedback{border-radius:7px;padding:10px 12px;font-size:13px;line-height:1.85;margin:0 0 12px;display:none}
+.tut-feedback.show{display:block}
+.tut-feedback.ok{background:#17301f;border:1px solid #2f6b45;color:#b9ecc9}
+.tut-feedback.bad{background:#3a2418;border:1px solid #8a5a2f;color:#ffd9a8}
+.tut-feedback.info{background:#1d2f3d;border:1px solid #2e5f7d;color:#cfe8f5}
+.tut-feedback code{direction:ltr;unicode-bidi:isolate;font-family:Consolas,monospace;color:#ffd98a;font-weight:700}
+.tut-hint{background:#262c33;border:1px dashed #59636d;border-radius:7px;padding:10px 12px;font-size:13px;line-height:1.9;color:#d7dee5;margin:0 0 12px;display:none}
+.tut-hint.show{display:block}
+.tut-hint b{color:#8fd0f2}
+.tut-actions{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+.tut-actions button{flex:1 1 auto;min-height:42px;padding:7px 10px;border:1px solid #59636d;border-radius:6px;background:#2b3138;color:#e6e9ec;font-family:Tahoma,"Noto Sans Arabic",sans-serif;font-size:13px;font-weight:700}
+.tut-actions button:hover{background:#3a434d}
+.tut-actions button[aria-pressed="true"]{background:#4a3a14;border-color:#e8b64c;color:#ffd98a}
+.tut-actions .tut-primary{background:#0a9bd8;border-color:#0a9bd8;color:#fff}
+.tut-actions .tut-primary:hover{background:#35b6ec}
+.tut-actions .tut-undo-btn{background:#5d4818;border-color:#e8b64c;color:#ffe9b0}
+.tut-minor{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tut-minor button{min-height:34px;padding:4px 8px;color:#9fb3c4;font-family:Tahoma,"Noto Sans Arabic",sans-serif;font-size:12px;text-decoration:underline}
+.tut-minor button:hover{color:#fff}
+.tut-ghost-toggle{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#c9d2da;cursor:pointer;min-height:34px}
+.tut-ghost-toggle input{width:19px;height:19px;accent-color:#0a9bd8}
+.tut-tick{width:64px;height:64px;margin:8px auto 12px;border-radius:50%;background:#17301f;border:2px solid #57c785;display:grid;place-items:center;font-size:32px;color:#57c785;animation:tut-pop .45s ease}
+@keyframes tut-pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.tut-learned{margin:0 0 14px;padding:0;list-style:none}
+.tut-learned li{font-size:13.5px;line-height:1.9;color:#d7dee5;padding-right:24px;position:relative;margin-bottom:5px}
+.tut-learned li::before{content:'✓';position:absolute;right:0;color:#57c785;font-weight:700}
+.tut-learned code{direction:ltr;unicode-bidi:isolate;font-family:Consolas,monospace;color:#ffd98a;font-weight:700}
+.tool-btn.tut-pulse{animation:tut-pulse 1.1s ease-in-out infinite;box-shadow:inset 0 0 0 2px #e8b64c;background:#4a3a14;color:#fff}
+@keyframes tut-pulse{0%,100%{box-shadow:inset 0 0 0 2px #e8b64c,0 0 0 0 rgba(232,182,76,.55)}50%{box-shadow:inset 0 0 0 2px #ffd98a,0 0 0 7px rgba(232,182,76,0)}}
+@media (prefers-reduced-motion:reduce){.tool-btn.tut-pulse,.tut-tick{animation:none}.tut-bar i{transition:none}}
+@media (max-width:760px){
+  #tutorialsBtn{height:32px;min-height:32px;padding:0 10px;font-size:12px}
+  body.tut-on #main{flex-direction:column}
+  body.tut-on #canvasWrap{flex:1 1 0;min-height:140px}
+  #tutorialPanel{width:auto;flex:0 0 auto;height:min(52%,380px);border-left:0;border-top:2px solid #b98a2f;box-shadow:0 -10px 26px rgba(0,0,0,.45)}
+  #tutorialPanel.collapsed{height:auto}
+  .tut-head{padding:6px 10px}
+  .tut-scroll{padding:8px 12px 12px}
+  .tut-progress-row{margin-bottom:4px;font-size:12px}
+  .tut-step-title{font-size:15.5px;margin-bottom:5px}
+  .tut-tool{margin-bottom:6px}
+  .tut-do{margin-bottom:4px}
+  .tut-body{font-size:13px;line-height:1.8;margin-bottom:9px}
+  .tut-code{font-size:20px;padding:8px 6px;margin-bottom:8px}
+  .tut-code-sub{display:none}
+  .tut-bar{height:6px;margin-bottom:8px}
+  body.tut-on #dynInput{right:6px}
+  body.tut-on .dyn-field input{width:44px}
+  body.tut-on #dynOptions{display:none}
+  #tutorialGrid{grid-template-columns:1fr}
+}
+@media (max-width:760px) and (orientation:portrait){
+  #tutorialsBtn{order:2}
+  #ribbonToggleBtn{order:3}
+  #panelJump{order:4}
+  #workspaceSel{order:5}
+  #allToolsBtn{order:6}
+  #explainBtn{order:7}
+}
+@media (max-height:540px) and (max-width:1100px){
+  #tutorialPanel{width:300px}
+  .tut-scroll{padding:10px 12px 12px}
+  .tut-body{line-height:1.75}
+}
 </style>
 </head>
 <body>
@@ -636,6 +741,7 @@ body.ribbon-collapsed #ribbon{display:none}
     <button id="hamburger" data-tip="Start Menu" data-ar="قائمة البدء: العودة إلى شاشة Start لفتح رسم جديد أو مثال تدريبي." data-steps="اضغط للعودة إلى شاشة البدء." aria-label="Start menu">☰</button>
     <div id="drawingTabs"></div>
     <div class="spacer"></div>
+    <button id="tutorialsBtn" data-tip="Tutorials — الدروس التفاعلية" data-ar="دروس تفاعلية خطوة بخطوة: تختار رسمًا، والمنصة تمشي معك خطوة خطوة — تقول لك أي أداة تستخدم وشلون ترسم كل قطعة، وأنت ترسم بيدك والمنصة تتحقق من كل خطوة." data-steps="اضغط لفتح قائمة الدروس، ثم اضغط «ابدأ الدرس»." aria-label="الدروس التفاعلية Tutorials">🎓 الدروس · Tutorials</button>
     <button id="ribbonToggleBtn" data-tip="Collapse Ribbon — طي الشريط" data-ar="طي شريط الأدوات Ribbon لإخفائه وتكبير ساحة الرسم على الهاتف. اضغطه مرة أخرى لإظهار الشريط، أو اضغط أي تبويب في الأعلى." data-steps="اضغط «طي الشريط» لتكبير ساحة الرسم، و«إظهار الشريط» لعودة الأدوات." aria-label="طي شريط الأدوات" aria-expanded="true"><span class="rib-toggle-label">طي الشريط</span><span aria-hidden="true">▴</span></button>
     <select id="panelJump" aria-label="Jump to panel"></select>
     <select id="workspaceSel" data-tip="Workspace Switching" data-ar="تبديل مساحة العمل: Drafting &amp; Annotation للرسم ثنائي الأبعاد 2D، و3D Modeling للنمذجة ثلاثية الأبعاد. التبديل يغيّر الأدوات ولا يمسح رسمك." data-steps="اختر مساحة العمل من القائمة." aria-label="Workspace">
@@ -698,6 +804,11 @@ body.ribbon-collapsed #ribbon{display:none}
         </div>
         <button id="startGear" data-tip="Start Settings" data-ar="إعدادات شاشة البدء في النسخة الأصلية، مثل عدد الرسومات الأخيرة المعروضة." data-steps="للمعرفة أثناء التدريب." aria-label="Settings"></button>
       </div>
+      <div class="tutorials-head" id="tutorialsSection">
+        <h2>🎓 الدروس التفاعلية · Tutorials</h2>
+        <p>تعلّم الرسم خطوة بخطوة: اختر درسًا، والمنصة تمشي معك — تقول لك أي أداة تستخدم وشلون ترسم كل قطعة من أبعاد المخطط، وأنت تنفّذ بيدك والمنصة تتحقق من كل خطوة قبل الانتقال للتالية.</p>
+      </div>
+      <div id="tutorialGrid"></div>
       <h2 class="recent-head" id="ownHead">رسوماتك المحفوظة · Your drawings</h2>
       <div id="ownGrid" class="recent-grid"></div>
       <h2 class="recent-head">نماذج تدريبية · Sample drawings</h2>
@@ -760,6 +871,8 @@ body.ribbon-collapsed #ribbon{display:none}
       </div>
       <div class="side-body" id="sideBody"></div>
     </aside>
+
+    <aside id="tutorialPanel" hidden aria-label="Tutorial — لوحة الدرس التفاعلي"></aside>
   </div>
 
   <div id="commandArea">
@@ -1267,7 +1380,7 @@ function promptForTool(){
 function snapshot(){return JSON.stringify({e:drawing().entities,o:drawing().objects});}
 function pushUndo(){state.undoStack.push(snapshot());if(state.undoStack.length>70)state.undoStack.shift();state.redoStack.length=0;updateQuick();}
 function restore(s){const d=JSON.parse(s);drawing().entities=d.e;drawing().objects=d.o;state.selection.clear();state.sel3d=null;refreshSide();draw();}
-function undo(){if(!state.undoStack.length){log('Nothing to undo.','لا شيء للتراجع عنه');return;}recordScript('U');state.redoStack.push(snapshot());restore(state.undoStack.pop());log('Undo.');updateQuick();}
+function undo(){if(!state.undoStack.length){log('Nothing to undo.','لا شيء للتراجع عنه');return;}recordScript('U');state.redoStack.push(snapshot());restore(state.undoStack.pop());log('Undo.');updateQuick();if(typeof tutorialAfterUndo==='function')tutorialAfterUndo();}
 function redo(){if(!state.redoStack.length){log('Nothing to redo.','لا شيء للإعادة');return;}recordScript('REDO');state.undoStack.push(snapshot());restore(state.redoStack.pop());log('Redo.');updateQuick();}
 
 /* ================= tooltip (Arabic explanation) ================= */
@@ -1769,6 +1882,7 @@ function switchDrawing(i){
   state.exampleOn=entities().some(e=>e.example);
   buildDrawingTabs();updateQuick();refreshSide();draw();promptForTool();
   if(typeof scheduleAutosave==='function')scheduleAutosave();
+  if(typeof tutorialOnDrawingSwitch==='function')tutorialOnDrawingSwitch();
 }
 function closeDrawing(i){
   if(typeof flushAutosave==='function')flushAutosave();
@@ -1919,6 +2033,13 @@ const TASKS=[
 ];
 function renderPractice(body){
   body.innerHTML='<h3>Practice · تمارين</h3><p class="hint-ar">نفّذ المهام بالترتيب، وستُعلَّم كل مهمة تلقائيًا عند إنجازها. مرّر فوق أي أداة أو فعّل «وضع الشرح» لقراءة شرحها بالعربي.</p>';
+  const tutBtn=document.createElement('button');tutBtn.className='wide-btn primary';
+  tutBtn.textContent='🎓 الدروس التفاعلية · Tutorials';
+  tutBtn.dataset.tip='Tutorials — الدروس التفاعلية';
+  tutBtn.dataset.ar='دروس رسم خطوة بخطوة: المنصة تمشي معك، تقول لك أي أداة تستخدم وشلون ترسم كل قطعة، وأنت تنفّذ بيدك والمنصة تتحقق من كل خطوة.';
+  tutBtn.dataset.steps='اضغط لفتح قائمة الدروس ثم ابدأ درسًا.';
+  tutBtn.addEventListener('click',()=>{if(typeof openTutorials==='function')openTutorials();});
+  body.appendChild(tutBtn);
   TASKS.forEach(t=>{
     const done=t.done();
     const d=document.createElement('div');d.className='task'+(done?' done':'');
@@ -2623,6 +2744,7 @@ function draw2d(){
   ctx.beginPath();ctx.moveTo(0,o.y);ctx.lineTo(CW,o.y);ctx.stroke();
   ctx.strokeStyle='rgba(87,199,133,.35)';
   ctx.beginPath();ctx.moveTo(o.x,0);ctx.lineTo(o.x,CH);ctx.stroke();
+  if(typeof drawTutorialGhost==='function')drawTutorialGhost();
   entities().forEach(e=>{
     if(!layerOf(e.layer).visible)return;
     drawEntity(e);
@@ -2635,6 +2757,11 @@ function draw2d(){
       });
     }
   });
+  if((state.tool==='polyline'||state.tool==='spline')&&state.ts.pts&&state.ts.pts.length>1){
+    /* in-progress segments stay visible even when points are typed
+       (no mouse move to refresh the preview), e.g. during tutorials */
+    drawEntity({type:state.tool,pts:state.ts.pts,closed:false},{color:'#ffffff',dash:[],width:1.8,preview:true});
+  }
   if(state.ts.preview)drawEntity(state.ts.preview,{color:'#ffffff',dash:[5,4],width:1.2,preview:true});
   if(state.ts.rubber&&state.ts.pts&&state.ts.pts.length){
     const a=w2s(state.ts.pts[state.ts.pts.length-1]);
@@ -2779,6 +2906,7 @@ function zoomExtents(){
   const sc=clamp(Math.min(CW/Math.max(10,maxX-minX),CH/Math.max(10,maxY-minY))*0.86,0.05,40);
   state.view={scale:sc,ox:CW/2-(minX+maxX)/2*sc,oy:CH/2+(minY+maxY)/2*sc};
   draw();
+  if(typeof tutorialAfterZoom==='function')tutorialAfterZoom();
 }
 function zoomStep(f){
   const cx=CW/2,cy=CH/2,w=s2w(cx,cy);
@@ -2791,6 +2919,7 @@ function zoomStep(f){
 function activateTool(id){
   enterWorkspace();
   if(state.layout&&id!=='pan'){log('Switch to Model tab to draw.','عد إلى تبويب Model للرسم');return;}
+  if(typeof tutorialBeforeTool==='function')tutorialBeforeTool(id);
   if(id==='erase'&&state.selection.size){
     recordScript('ERASE');
     const first=entities().find(e=>state.selection.has(e.id));
@@ -2810,12 +2939,15 @@ function activateTool(id){
   }
   markActiveTool();promptForTool();draw();focusDrawingContext();
   const t=T[id];if(t)log(t.label+(t.cmd&&t.cmd!=='—'?'  ('+t.cmd+')':''));
+  if(typeof tutorialAfterTool==='function')tutorialAfterTool(id);
 }
 function cancelTool(){
+  if(typeof tutorialBeforeCancel==='function')tutorialBeforeCancel();
   if(state.tool!=='select')recordScript('ESC');
   state.tool='select';state.ts={};snapMarker=null;state.pendingPoint=null;state.snapOverride=null;state.angleLock=null;state.ttPoint=null;state.pendingCmd=null;
   if(typeof clearDynLocks==='function')clearDynLocks();
   markActiveTool();promptForTool();draw();
+  if(typeof tutorialAfterCancel==='function')tutorialAfterCancel();
 }
 function newEntity(props){
   return Object.assign({id:uid++,layer:state.currentLayer,color:state.curColor,
@@ -3305,6 +3437,7 @@ function plineOption(up){
 }
 function plineUndo(){
   const ts=state.ts;
+  const tutPtsBefore=(ts.pts||[]).length;
   if(ts.plinePhase||(ts.arcSpec&&ts.arcSpec.kind!=='tangent')){
     ts.plinePhase=null;
     ts.arcSpec=(ts.plineMode==='arc')?{kind:'tangent'}:null;
@@ -3319,10 +3452,13 @@ function plineUndo(){
     log('Undo PLINE start point.','تُراجع عن نقطة بداية PLINE');
   }
   promptForTool();draw();
+  if(typeof tutorialAfterPlineUndo==='function')tutorialAfterPlineUndo(tutPtsBefore);
 }
 function plineAddPoint(p){
   const ts=state.ts;ts.pts=ts.pts||[];
-  if(!ts.pts.length){ts.pts.push({x:p.x,y:p.y});ts.rubber=true;return;}
+  if(typeof tutorialSnapPoint==='function')p=tutorialSnapPoint(p);
+  if(!ts.pts.length){ts.pts.push({x:p.x,y:p.y});ts.rubber=true;
+    if(typeof tutorialAfterPlinePoint==='function')tutorialAfterPlinePoint();return;}
   const phase=ts.plinePhase;
   if(phase==='second'||phase==='center'||phase==='direction'){
     const last=ts.pts[ts.pts.length-1];
@@ -3363,6 +3499,7 @@ function plineAddPoint(p){
     delete last.bulge;
   }
   ts.pts.push(end);ts.rubber=true;
+  if(typeof tutorialAfterPlinePoint==='function')tutorialAfterPlinePoint();
 }
 function plineNumeric(n){
   const ts=state.ts,phase=ts.plinePhase;
@@ -3428,8 +3565,9 @@ function finishPolyline(close){
   }
   const props={type:'polyline',pts,closed};
   if(ts.plineWidth)props.plineWidth=ts.plineWidth;
-  addEntity(newEntity(props));
+  const tutEnt=addEntity(newEntity(props));
   state.ts={pts:[]};promptForTool();draw();
+  if(typeof tutorialAfterFinish==='function')tutorialAfterFinish(tutEnt);
 }
 /* ================= expanded tools logic ================= */
 function enterWorkspace(){ if(state.startOn){state.startOn=false;document.body.classList.remove('start-on');buildDrawingTabs();requestAnimationFrame(()=>{resize();draw();});} }
@@ -5509,11 +5647,13 @@ function enterAction(){
 function runCommand(raw){
   let val=String(raw==null?'':raw).trim();
   if(!val)return;
+  if(typeof tutorialInterceptCommand==='function'&&tutorialInterceptCommand(val))return;
   recordScript(val);
   lastCmdError=null;
   scriptSuppress++;
   try{runCommandInner(val);}
   finally{scriptSuppress--;}
+  if(typeof tutorialAfterCommand==='function')tutorialAfterCommand(val);
 }
 function runCommandInner(val){
   state.cmdHistory.push(val);if(state.cmdHistory.length>40)state.cmdHistory.shift();
@@ -6669,6 +6809,677 @@ window.addEventListener('storage',e=>{
 });
 
 
+/* ================= interactive tutorials =================
+   Data-driven guided lessons: each lesson is an outline + ordered steps.
+   The student draws by hand; the engine validates the resulting geometry
+   (endpoint within tolerance) before advancing. The ghost outline is a
+   canvas overlay only — never an entity, never autosaved, never copied. */
+const TUTORIAL_LESSONS=[
+{
+  id:'outline-pline',
+  title:'رسم مخطط بالأبعاد والإحداثيات النسبية',
+  desc:'مخطط مغلق من 11 قطعة: تقرأ كل بُعد من الرسم وتحوّله إلى إحداثيات، قطعة قطعة، حتى ينغلق الشكل.',
+  toolLabel:'Polyline', toolCmd:'PLINE',
+  drawingName:'درس: المخطط',
+  outline:[
+    {x:44,y:54.69},{x:74,y:54.69},{x:74,y:44.69},{x:94,y:44.69},{x:94,y:24.69},
+    {x:60.02,y:0.01},{x:14.02,y:0.01},{x:14.02,y:9.79},{x:0,y:18.35},{x:0,y:36.69},
+    {x:44,y:36.69}
+  ],
+  learned:[
+    'أداة <code>Polyline · PLINE</code> ترسم مخططًا مغلقًا كعنصر واحد متصل.',
+    'الإحداثيات المطلقة مثل <code>44,54.69</code> تُقاس من نقطة الأصل.',
+    'علامة <code>@</code> تعني نسبي من آخر نقطة: <code>@30,0</code> يعني 30 يمينًا.',
+    'الصيغة القطبية <code>@42&lt;216</code> تعني طول 42 بزاوية 216 درجة.',
+    'حرف <code>C</code> يعني Close: يغلق الشكل بالرجوع لنقطة البداية.',
+    'أمر <code>ZOOM</code> ثم <code>E</code> يُظهر الرسم كاملًا على الشاشة.'
+  ],
+  steps:[
+    {kind:'tool',tool:'polyline',toolName:'Polyline · PLINE',code:'PLINE',
+     title:'اختر أداة Polyline',
+     body:'هذا المخطط كله خط واحد متصل مغلق، ولهذا نستخدم أداة <b>Polyline</b>: ترسم قطعًا مستقيمة متصلة كعنصر واحد، بدل خطوط منفصلة بأداة Line. زرها يلمع بالأصفر الآن في لوحة <b>Draw</b> أعلى الشاشة.',
+     doText:'اضغط زر Polyline اللامع، أو اكتب في سطر الأوامر أسفل الشاشة:',
+     hint:'مكانها: تبويب <b>Home</b>، أول لوحة على اليسار اسمها <b>Draw</b>، وهي ثاني زر بعد Line. اختصارها بالكيبورد <b>PL</b> ثم Enter.',
+     ok:'أحسنت! فعّلت أداة Polyline، والمنصة تنتظر نقطة البداية.'},
+    {kind:'point',toIdx:0,toolName:'Polyline · PLINE',code:'44,54.69',
+     title:'نقطة البداية — الزاوية العلوية اليسرى',
+     body:'نبدأ من أعلى نقطة في المخطط. هذه <b>إحداثيات مطلقة</b> تُقاس من نقطة الأصل 0,0: الرقم الأول <b>X</b> هو البعد الأفقي، والثاني <b>Y</b> هو الارتفاع. اخترنا X يساوي 44 حتى يبقى على يسارها مكان للقطعة الأفقية بطول 44، والارتفاع 54.69 هو أعلى المخطط.',
+     doText:'اكتب إحداثيات نقطة البداية ثم Enter:',
+     hint:'تكدر أيضًا تضغط العلامة الصفراء على ساحة الرسم، أو تكتب القيم في حقول X وY وتتنقل بينها بزر Tab. على الهاتف افتح لوحة مفاتيح الإحداثيات ⌨.',
+     wrongHint:'تأكد أن X أولًا ثم فاصلة ثم Y، بدون علامة @ هذه المرة لأنها نقطة مطلقة.',
+     ok:'ممتاز! هذه نقطة البداية، وكل قطعة بعدها ستُقاس منها.'},
+    {kind:'point',toIdx:1,toolName:'Polyline · PLINE',code:'@30,0',
+     title:'الضلع العلوي — طوله 30',
+     body:'من المخطط: القطعة العلوية أفقية وطولها <b>30</b>. علامة <b>@</b> تعني «نسبي من آخر نقطة»: تحرّك 30 إلى اليمين، وصفر عموديًا لأن القطعة أفقية. هذه هي الطريقة الأساسية لقراءة الأبعاد وتحويلها لرسم.',
+     doText:'اكتب الإحداثيات النسبية ثم Enter:',
+     hint:'الرقم الموجب في X يعني يمينًا، والسالب يسارًا. الصفر في Y يعني لا صعود ولا نزول.',
+     wrongHint:'القطعة أفقية لليمين: X موجب 30، وY صفر.',
+     ok:'صح! رسمت الضلع العلوي بطول 30 بالضبط.'},
+    {kind:'point',toIdx:2,toolName:'Polyline · PLINE',code:'@0,-10',
+     title:'الدرجة النازلة — 10',
+     body:'بعد الضلع العلوي توجد درجة تنزل <b>10</b> كما في البُعد المكتوب على المخطط. لا حركة أفقية فـ X صفر، والنزول يعني Y <b>سالب</b>.',
+     doText:'اكتب ثم Enter:',
+     hint:'تذكّر: Y الموجب صعود، وY السالب نزول. هنا ننزل، إذن ‎-10‎.',
+     wrongHint:'السالب يعني نزول: جرّب @0,-10 وليس @0,10.',
+     ok:'تمام! نزلت الدرجة 10 كما في المخطط.'},
+    {kind:'point',toIdx:3,toolName:'Polyline · PLINE',code:'@20,0',
+     title:'إكمال العرض — الباقي 20',
+     body:'العرض الكلي لهذه الجهة في المخطط <b>50</b>، ورسمنا منها 30 في الضلع العلوي، فالباقي 50 ناقص 30 يساوي <b>20</b>. هكذا نقرأ الأبعاد الكلية ونستخرج منها القطع غير المكتوبة مباشرة.',
+     doText:'اكتب ثم Enter:',
+     hint:'قطعة أفقية لليمين بطول 20: X موجب، وY صفر.',
+     wrongHint:'الباقي من العرض 50 بعد رسم 30 هو 20 فقط.',
+     ok:'أحسنت! وصلت إلى أقصى يمين المخطط.'},
+    {kind:'point',toIdx:4,toolName:'Polyline · PLINE',code:'@0,-20',
+     title:'الجهة اليمنى — 20',
+     body:'الجهة اليمنى عمودية وطولها <b>20</b> من البُعد على يمين المخطط. ننزل بها، فـ Y سالب، ولا حركة أفقية.',
+     doText:'اكتب ثم Enter:',
+     hint:'نزول عمودي 20: X صفر، وY يساوي ‎-20‎.',
+     wrongHint:'النزول دائمًا Y سالب: @0,-20.',
+     ok:'صح! أكملت الجهة اليمنى، والآن تأتي القطعة المائلة.'},
+    {kind:'point',toIdx:5,toolName:'Polyline · PLINE',code:'@42<216',
+     title:'القطر المائل — طول 42 بزاوية 216°',
+     body:'هذه القطعة مائلة وطولها <b>42</b>، فلا تنفع معها X وY مباشرة. نستخدم <b>الصيغة القطبية</b>: طول ثم علامة &lt; ثم زاوية. الزاوية الداخلية في المخطط <b>144°</b>، واتجاه رسمنا الآن نحو الأسفل واليسار، فزاوية الاتجاه تساوي 180 زائد 36، و36 هي 180 ناقص 144، فيكون الاتجاه <b>216°</b>.',
+     doText:'اكتب الطول والزاوية ثم Enter:',
+     hint:'الصيغة: @ ثم الطول ثم &lt; ثم الزاوية. ويُقبل أيضًا البديل المحسوب @-33.98,-24.68، لكن القطبية أسهل وأدق.',
+     wrongHint:'تأكد من الصيغة @42<216: الطول 42 أولًا ثم الزاوية 216.',
+     ok:'رائع! رسمت القطر المائل بالصيغة القطبية، وهي أصعب قطعة في المخطط.'},
+    {kind:'point',toIdx:6,toolName:'Polyline · PLINE',code:'@-46,0',
+     title:'القاعدة — 46',
+     body:'القاعدة أفقية وطولها <b>46</b>، لكننا نتحرك الآن إلى <b>اليسار</b>، فتكون X سالبة. الاتجاه مهم بقدر الطول نفسه.',
+     doText:'اكتب ثم Enter:',
+     hint:'يسارًا يعني X سالب: ‎-46‎، وY صفر لأن القاعدة أفقية.',
+     wrongHint:'نتحرك يسارًا على القاعدة: @-46,0 بسالب في X.',
+     ok:'تمام! رسمت القاعدة بطول 46.'},
+    {kind:'point',toIdx:7,toolName:'Polyline · PLINE',code:'@0,9.78',
+     title:'الصعود الصغير — 9.78',
+     body:'على يسار القاعدة توجد قطعة عمودية قصيرة ارتفاعها <b>9.78</b> كما في المخطط. نصعد بها، فـ Y موجب هذه المرة.',
+     doText:'اكتب ثم Enter:',
+     hint:'صعود عمودي: X صفر، وY موجب 9.78. انتبه للفاصلة العشرية: نقطة وليست فاصلة.',
+     wrongHint:'الصعود Y موجب، والقيمة 9.78 بنقطة عشرية.',
+     ok:'صح! صعدت القطعة الصغيرة 9.78.'},
+    {kind:'point',toIdx:8,toolName:'Polyline · PLINE',code:'@-14.02,8.56',
+     title:'القطعة المائلة اليسرى',
+     body:'هذه القطعة تصل من أعلى الصعود الصغير إلى بداية الجهة اليسرى. لا يوجد بُعد مباشر لها في المخطط، فقيمها <b>مشتقة</b> من بقية الأبعاد: تتحرك <b>14.02 يسارًا</b> و<b>8.56 صعودًا</b> في نفس الوقت، ولهذا نكتب X وY معًا.',
+     doText:'اكتب ثم Enter:',
+     hint:'X سالب لأننا نتجه يسارًا، وY موجب لأننا نصعد: @-14.02,8.56.',
+     wrongHint:'يسارًا وصعودًا معًا: X سالب ‎-14.02‎ وY موجب 8.56.',
+     ok:'أحسنت! وصلت إلى بداية الجهة اليسرى.'},
+    {kind:'point',toIdx:9,toolName:'Polyline · PLINE',code:'@0,18.34',
+     title:'الجهة اليسرى — 18.34',
+     body:'الجهة اليسرى عمودية وطولها <b>18.34</b> من البُعد على يسار المخطط. نصعد بها مستقيمًا.',
+     doText:'اكتب ثم Enter:',
+     hint:'صعود عمودي 18.34: X صفر وY موجب.',
+     wrongHint:'الصعود Y موجب: @0,18.34.',
+     ok:'تمام! أكملت الجهة اليسرى.'},
+    {kind:'point',toIdx:10,toolName:'Polyline · PLINE',code:'@44,0',
+     title:'الأفقي العلوي الأيسر — 44',
+     body:'القطعة الأفقية بطول <b>44</b> ترجع بنا يمينًا حتى نصبح تحت نقطة البداية تمامًا. لم يبقَ إلا قطعة عمودية واحدة تصلنا بالبداية.',
+     doText:'اكتب ثم Enter:',
+     hint:'يمينًا 44: X موجب وY صفر. لاحظ أنك ستصبح تحت علامة البداية مباشرة.',
+     wrongHint:'القطعة أفقية لليمين بطول 44: @44,0.',
+     ok:'ممتاز! بقيت خطوة الإغلاق فقط.'},
+    {kind:'close',toolName:'Polyline · PLINE',code:'C',
+     title:'إغلاق الشكل — Close',
+     body:'بين آخر نقطة ونقطة البداية توجد القطعة العمودية الأخيرة بطول <b>18</b>، وهو البُعد المكتوب يسار الضلع العلوي. لا نرسمها بإحداثيات: حرف <b>C</b> يعني <b>Close</b>، فيرسم القطعة الأخيرة ويرجع لنقطة البداية ويغلق الشكل كعنصر واحد.',
+     doText:'اكتب حرف الإغلاق ثم Enter:',
+     hint:'لا تضغط Enter وحده، لأنه ينهي الرسم مفتوحًا. اكتب C ثم Enter، أو اضغط زر [Close] بجانب حقول الإحداثيات.',
+     wrongHint:'الإغلاق بحرف C وليس بنقطة جديدة.',
+     ok:'انغلق المخطط! الشكل الآن عنصر Polyline واحد مغلق.'},
+    {kind:'zoom',toolName:'Zoom Extents',code:'ZOOM  ↵  E',
+     title:'إظهار الرسم كاملًا — Zoom Extents',
+     body:'أخيرًا نضبط العرض حتى يظهر المخطط كاملًا داخل الشاشة. أمر <b>ZOOM</b> يفتح خيارات التكبير، وحرف <b>E</b> يعني <b>Extents</b>: أظهر كل الرسم. انتبه: حرف E وحده بدون ZOOM يعني أداة المسح Erase!',
+     doText:'اكتب ZOOM ثم Enter، وبعدها اكتب E ثم Enter:',
+     hint:'يُقبل أيضًا الاختصار ZE، أو زر Zoom Extents في شريط التنقل على يمين ساحة الرسم.',
+     wrongHint:'اكتب ZOOM أولًا ثم E، وليس E وحدها.',
+     ok:'ظهر المخطط كاملًا على الشاشة.'}
+  ]
+}
+];
+let tut=null;
+const TUT_KEY='autolove.tutorials.v1';
+function tutLesson(){return tut?TUTORIAL_LESSONS.find(l=>l.id===tut.lessonId):null;}
+function tutStep(){const l=tutLesson();return l&&tut.step<l.steps.length?l.steps[tut.step]:null;}
+function tutIsLessonDrawing(){return !!(tut&&drawing()&&drawing().id===tut.drawingId);}
+function tutGate(){return !!(tut&&!tut.done&&tutIsLessonDrawing()&&state.mode==='2d');}
+function tutLoadProgress(){
+  try{const d=JSON.parse(localStorage.getItem(TUT_KEY)||'{}');return d&&typeof d==='object'?d:{};}
+  catch(e){return {};}
+}
+function tutSaveProgress(){
+  if(!tut)return;
+  try{
+    const all=tutLoadProgress();
+    all[tut.lessonId]={step:tut.step,skipped:tut.skipped.slice(),done:!!tut.done,updatedAt:Date.now()};
+    localStorage.setItem(TUT_KEY,JSON.stringify(all));
+  }catch(e){}
+}
+function lessonThumbSVG(lesson){
+  const pts=lesson.outline;
+  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
+  const minX=Math.min.apply(null,xs),maxX=Math.max.apply(null,xs);
+  const minY=Math.min.apply(null,ys),maxY=Math.max.apply(null,ys);
+  const sc=Math.min(140/Math.max(1,maxX-minX),80/Math.max(1,maxY-minY));
+  const ox=80-(minX+maxX)/2*sc,oy=50+(minY+maxY)/2*sc;
+  const list=pts.concat([pts[0]]).map(p=>(p.x*sc+ox).toFixed(1)+','+(-p.y*sc+oy).toFixed(1)).join(' ');
+  const dots=pts.map(p=>'<circle cx="'+(p.x*sc+ox).toFixed(1)+'" cy="'+(-p.y*sc+oy).toFixed(1)+'" r="2.4" fill="#e8b64c"/>').join('');
+  return '<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'
+    +'<rect width="160" height="100" fill="#16191d"/>'
+    +'<polyline points="'+list+'" fill="rgba(53,182,236,.10)" stroke="#e8e8e8" stroke-width="2" stroke-linejoin="round"/>'
+    +dots+'</svg>';
+}
+function renderTutorials(){
+  const grid=$('#tutorialGrid');if(!grid)return;
+  const progress=tutLoadProgress();
+  grid.innerHTML='';
+  TUTORIAL_LESSONS.forEach(lesson=>{
+    const saved=progress[lesson.id]||{};
+    const card=document.createElement('article');card.className='lesson-card';
+    const tags='<span>الأداة: <b>'+esc(lesson.toolLabel)+' · '+esc(lesson.toolCmd)+'</b></span>'
+      +'<span>'+lesson.steps.length+' خطوة</span>'
+      +(saved.done?'<span class="lesson-done">✓ أكملت هذا الدرس</span>'
+        :(saved.step?'<span>وصلت سابقًا للخطوة '+(saved.step+1)+' من '+lesson.steps.length+'</span>':''));
+    card.innerHTML='<span class="lesson-thumb">'+lessonThumbSVG(lesson)+'</span>'
+      +'<div class="lesson-meta"><h3 class="lesson-title">'+esc(lesson.title)+'</h3>'
+      +'<p class="lesson-desc">'+esc(lesson.desc)+'</p>'
+      +'<div class="lesson-tags">'+tags+'</div>'
+      +'<button class="lesson-start" data-lesson="'+esc(lesson.id)+'">'
+      +(saved.done?'أعد الدرس من جديد':'ابدأ الدرس خطوة بخطوة')+'</button></div>';
+    grid.appendChild(card);
+  });
+  grid.querySelectorAll('[data-lesson]').forEach(b=>{
+    b.addEventListener('click',()=>startLesson(b.dataset.lesson));
+  });
+}
+function openTutorials(){
+  if(tut&&tutIsLessonDrawing()){
+    enterWorkspace();
+    const panel=$('#tutorialPanel');
+    panel.hidden=false;panel.classList.remove('collapsed');
+    document.body.classList.add('tut-on');
+    renderTutorial();
+    return;
+  }
+  showStart();renderTutorials();
+  const sec=$('#tutorialsSection');
+  if(sec)setTimeout(()=>sec.scrollIntoView({behavior:'smooth',block:'start'}),60);
+}
+function fitTutorialView(){
+  const lesson=tutLesson();if(!lesson||!CW||!CH)return;
+  const xs=lesson.outline.map(p=>p.x),ys=lesson.outline.map(p=>p.y);
+  const minX=Math.min.apply(null,xs),maxX=Math.max.apply(null,xs);
+  const minY=Math.min.apply(null,ys),maxY=Math.max.apply(null,ys);
+  const sc=clamp(Math.min(CW/((maxX-minX)*1.24),CH/((maxY-minY)*1.30)),0.05,40);
+  state.view={scale:sc,ox:CW/2-(minX+maxX)/2*sc,oy:CH/2+(minY+maxY)/2*sc};
+  draw();
+}
+function tutFocus(){
+  const ae=document.activeElement;
+  if(ae===inputEl||(ae&&ae.closest&&ae.closest('#dynInput')))return;
+  focusDrawingContext();
+}
+function startLesson(id){
+  const lesson=TUTORIAL_LESSONS.find(l=>l.id===id);if(!lesson)return;
+  enterWorkspace();
+  if(state.mode!=='2d')setWorkspace('2d');
+  if(state.layout){state.layout=false;buildStatusBar();updateBadge();}
+  if(state.explain){
+    state.explain=false;
+    $('#explainBtn').classList.remove('active');
+    $('#explainBtn').setAttribute('aria-pressed','false');
+    $('#explainBanner').classList.remove('show');hideTip();
+  }
+  let name=lesson.drawingName,n=2;
+  const used=new Set(state.drawings.map(d=>d.name));
+  if(typeof savedLibrary!=='undefined')Object.values(savedLibrary).forEach(r=>used.add(r.name));
+  while(used.has(name)){name=lesson.drawingName+' '+n;n++;}
+  const lessonDrawing={name:name,entities:[],objects:[],script:[],explicit:true};
+  if(typeof ensureDrawingMeta==='function')ensureDrawingMeta(lessonDrawing);
+  state.drawings.push(lessonDrawing);
+  switchDrawing(state.drawings.length-1);
+  state.sideOpen=false;refreshSide();
+  state.tool='select';state.ts={};state.selection.clear();
+  state.ribbonTab='Home';buildRibbon();
+  if(document.body.classList.contains('ribbon-collapsed'))setRibbonCollapsed(false);
+  tut={lessonId:id,step:0,skipped:[],done:false,paused:false,wrong:false,
+    hint:false,showMe:false,ghost:true,feedback:null,savedPts:null,
+    drawingId:drawing().id,skipping:false,_scrolledStep:-1};
+  const panel=$('#tutorialPanel');
+  panel.hidden=false;panel.classList.remove('collapsed');
+  document.body.classList.add('tut-on');
+  tutSaveProgress();renderTutorial();
+  requestAnimationFrame(()=>{resize();fitTutorialView();renderTutorial();tutFocus();});
+  log('Tutorial started: '+lesson.title,'بدأ الدرس التفاعلي — اتبع لوحة الدرس وارسم بيدك خطوة خطوة');
+  if(typeof scheduleAutosave==='function')scheduleAutosave(true);
+}
+function restartLesson(){
+  if(!tut)return;
+  const idx=state.drawings.findIndex(d=>d.id===tut.drawingId);
+  if(idx>=0&&idx!==state.cur)switchDrawing(idx);
+  drawing().entities=[];drawing().objects=[];drawing().script=[];
+  state.undoStack=[];state.redoStack=[];state.selection.clear();
+  state.tool='select';state.ts={};state.pendingCmd=null;
+  tut.step=0;tut.skipped=[];tut.done=false;tut.paused=false;tut.wrong=false;
+  tut.hint=false;tut.showMe=false;tut.feedback=null;tut.savedPts=null;tut._scrolledStep=-1;
+  const panel=$('#tutorialPanel');panel.hidden=false;panel.classList.remove('collapsed');
+  document.body.classList.add('tut-on');
+  buildDrawingTabs();updateQuick();markActiveTool();promptForTool();
+  tutSaveProgress();renderTutorial();
+  requestAnimationFrame(()=>{resize();fitTutorialView();tutFocus();});
+  log('Tutorial restarted.','أُعيد الدرس من البداية — رسم نظيف وخطوات من الصفر');
+  if(typeof scheduleAutosave==='function')scheduleAutosave(true);
+}
+function exitTutorial(announce){
+  const wasDone=tut&&tut.done;
+  tut=null;
+  const panel=$('#tutorialPanel');panel.hidden=true;panel.classList.remove('collapsed');
+  document.body.classList.remove('tut-on');
+  document.querySelectorAll('.tool-btn.tut-pulse').forEach(b=>b.classList.remove('tut-pulse'));
+  renderTutorials();draw();
+  requestAnimationFrame(()=>{resize();draw();});
+  if(announce)toast(wasDone?'أغلقت لوحة الدرس — رسمك محفوظ وتكدر تكمل عليه بحرية.':'خرجت من الدرس — رسمك محفوظ، وتكدر ترجع للدروس بأي وقت من زر «الدروس».');
+}
+function tutSetFeedback(type,html){
+  if(!tut)return;
+  tut.feedback={type:type,html:html};
+  renderTutorial();
+}
+function tutAdvance(okMsg){
+  if(!tut)return;
+  if(tut.skipping){tut.skipped.push(tut.step);tut.skipping=false;}
+  tut.step++;tut.hint=false;tut.showMe=false;tut.wrong=false;tut.paused=false;tut.savedPts=null;
+  const lesson=tutLesson();
+  if(tut.step>=lesson.steps.length){
+    tut.done=true;tut.feedback=null;
+    tutSaveProgress();renderTutorial();draw();
+    toast('🎉 مبروك! أكملت الدرس ورسمت المخطط بيدك.');
+    log('Tutorial completed.','أكملت الدرس التفاعلي — المخطط مرسوم ومغلق بيدك');
+  }else{
+    tut.feedback={type:'ok',html:'✓ '+esc(okMsg||'أحسنت! خطوة صحيحة.')};
+    tutSaveProgress();renderTutorial();draw();tutFocus();
+  }
+  if(typeof scheduleAutosave==='function')scheduleAutosave();
+}
+function tutExpectedPtsBefore(step){
+  const lesson=tutLesson();
+  if(step.kind==='close')return lesson.outline.map(p=>({x:p.x,y:p.y}));
+  if(step.kind==='point')return lesson.outline.slice(0,step.toIdx).map(p=>({x:p.x,y:p.y}));
+  return [];
+}
+function tutPopScriptIf(values){
+  const a=scriptLines();
+  let guard=0;
+  while(a.length&&values.includes(a[a.length-1])&&guard<3){a.pop();guard++;}
+}
+function tutResume(){
+  if(!tut)return;
+  const step=tutStep();
+  tut.paused=false;tut.wrong=false;
+  if(step&&(step.kind==='point'||step.kind==='close')){
+    const pts=(tut.savedPts&&tut.savedPts.length)?clone(tut.savedPts):tutExpectedPtsBefore(step);
+    state.tool='polyline';
+    state.ts={pts:pts,plineMode:'line',rubber:pts.length>0};
+    tutPopScriptIf(['ESC','PLINE','PL']);
+    markActiveTool();promptForTool();
+  }
+  tut.feedback={type:'ok',html:'✓ استأنفنا الدرس من نفس الخطوة — كمّل من حيث توقفت.'};
+  renderTutorial();draw();tutFocus();
+}
+function tutSkip(){
+  if(!tut||tut.done)return;
+  const step=tutStep();if(!step)return;
+  if(tut.paused)tutResume();
+  if(tut.wrong){runCommand('U');}
+  tut.skipping=true;
+  if(step.kind==='tool'){activateTool('polyline');}
+  else if(step.kind==='point'){
+    if(state.tool!=='polyline')tutResume();
+    recordScript(step.code);
+    plineAddPoint({x:tutLesson().outline[step.toIdx].x,y:tutLesson().outline[step.toIdx].y});
+  }
+  else if(step.kind==='close'){recordScript('C');finishPolyline(true);}
+  else if(step.kind==='zoom'){recordScript('ZOOM');recordScript('E');zoomExtents();}
+  if(tut&&tut.skipping)tut.skipping=false;
+}
+function renderTutorial(){
+  const panel=$('#tutorialPanel');if(!panel||!tut)return;
+  const lesson=tutLesson();if(!lesson)return;
+  const total=lesson.steps.length;
+  const step=tutStep();
+  const shownStep=tut.done?total:tut.step+1;
+  const pct=Math.round((tut.done?total:tut.step)/total*100);
+  let h='<div class="tut-head"><span class="tut-kicker">🎓 درس تفاعلي</span>'
+    +'<span class="tut-lesson-name">'+esc(lesson.title)+'</span>'
+    +'<button class="tut-collapse" data-tut="collapse" aria-label="طي أو إظهار لوحة الدرس" aria-expanded="'+(!panel.classList.contains('collapsed'))+'">'
+    +(panel.classList.contains('collapsed')?'▴':'▾')+'</button></div>'
+    +'<div class="tut-scroll">';
+  if(tut.done){
+    h+='<div class="tut-progress-row"><span>خطوة <b>'+total+'</b> من '+total+'</span><span>اكتمل الدرس ✓</span></div>'
+      +'<div class="tut-bar"><i style="width:100%"></i></div>'
+      +'<div class="tut-tick" aria-hidden="true">✓</div>'
+      +'<h3 class="tut-step-title" style="text-align:center">🎉 مبروك! رسمت المخطط بيدك</h3>'
+      +'<p class="tut-body">أكملت المخطط المغلق من قراءة أبعاده قطعة قطعة. هذا ما تعلمته في هذا الدرس:</p>'
+      +'<ul class="tut-learned">'+lesson.learned.map(x=>'<li>'+x+'</li>').join('')+'</ul>'
+      +(tut.skipped.length?'<p class="tut-body">تخطيت '+tut.skipped.length+' خطوة في هذا الدرس — أعد الدرس وحاول تنفيذها بيدك حتى تثبت عندك.</p>':'')
+      +'<div class="tut-actions"><button class="tut-primary" data-tut="copy">نسخ الكود · Copy</button>'
+      +'<button data-tut="restart">إعادة الدرس</button></div>'
+      +'<div class="tut-actions"><button data-tut="free">رسم حر — أكمل على رسمي</button>'
+      +'<button data-tut="exit">خروج</button></div>';
+  }else if(!tutIsLessonDrawing()){
+    h+='<div class="tut-progress-row"><span>خطوة <b>'+shownStep+'</b> من '+total+'</span><span>'+pct+'٪</span></div>'
+      +'<div class="tut-bar"><i style="width:'+pct+'%"></i></div>'
+      +'<h3 class="tut-step-title">الدرس متوقف مؤقتًا</h3>'
+      +'<p class="tut-body">أنت الآن في رسم آخر غير رسم الدرس. تقدّمك محفوظ عند الخطوة '+shownStep+'، ارجع إلى رسم الدرس حتى تكمل من حيث توقفت.</p>'
+      +'<div class="tut-actions"><button class="tut-primary" data-tut="return">العودة إلى رسم الدرس</button></div>'
+      +'<div class="tut-actions"><button data-tut="restart">إعادة الدرس</button><button data-tut="exit">خروج من الدرس</button></div>';
+  }else{
+    h+='<div class="tut-progress-row"><span>خطوة <b>'+shownStep+'</b> من '+total+'</span><span>'+pct+'٪</span></div>'
+      +'<div class="tut-bar"><i style="width:'+pct+'%"></i></div>'
+      +'<h3 class="tut-step-title">'+esc(step.title)+'</h3>'
+      +'<div class="tut-tool"><span>الأداة:</span><span class="tool-chip">'+esc(step.toolName)+'</span></div>'
+      +'<p class="tut-do">'+esc(step.doText)+'</p>'
+      +'<code class="tut-code" dir="ltr">'+esc(step.code)+'</code>'
+      +'<p class="tut-code-sub">نفّذها بيدك — المنصة تتحقق من الخطوة وتنقلك للتالية تلقائيًا</p>';
+    if(tut.feedback)h+='<p class="tut-feedback show '+tut.feedback.type+'" role="status">'+tut.feedback.html+'</p>';
+    h+='<p class="tut-body">'+step.body+'</p>';
+    if(step.hint)h+='<p class="tut-hint'+(tut.hint?' show':'')+'"><b>تلميح:</b> '+step.hint+'</p>';
+    if(tut.paused){
+      h+='<div class="tut-actions"><button class="tut-primary" data-tut="resume">▶ استئناف الدرس</button></div>';
+    }else{
+      h+='<div class="tut-actions">'
+        +(step.hint?'<button data-tut="hint" aria-pressed="'+tut.hint+'">💡 تلميح</button>':'')
+        +'<button data-tut="showme" aria-pressed="'+tut.showMe+'">👁 أرني القطعة</button>'
+        +(tut.wrong?'<button class="tut-undo-btn" data-tut="undo">↩ تراجع عن القطعة (U)</button>':'')
+        +'</div>';
+    }
+    h+='<div class="tut-actions"><button data-tut="restart">↻ إعادة الدرس</button>'
+      +'<button data-tut="exit">خروج</button></div>'
+      +'<div class="tut-minor"><label class="tut-ghost-toggle"><input type="checkbox" data-tut-ghost'+(tut.ghost?' checked':'')+'> إظهار المخطط الشبحي</label>'
+      +'<button data-tut="skip">تخطي هذه الخطوة</button></div>';
+  }
+  h+='</div>';
+  panel.innerHTML=h;
+  document.querySelectorAll('.tool-btn.tut-pulse').forEach(b=>b.classList.remove('tut-pulse'));
+  if(step&&step.kind==='tool'&&!tut.paused&&tutIsLessonDrawing()){
+    const btn=document.querySelector('#ribbon [data-tool="polyline"]');
+    if(btn){
+      btn.classList.add('tut-pulse');
+      if(tut._scrolledStep!==tut.step){
+        tut._scrolledStep=tut.step;
+        btn.scrollIntoView({inline:'center',block:'nearest'});
+      }
+    }
+  }
+}
+function drawTutorialGhost(){
+  if(!tut||tut.done||!tutIsLessonDrawing()||state.layout||state.startOn)return;
+  if(!tut.ghost&&!tut.showMe)return;
+  const lesson=tutLesson(),step=tutStep();if(!lesson||!step)return;
+  const pts=lesson.outline;
+  ctx.save();
+  if(tut.ghost){
+    ctx.strokeStyle='rgba(53,182,236,.34)';ctx.lineWidth=1.5;ctx.setLineDash([6,6]);
+    ctx.beginPath();
+    pts.forEach((p,i)=>{const s=w2s(p);if(i===0)ctx.moveTo(s.x,s.y);else ctx.lineTo(s.x,s.y);});
+    ctx.closePath();ctx.stroke();
+  }
+  let from=null,to=null;
+  if(step.kind==='tool'||(step.kind==='point'&&step.toIdx===0)){to=pts[0];}
+  else if(step.kind==='point'){from=pts[step.toIdx-1];to=pts[step.toIdx];}
+  else if(step.kind==='close'){from=pts[pts.length-1];to=pts[0];}
+  if(from&&to){
+    const a=w2s(from),b=w2s(to);
+    ctx.strokeStyle=tut.showMe?'rgba(255,217,138,.98)':'rgba(232,182,76,.92)';
+    ctx.lineWidth=tut.showMe?3.6:2.4;ctx.setLineDash([9,5]);
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+    if(tut.showMe){
+      ctx.setLineDash([]);ctx.fillStyle='#ffd98a';
+      ctx.font='bold 13px Consolas,monospace';ctx.textAlign='center';
+      ctx.fillText(step.code,(a.x+b.x)/2,(a.y+b.y)/2-10);
+      ctx.textAlign='left';
+    }
+  }
+  if(to){
+    const s=w2s(to);
+    ctx.setLineDash([]);ctx.strokeStyle='#e8b64c';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(s.x,s.y,tut.showMe?13:10,0,2*Math.PI);ctx.stroke();
+    ctx.beginPath();ctx.arc(s.x,s.y,3,0,2*Math.PI);ctx.fillStyle='#e8b64c';ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(s.x-16,s.y);ctx.lineTo(s.x-6,s.y);
+    ctx.moveTo(s.x+6,s.y);ctx.lineTo(s.x+16,s.y);
+    ctx.moveTo(s.x,s.y-16);ctx.lineTo(s.x,s.y-6);
+    ctx.moveTo(s.x,s.y+6);ctx.lineTo(s.x,s.y+16);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+/* ---- validation hooks (called from the drawing engine) ---- */
+function tutorialSnapPoint(p){
+  if(!tutGate()||tut.paused)return p;
+  const step=tutStep();
+  if(!step||step.kind!=='point')return p;
+  const exp=tutLesson().outline[step.toIdx];
+  const tol=14/Math.max(0.05,state.view.scale);
+  return dist(p,exp)<=tol?{x:exp.x,y:exp.y}:p;
+}
+function tutorialAfterPlinePoint(){
+  if(!tutGate())return;
+  const step=tutStep();if(!step)return;
+  const lesson=tutLesson(),pts=state.ts.pts||[];
+  if(step.kind==='close'){
+    if(pts.length>lesson.outline.length){
+      tut.wrong=true;
+      const last=pts[pts.length-1];
+      const atStart=dist(last,lesson.outline[0])<=0.08;
+      tutSetFeedback('bad',atStart
+        ?'وصلت إلى نقطة البداية، لكن الشكل لا ينغلق رسميًا بنقطة جديدة. تراجع بـ <code>U</code> ثم اكتب <code>C</code> حتى ينغلق بـ Close.'
+        :'هذه نقطة إضافية، والمطلوب الآن الإغلاق فقط. تراجع عنها بـ <code>U</code> ثم اكتب <code>C</code>.');
+      draw();
+    }
+    return;
+  }
+  if(step.kind!=='point')return;
+  const expectCount=step.toIdx+1;
+  if(pts.length<expectCount)return;
+  const last=pts[pts.length-1],exp=lesson.outline[step.toIdx];
+  const prev=pts[expectCount-2];
+  const curved=!!(prev&&prev.bulge);
+  if(pts.length===expectCount&&dist(last,exp)<=0.08&&!curved){
+    tutAdvance(step.ok);
+    return;
+  }
+  tut.wrong=true;
+  tutSetFeedback('bad','النقطة وصلت إلى <code dir="ltr">('+fmtN(last.x)+' , '+fmtN(last.y)+')</code> والمطلوب <code dir="ltr">('
+    +fmtN(exp.x)+' , '+fmtN(exp.y)+')</code>. '
+    +(curved?'القطعة طلعت منحنية لأن وضع القوس مفعّل، وهذه القطعة مستقيمة. ':'')
+    +(step.wrongHint?esc(step.wrongHint)+' ':'')
+    +'جرّب كتابة <code>'+esc(step.code)+'</code> — وقبلها تراجع عن هذه القطعة بزر «تراجع عن القطعة» أو اكتب <code>U</code>.');
+  draw();
+}
+function tutorialAfterPlineUndo(before){
+  if(!tutGate()||!tut.wrong)return;
+  const step=tutStep();if(!step)return;
+  const pts=state.ts.pts||[];
+  const target=step.kind==='close'?tutLesson().outline.length:step.toIdx;
+  if(pts.length<=target){
+    tut.wrong=false;
+    tutSetFeedback('info','تمام، تراجعت عن القطعة. جرّب من جديد: اكتب <code>'+esc(step.code)+'</code> ثم Enter.');
+    draw();tutFocus();
+  }
+}
+function tutorialAfterFinish(ent){
+  if(!tut||tut.done||!tutIsLessonDrawing()||!ent)return;
+  const step=tutStep();if(!step)return;
+  const lesson=tutLesson();
+  if(step.kind==='close'&&ent.closed&&ent.pts&&ent.pts.length===lesson.outline.length
+     &&ent.pts.every((p,i)=>dist(p,lesson.outline[i])<=0.08)){
+    tutAdvance(step.ok);
+    return;
+  }
+  if(step.kind==='point'||step.kind==='close'){
+    /* finished too early (Enter) or closed too early (C): repair in place
+       so the student keeps their correct points and can continue */
+    drawing().entities=entities().filter(e=>e.id!==ent.id);
+    state.tool='polyline';
+    state.ts={pts:clone(ent.pts||[]),plineMode:'line',rubber:true};
+    tutPopScriptIf(['','C','CLOSE','CL']);
+    tut.wrong=false;
+    markActiveTool();promptForTool();
+    tutSetFeedback('bad',ent.closed
+      ?'أغلقت الشكل قبل إكمال كل القطع. رجّعنا لك نقاطك الصحيحة — كمّل القطعة الحالية: اكتب <code>'+esc(step.code)+'</code>.'
+      :'ضغطت Enter فانتهى الرسم وهو مفتوح. لا بأس: رجّعنا لك نقاطك الصحيحة داخل Polyline — كمّل بكتابة <code>'+esc(step.code)+'</code>.');
+    draw();tutFocus();
+    if(typeof scheduleAutosave==='function')scheduleAutosave();
+  }
+}
+function tutorialAfterZoom(){
+  if(!tutGate())return;
+  const step=tutStep();
+  if(step&&step.kind==='zoom')tutAdvance(step.ok);
+}
+function tutorialBeforeTool(id){
+  if(!tut||tut.done||!tutIsLessonDrawing())return;
+  const step=tutStep();if(!step)return;
+  if((step.kind==='point'||step.kind==='close')&&state.tool==='polyline'&&state.ts.pts&&state.ts.pts.length){
+    tut.savedPts=clone(state.ts.pts);
+  }
+}
+function tutorialAfterTool(id){
+  if(!tut||tut.done||!tutIsLessonDrawing())return;
+  const step=tutStep();if(!step)return;
+  if(step.kind==='tool'){
+    if(id==='polyline'){tutAdvance(step.ok);return;}
+    if(id!=='pan'&&id!=='select'){
+      tutSetFeedback('info','هذه أداة '+(T[id]?esc(T[id].label):esc(id))+'. في هذا الدرس نحتاج <b>Polyline</b> — زرها يلمع بالأصفر في لوحة Draw، أو اكتب <code>PLINE</code>.');
+    }
+    return;
+  }
+  if(step.kind==='point'||step.kind==='close'){
+    if(id==='polyline'){
+      if(tut.paused||(tut.savedPts&&tut.savedPts.length)){
+        tutResume();
+      }
+      return;
+    }
+    if(id==='pan'){
+      tut.paused=true;
+      tutSetFeedback('info','حرّك العرض براحتك. من تخلص اضغط «استئناف الدرس» أو اختر Polyline من جديد حتى نكمل من نفس النقطة.');
+      return;
+    }
+    tut.paused=true;
+    tutSetFeedback('info','بدّلت الأداة، فتوقف الدرس مؤقتًا ونقاطك الصحيحة محفوظة. اضغط «استئناف الدرس» حتى نرجع إلى Polyline ونكمل من نفس الخطوة.');
+  }
+}
+function tutorialBeforeCancel(){
+  if(!tut||tut.done||!tutIsLessonDrawing())return;
+  if(state.tool==='polyline'&&state.ts.pts&&state.ts.pts.length)tut.savedPts=clone(state.ts.pts);
+}
+function tutorialAfterCancel(){
+  if(!tut||tut.done||!tutIsLessonDrawing())return;
+  const step=tutStep();if(!step)return;
+  if(step.kind==='point'||step.kind==='close'){
+    tut.paused=true;
+    tutSetFeedback('info','ألغيت الأمر بـ Esc، ولا بأس — نقاطك الصحيحة محفوظة. اضغط «استئناف الدرس» حتى نكمل من نفس الخطوة، أو «إعادة الدرس» للبدء من الصفر.');
+  }else if(step.kind==='tool'){
+    tutSetFeedback('info','ما زلنا عند أول خطوة: اختر أداة <b>Polyline</b> اللامعة بالأصفر أو اكتب <code>PLINE</code>.');
+  }
+}
+function tutorialInterceptCommand(val){
+  if(!tut||tut.done||!tutIsLessonDrawing())return false;
+  const step=tutStep();if(!step)return false;
+  const up=val.toUpperCase().replace(/\s+/g,'');
+  if(tut.paused){
+    if(['PLINE','PL','HELP','?','ZOOM','Z','ZE'].includes(up))return false;
+    tutSetFeedback('info','الدرس متوقف مؤقتًا ونقاطك محفوظة. اضغط «استئناف الدرس» أولًا، وبعدها اكتب <code>'+esc(step.code)+'</code>.');
+    return true;
+  }
+  if(step.kind==='zoom'&&(up==='E'||up==='ERASE')&&state.pendingCmd!=='zoom'){
+    tutSetFeedback('bad','انتبه: حرف <code>E</code> وحده يعني أداة المسح Erase! اكتب <code>ZOOM</code> أولًا واضغط Enter، وبعدها اكتب <code>E</code>.');
+    return true;
+  }
+  if(step.kind==='tool'&&(/^[#@*]?-?[\d.]+[,\<]/.test(val)||/^-?[\d.]+$/.test(val))){
+    tutSetFeedback('info','قبل الإحداثيات لازم نختار الأداة: اضغط <b>Polyline</b> اللامعة بالأصفر أو اكتب <code>PLINE</code> ثم Enter.');
+    return true;
+  }
+  if((step.kind==='point'||step.kind==='close')&&state.tool==='polyline'
+     &&['A','ARC','S','SECOND','W','WIDTH','H','HALFWIDTH'].includes(up)){
+    tutSetFeedback('info','هذه القطعة مستقيمة، فلا نحتاج خيار <code>'+esc(up)+'</code> الآن (A للأقواس وS لنقطة ثانية للقوس). اكتب <code>'+esc(step.code)+'</code> ثم Enter.');
+    return true;
+  }
+  return false;
+}
+function tutorialAfterCommand(val){
+  if(!tut||tut.done||!tutIsLessonDrawing())return;
+  const step=tutStep();if(!step)return;
+  if(step.kind==='zoom'&&state.pendingCmd==='zoom'){
+    tutSetFeedback('ok','✓ تمام، دخلت أمر ZOOM. الآن اكتب <code>E</code> ثم Enter حتى يظهر الرسم كاملًا.');
+    return;
+  }
+  if(lastCmdError==='invalid-coordinate'&&(step.kind==='point'||step.kind==='tool')){
+    tutSetFeedback('bad','صيغة الإحداثيات ما انقرأت. اكتبها مثل ما هي معروضة بالضبط: <code>'+esc(step.code)+'</code> ثم Enter.');
+  }else if(lastCmdError==='unknown-command'){
+    tutSetFeedback('bad','هذا الأمر غير معروف هنا. في هذه الخطوة اكتب: <code>'+esc(step.code)+'</code> ثم Enter.');
+  }
+}
+function tutorialAfterUndo(){
+  if(!tut||!tutIsLessonDrawing())return;
+  const lesson=tutLesson();
+  const hasClosed=entities().some(e=>e.type==='polyline'&&e.closed&&e.pts
+    &&e.pts.length===lesson.outline.length
+    &&e.pts.every((p,i)=>dist(p,lesson.outline[i])<=0.08));
+  const closeIdx=lesson.steps.findIndex(s=>s.kind==='close');
+  if((tut.done||tutStep()&&tutStep().kind==='zoom')&&!hasClosed){
+    tut.done=false;tut.step=closeIdx;tut.paused=false;tut.wrong=false;
+    state.tool='polyline';
+    state.ts={pts:lesson.outline.map(p=>({x:p.x,y:p.y})),plineMode:'line',rubber:true};
+    markActiveTool();promptForTool();
+    tutSaveProgress();
+    tutSetFeedback('info','تراجعت عن إغلاق الشكل، فرجعنا لخطوة الإغلاق: اكتب <code>C</code> ثم Enter.');
+    draw();
+  }
+}
+function tutorialOnDrawingSwitch(){
+  if(!tut)return;
+  renderTutorial();draw();
+}
+/* panel + entry wiring */
+(function(){
+  const panel=$('#tutorialPanel');
+  if(panel){
+    panel.addEventListener('click',e=>{
+      const b=e.target.closest&&e.target.closest('[data-tut]');
+      if(!b||!tut)return;
+      const act=b.dataset.tut;
+      if(act==='collapse'){
+        panel.classList.toggle('collapsed');
+        renderTutorial();
+        requestAnimationFrame(()=>{resize();draw();});
+      }
+      else if(act==='hint'){tut.hint=!tut.hint;renderTutorial();}
+      else if(act==='showme'){tut.showMe=!tut.showMe;renderTutorial();draw();}
+      else if(act==='undo'){runCommand('U');tutFocus();}
+      else if(act==='skip'){tutSkip();}
+      else if(act==='restart'){restartLesson();}
+      else if(act==='exit'){exitTutorial(true);}
+      else if(act==='free'){exitTutorial(false);toast('رسم حر 🎨 المخطط الذي رسمته محفوظ، وكل الأدوات تحت تصرفك الآن.');}
+      else if(act==='resume'){tutResume();}
+      else if(act==='return'){
+        const idx=state.drawings.findIndex(d=>d.id===tut.drawingId);
+        if(idx>=0){enterWorkspace();switchDrawing(idx);}
+        else tutSetFeedback('bad','رسم الدرس لم يعد موجودًا. اضغط «إعادة الدرس» للبدء من جديد.');
+      }
+      else if(act==='copy'){copyScript();}
+    });
+    panel.addEventListener('change',e=>{
+      if(e.target&&e.target.hasAttribute&&e.target.hasAttribute('data-tut-ghost')&&tut){
+        tut.ghost=!!e.target.checked;draw();
+      }
+    });
+  }
+  const btn=$('#tutorialsBtn');
+  if(btn)btn.addEventListener('click',openTutorials);
+  renderTutorials();
+})();
+
 /* ================= init ================= */
 buildChrome();
 buildRibbon();
@@ -6681,7 +7492,8 @@ log('Welcome to Auto Love — AutoCAD training workspace.','مرحبًا بك ف
 log('Try: press C, click a center, type 40, Enter.','جرّب: اضغط C ثم مركز الدائرة واكتب 40 ثم Enter');
 promptForTool();
 /* small handle for automated checks of the drawing engine */
-window.AutoLove={state,runCommand,runScriptText,copyScript,activateTool,scriptLines,flushAutosave,savedDrawingsList,openSavedDrawing,deleteSavedDrawing,STORAGE_KEY};
+window.AutoLove={state,runCommand,runScriptText,copyScript,activateTool,scriptLines,flushAutosave,savedDrawingsList,openSavedDrawing,deleteSavedDrawing,STORAGE_KEY,
+  tutorials:{lessons:TUTORIAL_LESSONS,start:startLesson,open:openTutorials,get current(){return tut;}}};
 </script>
 </body>
 </html>

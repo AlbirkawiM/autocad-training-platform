@@ -1,6 +1,6 @@
 // Auto Love service worker — offline app shell cache.
 // Bump CACHE_VERSION on every publish so students get the update toast.
-const CACHE_VERSION = 'autolove-v1';
+const CACHE_VERSION = 'autolove-v2';
 const APP_SHELL = [
   './',
   'index.html',
